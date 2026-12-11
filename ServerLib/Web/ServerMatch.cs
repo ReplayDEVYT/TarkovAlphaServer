@@ -50,21 +50,57 @@ namespace ServerLib.Web
             return true;
         }
 
-        static bool IsLoopback(string? ip) => ip == "127.0.0.1" || ip == "::1" || ip == "::ffff:127.0.0.1";
+        /// <summary>
+        /// The backend's own machine. 2026-11-29: also its own interface addresses. A backend bound to one address (a
+        /// VPS on its public IP) hands its game servers that address (HTTPServer.LocalUrl), so their requests come from
+        /// it, not 127.0.0.1: /server/loot and /server/ammo answered 403 and online raids had no exits and flat damage.
+        /// </summary>
+        static bool IsLoopback(string? ip) => !string.IsNullOrWhiteSpace(ip) && NetAddress.IsThisMachine(ip);
+
+        /// <summary>The X-Match-Secret header of a game server's request, or "".</summary>
+        static string SecretOf(HttpsBackendSession session)
+        {
+            foreach (var pair in session.Headers)
+                if (string.Equals(pair.Key, "X-Match-Secret", StringComparison.OrdinalIgnoreCase)) return pair.Value.Trim();
+            return "";
+        }
 
         /// <summary>
-        /// Only the backend's own machine or the machine the match was handed out to may control a match.
+        /// Who may control a match (game-server routes). 0.5.0 (2026-12-01): the backend's own machine; a request with the
+        /// match's secret (X-Match-Secret, given to the game server as -matchSecret= or to the hosting player in
+        /// /client/profile/status "matchSecret"); or, with security.allowMatchIpAuth (default on, older game servers
+        /// started by hand), the address the match was handed out to.
         /// </summary>
         static bool MayControl(HttpsBackendSession session, MatchController.MatchData? match)
         {
             var ip = RemoteIp(session);
             if (IsLoopback(ip)) return true;
             if (match == null || ip == null) return false;
+            string secret = SecretOf(session);
+            if (secret.Length > 0) return Utilities.PasswordHash.SameSecret(secret, match.Secret);
+            if (ConfigController.Configs.Server?.Security?.AllowMatchIpAuth == false) return false;
             if (ip.StartsWith("::ffff:")) ip = ip.Substring(7);
             return ip == match.Ip;
         }
 
-        static void SendJson(HttpsBackendSession session, object value, int code = 200)
+        /// <summary>Loopback, or any running match's secret (routes not tied to one match: /server/ammo, /server/loot).</summary>
+        static bool IsGameServer(HttpsBackendSession session) =>
+            IsLoopback(RemoteIp(session)) || MatchController.FindBySecret(SecretOf(session)) != null;
+
+        /// <summary>The character with this profile id and the match its account is in (null when none).</summary>
+        static (Json.Classes.Character.Base? found, MatchController.MatchData? match) ProfileAndMatch(string profileId)
+        {
+            var found = CharacterController.FindByProfileId(profileId);
+            MatchController.MatchData? match = null;
+            if (found != null)
+            {
+                var (m, isNew) = MatchController.GetMatch(found.Aid);
+                if (!isNew) match = m;
+            }
+            return (found, match);
+        }
+
+        internal static void SendJson(HttpsBackendSession session, object value, int code = 200)
         {
             session.SendResponse(Utils.BuildResponse(session.Response, code, "application/json", JsonConvert.SerializeObject(value)));
         }
@@ -85,12 +121,24 @@ namespace ServerLib.Web
             raidSeconds = Math.Max(0, (ConfigController.Configs.Server?.Matchmaking ?? new ServerLib.Json.MatchmakingConfig()).RaidMinutes) * 60,
             reconnectSeconds = (ConfigController.Configs.Server?.Matchmaking ?? new ServerLib.Json.MatchmakingConfig()).ReconnectSeconds,
             groupSpawnRadius = (ConfigController.Configs.Server?.Matchmaking ?? new ServerLib.Json.MatchmakingConfig()).GroupSpawnRadius,
+            // world clock (Utilities/WorldClock): the game server starts the raid at this time and runs it this fast
+            worldTime = WorldClock.Now().ToString("yyyy-MM-ddTHH:mm:ss", System.Globalization.CultureInfo.InvariantCulture),
+            timeAcceleration = WorldClock.Acceleration,
+            // where the raid's bots run (EFT.Reconstruction.RaidServer): "server", "host" or "off"
+            bots = m.Bots,
+            // 0.5.0 (2026-12-01): bot caps for this map (server.json "bots", ServerConfig.Bots.cs)
+            botLimits = (ConfigController.Configs.Server?.Bots ?? new ServerLib.Json.ServerConfig.BotsConfig()).For(m.Location),
+            // 0.5.0: the game server refuses UNET joins without a valid ticket (/server/match/ticket/...)
+            requireJoinTicket = ConfigController.Configs.Server?.Security?.RequireJoinTicket ?? true,
+            // 0.5.0: refuse inventory commands the server's item copy cannot apply (matchmaking.strictItemCopy)
+            strictItemCopy = (ConfigController.Configs.Server?.Matchmaking ?? new ServerLib.Json.MatchmakingConfig()).StrictItemCopy,
+            // 0.5.0: "sessionId" (the account id, which was the login session) is no longer sent; RaidServer never used it
             players = m.Users.Select(u => new
             {
-                sessionId = u.sessionId,
                 group = u.group,
                 profileId = CharacterController.GetCharacter(u.sessionId)?.Id,
-                nickname = CharacterController.GetCharacter(u.sessionId)?.Info?.Nickname
+                nickname = CharacterController.GetCharacter(u.sessionId)?.Info?.Nickname,
+                memberCategory = AdminController.MemberCategoryOf(u.sessionId)
             })
         };
 
@@ -137,6 +185,37 @@ namespace ServerLib.Web
         }
 
         /// <summary>
+        /// 0.5.0 (2026-12-01): a game server checks the join ticket a player sent in UNET msg 147. {"ok":true} or
+        /// {"ok":false,"reason":"..."} (wrong/missing ticket, not in this match, banned). Loopback or the match's secret.
+        /// </summary>
+        [HTTP("GET", "/server/match/ticket/{matchId}/{profileId}/{ticket}")]
+        public static bool Ticket(HttpRequest request, HttpsBackendSession session)
+        {
+            var match = MatchController.FindById(session.HttpParam["matchId"]);
+            // always 200 with ok/reason (the game server reads only the body)
+            if (!MayControl(session, match)) { SendJson(session, new { ok = false, reason = match == null ? "no such match" : "forbidden" }); return true; }
+            string matchId = session.HttpParam["matchId"], profileId = session.HttpParam["profileId"];
+            string? reason = MatchController.CheckTicket(matchId, profileId, session.HttpParam["ticket"]);
+            if (reason != null)
+                Debug.PrintWarn($"Join ticket of {profileId} for match [{matchId}] refused: {reason}", "MatchController");
+            SendJson(session, new { ok = reason == null, reason = reason ?? "" });
+            return true;
+        }
+
+        /// <summary>
+        /// 0.5.0: kicks/bans for the players of this match, polled by its game server every few seconds; taken actions
+        /// are cleared. {"actions":[{"type":"kick","profileId":"..","reason":".."}]}. Loopback or the match's secret.
+        /// </summary>
+        [HTTP("GET", "/server/match/actions/{matchId}")]
+        public static bool Actions(HttpRequest request, HttpsBackendSession session)
+        {
+            var match = MatchController.FindById(session.HttpParam["matchId"]);
+            if (!MayControl(session, match)) { SendJson(session, new { error = "forbidden" }, 403); return true; }
+            SendJson(session, new { actions = MatchController.TakeActions(session.HttpParam["matchId"]) });
+            return true;
+        }
+
+        /// <summary>
         /// A game server reports that a player left or disconnected, so the backend no longer reports them
         /// as "Busy" in that match (which would block their next queue). The match ends once empty.
         /// </summary>
@@ -144,18 +223,26 @@ namespace ServerLib.Web
         public static bool Leave(HttpRequest request, HttpsBackendSession session)
         {
             var profileId = session.HttpParam["profileId"];
-            Json.Classes.Character.Base? found = null;
-            foreach (var c in CharacterController.Characters.Values)
-                if (c != null && c.Id == profileId) { found = c; break; }
-            MatchController.MatchData? match = null;
-            if (found != null)
-            {
-                var (m, isNew) = MatchController.GetMatch(found.Aid);
-                if (!isNew) match = m;
-            }
+            var (found, match) = ProfileAndMatch(profileId);
             if (!MayControl(session, match)) { SendJson(session, new { error = "forbidden" }, 403); return true; }
             if (found != null && match != null) MatchController.Exit(found.Aid);
             SendJson(session, new { ok = match != null });
+            return true;
+        }
+
+        /// <summary>
+        /// 2026-12-10: a game server reports that a player died in its raid; the gear is removed from the stored profile
+        /// at once (GameProfile.Died), so closing the game on the death screen keeps nothing. Loopback or the match's
+        /// secret / address; the player must still be in a match.
+        /// </summary>
+        [HTTP("GET", "/server/match/died/{profileId}")]
+        public static bool Died(HttpRequest request, HttpsBackendSession session)
+        {
+            var profileId = session.HttpParam["profileId"];
+            var (found, match) = ProfileAndMatch(profileId);
+            if (match == null || !MayControl(session, match)) { SendJson(session, new { ok = false }, match == null ? 200 : 403); return true; }
+            bool ok = found != null && Responders.GameProfile.Died(found.Aid, match.MatchId);
+            SendJson(session, new { ok });
             return true;
         }
 
@@ -164,22 +251,37 @@ namespace ServerLib.Web
         /// Plain JSON in the same format as /client/game/profile/list. Allowed from loopback or from the
         /// address of the match that player is in.
         /// </summary>
+        /// <summary>Game server: is this player a server admin (in-raid admin tools, RaidServer.method_OnAdmin). Same
+        /// access rule as /server/profile.</summary>
+        [HTTP("GET", "/server/admin/{profileId}")]
+        public static bool AdminCheck(HttpRequest request, HttpsBackendSession session)
+        {
+            var profileId = session.HttpParam["profileId"];
+            var (found, match) = ProfileAndMatch(profileId);
+            if (!MayControl(session, match)) { SendJson(session, new { error = "forbidden" }, 403); return true; }
+            SendJson(session, new { admin = AdminController.IsAdminProfile(profileId) });
+            return true;
+        }
+
         [HTTP("GET", "/server/profile/{profileId}")]
         public static bool Profile(HttpRequest request, HttpsBackendSession session)
         {
             var profileId = session.HttpParam["profileId"];
-            Json.Classes.Character.Base? found = null;
-            foreach (var c in CharacterController.Characters.Values)
-                if (c != null && c.Id == profileId) { found = c; break; }
-            MatchController.MatchData? match = null;
-            if (found != null)
-            {
-                var (m, isNew) = MatchController.GetMatch(found.Aid);
-                if (!isNew) match = m;
-            }
+            var (found, match) = ProfileAndMatch(profileId);
             if (!MayControl(session, match)) { SendJson(session, new { error = "forbidden" }, 403); return true; }
             if (found == null) { SendJson(session, new { error = "no such profile" }, 404); return true; }
-            var rsp = session.Response.MakeGetResponse(Json.Classes.Converters.ToJson(found), "application/json");
+            // 0.5.0: Info.MemberCategory (0.8 EMemberCategory flags) for the name icon others see in the raid; the game
+            // server forwards this JSON as the player's profile to every client (ProfileZip)
+            string json = Json.Classes.Converters.ToJson(found);
+            try
+            {
+                var root = Newtonsoft.Json.Linq.JObject.Parse(json);
+                if (root["Info"] is Newtonsoft.Json.Linq.JObject info)
+                    info["MemberCategory"] = AdminController.MemberCategoryOf(found.Aid);
+                json = root.ToString(Formatting.None);
+            }
+            catch (Exception) { }
+            var rsp = session.Response.MakeGetResponse(json, "application/json");
             session.SendResponse(rsp);
             return true;
         }
@@ -193,15 +295,7 @@ namespace ServerLib.Web
         public static bool ProfileBundles(HttpRequest request, HttpsBackendSession session)
         {
             var profileId = session.HttpParam["profileId"];
-            Json.Classes.Character.Base? found = null;
-            foreach (var c in CharacterController.Characters.Values)
-                if (c != null && c.Id == profileId) { found = c; break; }
-            MatchController.MatchData? match = null;
-            if (found != null)
-            {
-                var (m, isNew) = MatchController.GetMatch(found.Aid);
-                if (!isNew) match = m;
-            }
+            var (found, match) = ProfileAndMatch(profileId);
             if (!MayControl(session, match)) { SendJson(session, new { error = "forbidden" }, 403); return true; }
             if (found == null) { SendJson(session, new { error = "no such profile" }, 404); return true; }
 
@@ -217,6 +311,9 @@ namespace ServerLib.Web
             var look = found.Customization;
             foreach (var part in new[] { look?.Head, look?.Body, look?.Feet, look?.Hands })
                 if (!string.IsNullOrEmpty(part?.Path)) bundles.Add(part.Path);
+            // 2026-12-03: a voice ported from EFT 1.0 has its own bundle
+            if (found.Info?.Voice != null && ClientCustomization.GoldenVoices.TryGetValue(found.Info.Voice, out var voiceBundle))
+                bundles.Add(voiceBundle);
             SendJson(session, bundles.ToArray());
             return true;
         }
@@ -230,15 +327,7 @@ namespace ServerLib.Web
         public static bool ProfileHealth(HttpRequest request, HttpsBackendSession session)
         {
             var profileId = session.HttpParam["profileId"];
-            Json.Classes.Character.Base? found = null;
-            foreach (var c in CharacterController.Characters.Values)
-                if (c != null && c.Id == profileId) { found = c; break; }
-            MatchController.MatchData? match = null;
-            if (found != null)
-            {
-                var (m, isNew) = MatchController.GetMatch(found.Aid);
-                if (!isNew) match = m;
-            }
+            var (found, match) = ProfileAndMatch(profileId);
             if (!MayControl(session, match)) { SendJson(session, new { error = "forbidden" }, 403); return true; }
             if (found == null) { SendJson(session, new { error = "no such profile" }, 404); return true; }
             var parts = found.Health?.BodyPartsHealth;
@@ -255,7 +344,7 @@ namespace ServerLib.Web
         [HTTP("GET", "/server/ammo")]
         public static bool Ammo(HttpRequest request, HttpsBackendSession session)
         {
-            if (!IsLoopback(RemoteIp(session))) { SendJson(session, new { error = "forbidden" }, 403); return true; }
+            if (!IsGameServer(session)) { SendJson(session, new { error = "forbidden" }, 403); return true; }
             var sb = new System.Text.StringBuilder();
             var items = DatabaseController.DataBase.Items;
             if (items != null)
@@ -276,10 +365,10 @@ namespace ServerLib.Web
         [HTTP("GET", "/server/loot/{locationId}")]
         public static bool Loot(HttpRequest request, HttpsBackendSession session)
         {
-            if (!IsLoopback(RemoteIp(session))) { SendJson(session, new { error = "forbidden" }, 403); return true; }
+            if (!IsGameServer(session)) { SendJson(session, new { error = "forbidden" }, 403); return true; }
             string id = session.HttpParam["locationId"];
-            string path = Path.Combine("Files", "loot", id + ".json");
-            if (id.Contains('/') || id.Contains('\\') || id.Contains("..") || !File.Exists(path))
+            string? path = id.Contains('/') || id.Contains('\\') || id.Contains("..") ? null : Modding.GameFiles.PathOf("loot/" + id + ".json"); // 2026-12-06: or a mod's
+            if (path == null)
             {
                 SendJson(session, new { error = "no loot data" }, 404);
                 return true;
@@ -298,14 +387,13 @@ namespace ServerLib.Web
         public static bool ClientRaidLoot(HttpRequest request, HttpsBackendSession session)
         {
             string id = session.HttpParam["locationId"];
-            string path = Path.Combine("Files", "loot", id + ".json");
-            if (id.Contains('/') || id.Contains('\\') || id.Contains("..") || id == "tables" || !File.Exists(path))
+            string? path = id.Contains('/') || id.Contains('\\') || id.Contains("..") || id == "tables" ? null : Modding.GameFiles.PathOf("loot/" + id + ".json"); // 2026-12-06: or a mod's
+            if (path == null)
             {
                 SendJson(session, new { error = "no loot data" }, 404);
                 return true;
             }
-            string tablesPath = Path.Combine("Files", "loot", "tables.json");
-            string tables = File.Exists(tablesPath) ? File.ReadAllText(tablesPath) : "null";
+            string tables = Modding.GameFiles.Text("loot/tables.json") ?? "null";
             string body = "{\"location\":" + File.ReadAllText(path) + ",\"tables\":" + tables + "}";
             session.SendResponse(session.Response.MakeGetResponse(body, "application/json"));
             return true;
@@ -332,22 +420,9 @@ namespace ServerLib.Web
             return true;
         }
 
-        /// <summary>
-        /// A logged-in player sets the group they queue with ("-" = none): players with the same group name join the
-        /// same match and spawn next to each other. Sent by the game right before each queue (EFT.Reconstruction.MatchOptions).
-        /// </summary>
-        [HTTP("POST", "/client/match/group/{name}")]
-        public static bool MatchGroup(HttpRequest request, HttpsBackendSession session)
-        {
-            Utils.PrintRequest(request, session);
-            var sessionId = Utils.GetSessionId(session.Headers);
-            string name = Uri.UnescapeDataString(session.HttpParam["name"] ?? "");
-            if (name == "-" || name.Length > 32) name = "";
-            MatchController.SetGroup(sessionId, name);
-            Debug.PrintInfo(name == "" ? $"{sessionId}: queues alone" : $"{sessionId}: queues with group '{name}'", "MatchController");
-            Utils.SendUnityResponse(session, ResponseControl.GetBody("true"));
-            return true;
-        }
+        // Removed 2026-11-18: POST /client/match/group/{name} (typed group name). Groups are 1191's parties now
+        // (/client/match/group/create, status, invite/..., the route would have caught those too). Released clients
+        // that still post group/- get the server's empty answer for unknown URLs and queue as before.
 
         /// <summary>
         /// A logged-in player gives the address others connect to when he hosts ("-" = the address the backend sees,
@@ -363,6 +438,40 @@ namespace ServerLib.Web
             if (ip == "-" || ip.Length > 253 || ip.Any(char.IsWhiteSpace)) ip = "";
             MatchController.SetHostIp(sessionId, ip);
             if (ip != "") Debug.PrintInfo($"{sessionId}: others connect to {ip} when this player hosts", "MatchController");
+            Utils.SendUnityResponse(session, ResponseControl.GetBody("true"));
+            return true;
+        }
+
+        /// <summary>
+        /// Where the bots of this player's raids run: server (the game server, default), host (a player's game) or off.
+        /// Sent before each queue (EFT.Reconstruction.MatchOptions). 2026-11-30: a match runs its creator's setting;
+        /// players with another setting join it too unless one side sent /client/match/sameoptions/1.
+        /// </summary>
+        [HTTP("POST", "/client/match/bots/{mode}")]
+        public static bool Bots(HttpRequest request, HttpsBackendSession session)
+        {
+            Utils.PrintRequest(request, session);
+            var sessionId = Utils.GetSessionId(session.Headers);
+            MatchController.SetBotsMode(sessionId, session.HttpParam["mode"]);
+            Debug.PrintInfo($"{sessionId}: bots {MatchController.BotsModeOf(sessionId)}", "MatchController");
+            Utils.SendUnityResponse(session, ResponseControl.GetBody("true"));
+            return true;
+        }
+
+        /// <summary>
+        /// Reconstruction fix (2026-11-30): "Only join matches with the same options as above" (1/0, off by default). With
+        /// 1 the player only joins matches with his bots setting and his own matches take only such players. Sent before
+        /// each queue (EFT.Reconstruction.MatchOptions).
+        /// </summary>
+        [HTTP("POST", "/client/match/sameoptions/{on}")]
+        public static bool SameOptions(HttpRequest request, HttpsBackendSession session)
+        {
+            Utils.PrintRequest(request, session);
+            var sessionId = Utils.GetSessionId(session.Headers);
+            string on = (session.HttpParam["on"] ?? "0").Trim().ToLowerInvariant();
+            bool sameOnly = on == "1" || on == "true";
+            MatchController.SetSameOptionsOnly(sessionId, sameOnly);
+            Debug.PrintInfo($"{sessionId}: same options only {(sameOnly ? "on" : "off")}", "MatchController");
             Utils.SendUnityResponse(session, ResponseControl.GetBody("true"));
             return true;
         }

@@ -1,0 +1,33 @@
+{
+	"_comment": "Minimum rank per server command (User, Moderator, Admin, Owner). Copied to permissions.json on first start; edit permissions.json, it is re-read when saved. Commands missing here keep their built-in rank. The server console is always Owner.",
+	"commands": {
+		"help": "User",
+		"traders": "User",
+		"players": "Moderator",
+		"kick": "Moderator",
+		"ban": "Moderator",
+		"unban": "Moderator",
+		"bans": "Moderator",
+		"listmatches": "Moderator",
+		"banip": "Admin",
+		"resetpassword": "Admin",
+		"setrank": "Admin",
+		"setpermission": "Admin",
+		"setcategory": "Admin",
+		"notify": "Admin",
+		"registeruser": "Admin",
+		"deletematches": "Admin",
+		"startmatch": "Admin",
+		"endmatch": "Admin",
+		"hostport": "Admin",
+		"restock": "Admin",
+		"sale": "Admin",
+		"op": "Owner",
+		"deop": "Owner",
+		"softshutdown": "Owner",
+		"restart": "Owner",
+		"reload": "Owner",
+		"stop": "Owner",
+		"debug": "Owner"
+	}
+}

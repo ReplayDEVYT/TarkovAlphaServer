@@ -19,6 +19,18 @@ namespace ServerLib.Controllers
             return null;
         }
 
+        /// <summary>2026-12-04: a template under the "Weapon" node (5422acb9af1c889c16000029).</summary>
+        public static bool IsWeaponTpl(string? tpl)
+        {
+            string? id = tpl;
+            for (int guard = 0; !string.IsNullOrEmpty(id) && guard < 32; guard++)
+            {
+                if (id == "5422acb9af1c889c16000029") return true;
+                id = GetTemplate(id!)?.Parent;
+            }
+            return false;
+        }
+
         public static int StackMax(string tpl)
         {
             var max = GetTemplate(tpl)?.Props?.StackMaxSize ?? 1;
@@ -47,7 +59,110 @@ namespace ServerLib.Controllers
             };
         }
 
+        // Reconstruction (sorting table, 2026-11-27: "Add a sorting table feature"): a second stash-like root container
+        // (Files/static/items.json "SortingTable", node Stash, grid "hideout" 10 x 10: it opens in the inventory's
+        // pop-up grid window, which does not scroll), shown by the reconstructed client from the stash panel. It never goes into a raid, so a raid result keeps the stored one.
+        public const string SortingTableTpl = "602543c13fee350cd564d032";
+
+        /// <summary>Login: gives the character its sorting table root (a new one, or the named one again when only
+        /// its root item is missing). True when something changed.</summary>
+        public static bool EnsureSortingTable(Character.Base? ch)
+        {
+            var inv = ch?.Inventory;
+            if (inv?.Items == null || GetTemplate(SortingTableTpl) == null) return false;
+            if (!string.IsNullOrEmpty(inv.SortingTable) && inv.Items.Any(i => i != null && i.Id == inv.SortingTable))
+                return false;
+            var root = new Character.Item { Id = string.IsNullOrEmpty(inv.SortingTable) ? NewId() : inv.SortingTable!, Tpl = SortingTableTpl };
+            inv.Items.Add(root);
+            inv.SortingTable = root.Id;
+            Utilities.Debug.PrintInfo($"profile {ch!.Id}: sorting table {root.Id} made", "INVENTORY");
+            return true;
+        }
+
+        /// <summary>0.5.0 (2026-12-01): the transfer stash root (same template as the sorting table), made on login.</summary>
+        public static bool EnsureMailTransfer(Character.Base? ch)
+        {
+            var inv = ch?.Inventory;
+            if (inv?.Items == null || GetTemplate(SortingTableTpl) == null) return false;
+            if (!string.IsNullOrEmpty(inv.MailTransfer) && inv.Items.Any(i => i != null && i.Id == inv.MailTransfer))
+                return false;
+            var root = new Character.Item { Id = string.IsNullOrEmpty(inv.MailTransfer) ? NewId() : inv.MailTransfer!, Tpl = SortingTableTpl };
+            inv.Items.Add(root);
+            inv.MailTransfer = root.Id;
+            Utilities.Debug.PrintInfo($"profile {ch!.Id}: transfer stash {root.Id} made", "INVENTORY");
+            return true;
+        }
+
+        /// <summary>Raid result: the stored transfer stash is kept (like the sorting table).</summary>
+        public static void KeepMailTransfer(Character.Base current, Character.Base incoming)
+        {
+            string? mt = current?.Inventory?.MailTransfer;
+            if (string.IsNullOrEmpty(mt) || current!.Inventory.Items == null || incoming?.Inventory?.Items == null) return;
+            var keep = GetTree(current, mt!);
+            if (keep.Count == 0) return;
+            var drop = new HashSet<string>(keep.Where(i => i.Id != null).Select(i => i.Id));
+            string? theirs = incoming.Inventory.MailTransfer;
+            if (!string.IsNullOrEmpty(theirs))
+                foreach (var it in GetTree(incoming, theirs!))
+                    if (it.Id != null) drop.Add(it.Id);
+            incoming.Inventory.Items.RemoveAll(i => i != null && i.Id != null && drop.Contains(i.Id));
+            incoming.Inventory.Items.AddRange(keep);
+            incoming.Inventory.MailTransfer = mt;
+        }
+
+        /// <summary>Raid result: the stored sorting table and what lies on it replace whatever the raid copy carries
+        /// (nothing in a raid can touch it; an older client sends none).</summary>
+        public static void KeepSortingTable(Character.Base current, Character.Base incoming)
+        {
+            string? st = current?.Inventory?.SortingTable;
+            if (string.IsNullOrEmpty(st) || current!.Inventory.Items == null || incoming?.Inventory?.Items == null) return;
+            var keep = GetTree(current, st!);
+            if (keep.Count == 0) return;
+            var drop = new HashSet<string>(keep.Where(i => i.Id != null).Select(i => i.Id));
+            string? theirs = incoming.Inventory.SortingTable;
+            if (!string.IsNullOrEmpty(theirs))
+                foreach (var it in GetTree(incoming, theirs!))
+                    if (it.Id != null) drop.Add(it.Id);
+            incoming.Inventory.Items.RemoveAll(i => i != null && i.Id != null && drop.Contains(i.Id));
+            incoming.Inventory.Items.AddRange(keep);
+            incoming.Inventory.SortingTable = st;
+        }
+
         /// <summary>The item and everything attached to or contained in it.</summary>
+        /// <summary>0.5.5 (2026-12-10): items that are their own ancestor (a backpack put into itself, a pair put into
+        /// each other) go to a free stash spot (or the stash root when none is free), so the profile loads and the game
+        /// does not recurse forever walking it. Returns how many were moved.</summary>
+        public static int RepairNesting(Character.Base ch)
+        {
+            var items = ch?.Inventory?.Items;
+            if (items == null || string.IsNullOrEmpty(ch!.Inventory.Stash)) return 0;
+            var byId = new Dictionary<string, Character.Item>();
+            foreach (var it in items)
+                if (it?.Id != null && !byId.ContainsKey(it.Id)) byId[it.Id] = it;
+            int moved = 0;
+            foreach (var it in items)
+            {
+                if (it?.Id == null) continue;
+                string? cur = it.ParentId;
+                bool loop = false;
+                for (int depth = 0; depth < 64 && !string.IsNullOrEmpty(cur); depth++)
+                {
+                    if (cur == it.Id) { loop = true; break; }
+                    if (!byId.TryGetValue(cur!, out var parent)) break;
+                    cur = parent.ParentId;
+                }
+                if (!loop) continue;
+                var (w, h) = BaseSize(it.Tpl);
+                var spot = FindFreeStashSpot(ch, w, h);
+                it.ParentId = ch.Inventory.Stash;
+                it.SlotId = "hideout";
+                if (spot != null) it.Location = spot; else it.Location = null;
+                moved++;
+                ServerLib.Utilities.Debug.PrintWarn($"Character {ch.Aid}: item {it.Id} ({it.Tpl}) was inside itself; moved to the stash" + (spot == null ? " root (no free spot)" : ""), "ITEMS");
+            }
+            return moved;
+        }
+
         public static List<Character.Item> GetTree(Character.Base ch, string rootId)
         {
             var result = new List<Character.Item>();
@@ -110,9 +225,12 @@ namespace ServerLib.Controllers
         /// Occupancy is computed from items directly in the stash grid, using their template size
         /// (attachments that make a weapon bigger are not counted).
         /// </summary>
-        public static Character.LocationClass? FindFreeStashSpot(Character.Base ch, int w, int h)
+        public static Character.LocationClass? FindFreeStashSpot(Character.Base ch, int w, int h) =>
+            FindFreeSpotIn(ch, ch.Inventory.Stash, w, h);
+
+        /// <summary>0.5.0: a free spot in the first grid of any stash-like root container (stash, transfer stash).</summary>
+        public static Character.LocationClass? FindFreeSpotIn(Character.Base ch, string stashId, int w, int h)
         {
-            string stashId = ch.Inventory.Stash;
             var stash = ch.Inventory.Items.FirstOrDefault(i => i != null && i.Id == stashId);
             int cols = 10, rows = 30;
             var grid = stash == null ? null : GetTemplate(stash.Tpl)?.Props?.Grids?.FirstOrDefault();
@@ -180,6 +298,8 @@ namespace ServerLib.Controllers
                 if (it.ParentId != null && map.TryGetValue(it.ParentId, out var pid)) it.ParentId = pid;
             }
             if (ch.Inventory.Equipment != null && map.TryGetValue(ch.Inventory.Equipment, out var eq)) ch.Inventory.Equipment = eq;
+            if (ch.Inventory.SortingTable != null && map.TryGetValue(ch.Inventory.SortingTable, out var st)) ch.Inventory.SortingTable = st;
+            if (ch.Inventory.MailTransfer != null && map.TryGetValue(ch.Inventory.MailTransfer, out var mt)) ch.Inventory.MailTransfer = mt;
             if (ch.Inventory.FastPanel is Newtonsoft.Json.Linq.JObject panel)
                 foreach (var p in panel.Properties().ToList())
                     if (p.Value.Type == Newtonsoft.Json.Linq.JTokenType.String && map.TryGetValue(p.Value.ToString(), out var fid)) p.Value = fid;
@@ -302,6 +422,21 @@ namespace ServerLib.Controllers
         /// <summary>
         /// Puts an item tree (root first) into the stash. Returns false if there is no room.
         /// </summary>
+        /// <summary>0.5.0: puts an item tree (root first) into the first grid of a stash-like root container.</summary>
+        public static bool PlaceIn(Character.Base ch, string containerId, List<Character.Item> tree, List<Character.Item> added)
+        {
+            var root = tree[0];
+            var (w, h) = BaseSize(root.Tpl);
+            var spot = FindFreeSpotIn(ch, containerId, w, h);
+            if (spot == null) return false;
+            root.ParentId = containerId;
+            root.SlotId = "hideout";
+            root.Location = spot;
+            ch.Inventory.Items.AddRange(tree);
+            added.AddRange(tree);
+            return true;
+        }
+
         public static bool PlaceInStash(Character.Base ch, List<Character.Item> tree, List<Character.Item> added)
         {
             var root = tree[0];

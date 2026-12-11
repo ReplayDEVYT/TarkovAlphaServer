@@ -3777,6 +3777,36 @@
     "price": 16170
    },
    {
+    "id": "69413241b1ce1e5fbb09ed0a",
+    "name": "CENS ProFlex DX5 tactical earplug",
+    "weight": 0.8,
+    "price": 36382
+   },
+   {
+    "id": "628e4e576d783146b124c64d",
+    "name": "Peltor ComTac IV Hybrid headset (Coyote Brown)",
+    "weight": 0.83,
+    "price": 33722
+   },
+   {
+    "id": "5b432b965acfc47a8774094e",
+    "name": "GSSh-01 active headset",
+    "weight": 1.46,
+    "price": 10922
+   },
+   {
+    "id": "5e4d34ca86f774264f758330",
+    "name": "Walkers Razor Digital headset",
+    "weight": 1.25,
+    "price": 14916
+   },
+   {
+    "id": "5aa2ba71e5b5b000137b758f",
+    "name": "MSA Sordin Supreme PRO-X/L active headphones",
+    "weight": 1.05,
+    "price": 21142
+   },
+   {
     "id": "5649af884bdc2d1b2b8b4589",
     "name": "Крышка ствольной коробки Зенит Б-33 для АК-74",
     "weight": 1.2,
@@ -3817,6 +3847,30 @@
     "name": "Kiver-M Helmet",
     "weight": 1.1,
     "price": 20100
+   },
+   {
+    "id": "5a7c4850e899ef00150be885",
+    "name": "6B47 Ratnik-BSh helmet",
+    "weight": 1.11,
+    "price": 19751
+   },
+   {
+    "id": "5c17a7ed2e2216152142459c",
+    "name": "Crye Precision AirFrame helmet (Tan)",
+    "weight": 0.56,
+    "price": 78239
+   },
+   {
+    "id": "5a154d5cfcdbcb001a3b00da",
+    "name": "Ops-Core FAST MT Super High Cut helmet (Black)",
+    "weight": 0.54,
+    "price": 84585
+   },
+   {
+    "id": "65719f0775149d62ce0a670b",
+    "name": "NPP KlASS Tor-2 helmet (Olive Drab)",
+    "weight": 0.78,
+    "price": 40239
    },
    {
     "id": "5608379a4bdc2d26448b4569",
@@ -7713,6 +7767,36 @@
     "price": 16170
    },
    {
+    "id": "69413241b1ce1e5fbb09ed0a",
+    "name": "CENS ProFlex DX5 tactical earplug",
+    "weight": 0.8,
+    "price": 36382
+   },
+   {
+    "id": "628e4e576d783146b124c64d",
+    "name": "Peltor ComTac IV Hybrid headset (Coyote Brown)",
+    "weight": 0.83,
+    "price": 33722
+   },
+   {
+    "id": "5b432b965acfc47a8774094e",
+    "name": "GSSh-01 active headset",
+    "weight": 1.46,
+    "price": 10922
+   },
+   {
+    "id": "5e4d34ca86f774264f758330",
+    "name": "Walkers Razor Digital headset",
+    "weight": 1.25,
+    "price": 14916
+   },
+   {
+    "id": "5aa2ba71e5b5b000137b758f",
+    "name": "MSA Sordin Supreme PRO-X/L active headphones",
+    "weight": 1.05,
+    "price": 21142
+   },
+   {
     "id": "5649af884bdc2d1b2b8b4589",
     "name": "Крышка ствольной коробки Зенит Б-33 для АК-74",
     "weight": 1.2,
@@ -7753,6 +7837,30 @@
     "name": "Kiver-M Helmet",
     "weight": 1.1,
     "price": 20100
+   },
+   {
+    "id": "5a7c4850e899ef00150be885",
+    "name": "6B47 Ratnik-BSh helmet",
+    "weight": 1.11,
+    "price": 19751
+   },
+   {
+    "id": "5c17a7ed2e2216152142459c",
+    "name": "Crye Precision AirFrame helmet (Tan)",
+    "weight": 0.56,
+    "price": 78239
+   },
+   {
+    "id": "5a154d5cfcdbcb001a3b00da",
+    "name": "Ops-Core FAST MT Super High Cut helmet (Black)",
+    "weight": 0.54,
+    "price": 84585
+   },
+   {
+    "id": "65719f0775149d62ce0a670b",
+    "name": "NPP KlASS Tor-2 helmet (Olive Drab)",
+    "weight": 0.78,
+    "price": 40239
    },
    {
     "id": "5608379a4bdc2d26448b4569",

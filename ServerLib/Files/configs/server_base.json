@@ -27,6 +27,15 @@
 		"gameServerPath": "",
 		"gameServerArgs": "",
 		"gameServerStartTimeoutSeconds": 90,
-		"matchTimeoutMinutes": 90
+		"matchTimeoutMinutes": 90,
+		"season": "summer"
+	},
+	"discord": {
+		"webhookUrl": "",
+		"updateSeconds": 60,
+		"leaderboard": true,
+		"leaderboardSize": 10,
+		"leaderboardExclude": [],
+		"address": ""
 	}
 }

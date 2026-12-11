@@ -30,8 +30,25 @@ namespace ServerLib.Web
             string SessionId = Utils.GetSessionId(session.Headers);
             Utils.PrintRequest(request, session);
 
-            var rsp = GameProfile.ProfileSelect(SessionId, session.HostHeader);
+            var rsp = GameProfile.ProfileSelect(SessionId, session.HostHeader, Utils.GetSessionToken(session.Headers));
             Utils.SendUnityResponse(session, rsp);
+            return true;
+        }
+
+        /// <summary>0.5.0 fix (2026-12-01): the game asks for new notifier links when a long poll is refused (403, e.g. after
+        /// a server restart); there was no such route, the empty answer crashed its notification manager (GClass749) and
+        /// chat / server notices stopped until the next login. Same links as the profile select.</summary>
+        [HTTP("POST", "/client/notifier/channel/create")]
+        public static bool NotifierChannelCreate(HttpRequest request, HttpsBackendSession session)
+        {
+            string SessionId = Utils.GetSessionId(session.Headers);
+            Utils.PrintRequest(request, session);
+            if (string.IsNullOrEmpty(SessionId))
+            {
+                Utils.SendUnityResponse(session, ResponseControl.GetBody("null", 1, "Not logged in."));
+                return true;
+            }
+            Utils.SendUnityResponse(session, GameProfile.ProfileSelect(SessionId, session.HostHeader, Utils.GetSessionToken(session.Headers)));
             return true;
         }
 

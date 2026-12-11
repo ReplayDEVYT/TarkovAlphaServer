@@ -1,0 +1,4329 @@
+{
+ "_comment": "Made by Tools/port1191/make_bot_loadouts.py; read by EFT.Reconstruction.BotLoadout. Weights per role (scav/pmc; 0 = never). empty = chance a slot stays empty. Edit freely.",
+ "health": [
+  {
+   "part": "Head",
+   "max": 35
+  },
+  {
+   "part": "Chest",
+   "max": 80
+  },
+  {
+   "part": "Stomach",
+   "max": 70
+  },
+  {
+   "part": "LeftArm",
+   "max": 60
+  },
+  {
+   "part": "RightArm",
+   "max": 60
+  },
+  {
+   "part": "LeftLeg",
+   "max": 65
+  },
+  {
+   "part": "RightLeg",
+   "max": 65
+  }
+ ],
+ "empty": [
+  {
+   "role": "scav",
+   "slot": "ArmorVest",
+   "chance": 0.75
+  },
+  {
+   "role": "scav",
+   "slot": "TacticalVest",
+   "chance": 0.35
+  },
+  {
+   "role": "scav",
+   "slot": "Backpack",
+   "chance": 0.6
+  },
+  {
+   "role": "scav",
+   "slot": "Helm",
+   "chance": 0.6
+  },
+  {
+   "role": "scav",
+   "slot": "HeadGear",
+   "chance": 0.7
+  },
+  {
+   "role": "scav",
+   "slot": "Headset",
+   "chance": 0.85
+  },
+  {
+   "role": "scav",
+   "slot": "Scabbard",
+   "chance": 0.3
+  },
+  {
+   "role": "scav",
+   "slot": "Holster",
+   "chance": 0.6
+  },
+  {
+   "role": "scav",
+   "slot": "FirstPrimaryWeapon",
+   "chance": 0.1
+  },
+  {
+   "role": "scav",
+   "slot": "FaceCover",
+   "chance": 0.7
+  },
+  {
+   "role": "pmc",
+   "slot": "ArmorVest",
+   "chance": 0.15
+  },
+  {
+   "role": "pmc",
+   "slot": "TacticalVest",
+   "chance": 0.05
+  },
+  {
+   "role": "pmc",
+   "slot": "Backpack",
+   "chance": 0.3
+  },
+  {
+   "role": "pmc",
+   "slot": "Helm",
+   "chance": 0.25
+  },
+  {
+   "role": "pmc",
+   "slot": "HeadGear",
+   "chance": 0.6
+  },
+  {
+   "role": "pmc",
+   "slot": "Headset",
+   "chance": 0.4
+  },
+  {
+   "role": "pmc",
+   "slot": "Scabbard",
+   "chance": 0.1
+  },
+  {
+   "role": "pmc",
+   "slot": "Holster",
+   "chance": 0.3
+  },
+  {
+   "role": "pmc",
+   "slot": "FirstPrimaryWeapon",
+   "chance": 0.0
+  },
+  {
+   "role": "pmc",
+   "slot": "FaceCover",
+   "chance": 0.75
+  }
+ ],
+ "tiers": [
+  {
+   "role": "scav",
+   "name": "poor",
+   "weight": 5,
+   "gearBias": -0.5,
+   "spareMags": [
+    0,
+    1
+   ],
+   "shellStacks": [
+    1,
+    2
+   ],
+   "loot": [
+    0,
+    1
+   ],
+   "meds": [
+    0,
+    1
+   ]
+  },
+  {
+   "role": "scav",
+   "name": "normal",
+   "weight": 4,
+   "gearBias": 0.0,
+   "spareMags": [
+    1,
+    2
+   ],
+   "shellStacks": [
+    1,
+    3
+   ],
+   "loot": [
+    0,
+    2
+   ],
+   "meds": [
+    0,
+    2
+   ]
+  },
+  {
+   "role": "scav",
+   "name": "rich",
+   "weight": 1,
+   "gearBias": 0.5,
+   "spareMags": [
+    2,
+    3
+   ],
+   "shellStacks": [
+    2,
+    3
+   ],
+   "loot": [
+    1,
+    4
+   ],
+   "meds": [
+    1,
+    2
+   ]
+  },
+  {
+   "role": "pmc",
+   "name": "low",
+   "weight": 3,
+   "gearBias": -0.3,
+   "spareMags": [
+    1,
+    2
+   ],
+   "shellStacks": [
+    2,
+    3
+   ],
+   "loot": [
+    0,
+    2
+   ],
+   "meds": [
+    1,
+    2
+   ]
+  },
+  {
+   "role": "pmc",
+   "name": "mid",
+   "weight": 5,
+   "gearBias": 0.0,
+   "spareMags": [
+    2,
+    3
+   ],
+   "shellStacks": [
+    2,
+    4
+   ],
+   "loot": [
+    1,
+    3
+   ],
+   "meds": [
+    1,
+    3
+   ]
+  },
+  {
+   "role": "pmc",
+   "name": "high",
+   "weight": 2,
+   "gearBias": 0.6,
+   "spareMags": [
+    3,
+    4
+   ],
+   "shellStacks": [
+    3,
+    4
+   ],
+   "loot": [
+    2,
+    5
+   ],
+   "meds": [
+    2,
+    4
+   ]
+  }
+ ],
+ "ammo": {
+  "fullChance": 0.75,
+  "fillMin": 0.3,
+  "looseChance": 0.15,
+  "looseFewMagsChance": 0.8,
+  "looseMin": 10,
+  "looseMax": 60,
+  "shellMin": 5,
+  "shellMax": 20
+ },
+ "weapons": [
+  {
+   "name": "weapon_izhmash_ak74n_545x39",
+   "tpl": "5644bd2b4bdc2d3b4c8b4572",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "0c0758f5-c405-4ec2-9e4a-80431262daf5",
+     "tpl": "564ca99c4bdc2d16268b4589",
+     "parent": "5fba4b7f-a67c-44d7-865f-345aa4b76e86",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "5e24e164-75d8-41ac-a90f-9c603452bb99",
+     "tpl": "5649b1c04bdc2d16268b457c",
+     "parent": "5fba4b7f-a67c-44d7-865f-345aa4b76e86",
+     "slot": "mod_stock"
+    },
+    {
+     "id": "4d23e98e-e3e1-4b24-a177-6bb48f53aa85",
+     "tpl": "5649b0544bdc2d1b2b8b458a",
+     "parent": "5fba4b7f-a67c-44d7-865f-345aa4b76e86",
+     "slot": "mod_sight_rear"
+    },
+    {
+     "id": "ec19d22c-7592-415a-9b01-578c9ff28618",
+     "tpl": "5649af094bdc2df8348b4586",
+     "parent": "5fba4b7f-a67c-44d7-865f-345aa4b76e86",
+     "slot": "mod_reciever"
+    },
+    {
+     "id": "c67cdf4a-4fa0-4fb7-ace3-7991a97751f9",
+     "tpl": "5649ad3f4bdc2df8348b4585",
+     "parent": "5fba4b7f-a67c-44d7-865f-345aa4b76e86",
+     "slot": "mod_pistol_grip"
+    },
+    {
+     "id": "bc125d59-351a-4c58-b80b-dcf35af1dc0e",
+     "tpl": "5648b0744bdc2d363b8b4578",
+     "parent": "5fba4b7f-a67c-44d7-865f-345aa4b76e86",
+     "slot": "mod_handguard"
+    }
+   ],
+   "rootId": "5fba4b7f-a67c-44d7-865f-345aa4b76e86",
+   "magazine": "564ca99c4bdc2d16268b4589",
+   "magazineId": "0c0758f5-c405-4ec2-9e4a-80431262daf5",
+   "ammo": [
+    "56dfef82d2720bbd668b4567",
+    "56dff026d2720bb8668b4567",
+    "56dff061d2720bb5668b4567",
+    "56dff0bed2720bb0668b4567",
+    "56dff216d2720bbd668b4568",
+    "56dff2ced2720bb4668b4567",
+    "56dff338d2720bbd668b4569",
+    "56dff3afd2720bba668b4567",
+    "56dff421d2720b5f5a8b4567",
+    "56dff4a2d2720bbd668b456a",
+    "56dff4ecd2720b5f5a8b4568"
+   ],
+   "price": 11560,
+   "reload": "ExternalMagazine",
+   "scav": 29.41,
+   "pmc": 34.0
+  },
+  {
+   "name": "weapon_izhmash_ak74n_545x39",
+   "tpl": "5644bd2b4bdc2d3b4c8b4572",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "6afa52ed3d2787af8b204162",
+     "tpl": "564ca99c4bdc2d16268b4589",
+     "parent": "6afa52ed3d2787af8b20415b",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "6afa52ed3d2787af8b204161",
+     "tpl": "5649b1c04bdc2d16268b457c",
+     "parent": "6afa52ed3d2787af8b20415b",
+     "slot": "mod_stock"
+    },
+    {
+     "id": "6afa52ed3d2787af8b204160",
+     "tpl": "5649b0544bdc2d1b2b8b458a",
+     "parent": "6afa52ed3d2787af8b20415b",
+     "slot": "mod_sight_rear"
+    },
+    {
+     "id": "6afa52ed3d2787af8b20415f",
+     "tpl": "5649af094bdc2df8348b4586",
+     "parent": "6afa52ed3d2787af8b20415b",
+     "slot": "mod_reciever"
+    },
+    {
+     "id": "6afa52ed3d2787af8b20415e",
+     "tpl": "5649ad3f4bdc2df8348b4585",
+     "parent": "6afa52ed3d2787af8b20415b",
+     "slot": "mod_pistol_grip"
+    },
+    {
+     "id": "6afa52ed3d2787af8b20415d",
+     "tpl": "5649aa744bdc2ded0b8b457e",
+     "parent": "6afa52ed3d2787af8b20415b",
+     "slot": "mod_muzzle"
+    },
+    {
+     "id": "6afa52ed3d2787af8b20415c",
+     "tpl": "5648b0744bdc2d363b8b4578",
+     "parent": "6afa52ed3d2787af8b20415b",
+     "slot": "mod_handguard"
+    }
+   ],
+   "rootId": "6afa52ed3d2787af8b20415b",
+   "magazine": "564ca99c4bdc2d16268b4589",
+   "magazineId": "6afa52ed3d2787af8b204162",
+   "ammo": [
+    "56dfef82d2720bbd668b4567",
+    "56dff026d2720bb8668b4567",
+    "56dff061d2720bb5668b4567",
+    "56dff0bed2720bb0668b4567",
+    "56dff216d2720bbd668b4568",
+    "56dff2ced2720bb4668b4567",
+    "56dff338d2720bbd668b4569",
+    "56dff3afd2720bba668b4567",
+    "56dff421d2720b5f5a8b4567",
+    "56dff4a2d2720bbd668b456a",
+    "56dff4ecd2720b5f5a8b4568"
+   ],
+   "price": 12160,
+   "reload": "ExternalMagazine",
+   "scav": 28.68,
+   "pmc": 34.87
+  },
+  {
+   "name": "weapon_izhmash_ak74n_545x39",
+   "tpl": "5644bd2b4bdc2d3b4c8b4572",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "6afa54953d2787af8b20417b",
+     "tpl": "55d480c04bdc2d1d4e8b456a",
+     "parent": "6afa54953d2787af8b204174",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "6afa54953d2787af8b20417a",
+     "tpl": "5649b0fc4bdc2d17108b4588",
+     "parent": "6afa54953d2787af8b204174",
+     "slot": "mod_stock"
+    },
+    {
+     "id": "6afa54953d2787af8b204179",
+     "tpl": "5649b0544bdc2d1b2b8b458a",
+     "parent": "6afa54953d2787af8b204174",
+     "slot": "mod_sight_rear"
+    },
+    {
+     "id": "6afa54953d2787af8b204178",
+     "tpl": "5649af094bdc2df8348b4586",
+     "parent": "6afa54953d2787af8b204174",
+     "slot": "mod_reciever"
+    },
+    {
+     "id": "6afa54953d2787af8b204177",
+     "tpl": "5649ade84bdc2d1b2b8b4587",
+     "parent": "6afa54953d2787af8b204174",
+     "slot": "mod_pistol_grip"
+    },
+    {
+     "id": "6afa54953d2787af8b204176",
+     "tpl": "5649aa744bdc2ded0b8b457e",
+     "parent": "6afa54953d2787af8b204174",
+     "slot": "mod_muzzle"
+    },
+    {
+     "id": "6afa54953d2787af8b204175",
+     "tpl": "5648b1504bdc2d9d488b4584",
+     "parent": "6afa54953d2787af8b204174",
+     "slot": "mod_handguard"
+    }
+   ],
+   "rootId": "6afa54953d2787af8b204174",
+   "magazine": "55d480c04bdc2d1d4e8b456a",
+   "magazineId": "6afa54953d2787af8b20417b",
+   "ammo": [
+    "56dfef82d2720bbd668b4567",
+    "56dff026d2720bb8668b4567",
+    "56dff061d2720bb5668b4567",
+    "56dff0bed2720bb0668b4567",
+    "56dff216d2720bbd668b4568",
+    "56dff2ced2720bb4668b4567",
+    "56dff338d2720bbd668b4569",
+    "56dff3afd2720bba668b4567",
+    "56dff421d2720b5f5a8b4567",
+    "56dff4a2d2720bbd668b456a",
+    "56dff4ecd2720b5f5a8b4568"
+   ],
+   "price": 13770,
+   "reload": "ExternalMagazine",
+   "scav": 26.95,
+   "pmc": 37.11
+  },
+  {
+   "name": "weapon_izhmeh_mr133_12g",
+   "tpl": "54491c4f4bdc2db1078b4568",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "584148f2245977598f1ad385",
+     "tpl": "56083cba4bdc2de22e8b456f",
+     "parent": "584148f2245977598f1ad381",
+     "slot": "mod_stock"
+    },
+    {
+     "id": "584148f2245977598f1ad384",
+     "tpl": "55d484b44bdc2d1d4e8b456d",
+     "parent": "584148f2245977598f1ad381",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "584148f2245977598f1ad383",
+     "tpl": "55d45d3f4bdc2d972f8b456c",
+     "parent": "584148f2245977598f1ad381",
+     "slot": "mod_handguard"
+    },
+    {
+     "id": "584148f2245977598f1ad382",
+     "tpl": "55d4491a4bdc2d882f8b456e",
+     "parent": "584148f2245977598f1ad381",
+     "slot": "mod_barrel"
+    }
+   ],
+   "rootId": "584148f2245977598f1ad381",
+   "magazine": "55d484b44bdc2d1d4e8b456d",
+   "magazineId": "584148f2245977598f1ad384",
+   "ammo": [
+    "560d5e524bdc2d25448b4571"
+   ],
+   "price": 23919,
+   "reload": "InternalMagazine",
+   "scav": 20.45,
+   "pmc": 48.91
+  },
+  {
+   "name": "weapon_izhmeh_mr133_12g",
+   "tpl": "54491c4f4bdc2db1078b4568",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "6afa53b23d2787af8b20416b",
+     "tpl": "56083cba4bdc2de22e8b456f",
+     "parent": "6afa53b23d2787af8b204167",
+     "slot": "mod_stock"
+    },
+    {
+     "id": "6afa53b23d2787af8b20416a",
+     "tpl": "56deee15d2720bee328b4567",
+     "parent": "6afa53b23d2787af8b204167",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "6afa53b23d2787af8b204169",
+     "tpl": "55d45d3f4bdc2d972f8b456c",
+     "parent": "6afa53b23d2787af8b204167",
+     "slot": "mod_handguard"
+    },
+    {
+     "id": "6afa53b23d2787af8b204168",
+     "tpl": "560835c74bdc2dc8488b456f",
+     "parent": "6afa53b23d2787af8b204167",
+     "slot": "mod_barrel"
+    }
+   ],
+   "rootId": "6afa53b23d2787af8b204167",
+   "magazine": "56deee15d2720bee328b4567",
+   "magazineId": "6afa53b23d2787af8b20416a",
+   "ammo": [
+    "560d5e524bdc2d25448b4571"
+   ],
+   "price": 25554,
+   "reload": "InternalMagazine",
+   "scav": 19.78,
+   "pmc": 50.55
+  },
+  {
+   "name": "weapon_izhmeh_mr153_12g",
+   "tpl": "56dee2bdd2720bc8328b4567",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "57a25c2d2459770b297b0dbf",
+     "tpl": "56083be64bdc2d20478b456f",
+     "parent": "58414907245977598f1ad388",
+     "slot": "mod_stock"
+    },
+    {
+     "id": "58414907245977598f1ad38b",
+     "tpl": "56deee15d2720bee328b4567",
+     "parent": "58414907245977598f1ad388",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "58414907245977598f1ad38a",
+     "tpl": "56deed6ed2720b4c698b4583",
+     "parent": "58414907245977598f1ad388",
+     "slot": "mod_handguard"
+    },
+    {
+     "id": "58414907245977598f1ad389",
+     "tpl": "56deec93d2720bec348b4568",
+     "parent": "58414907245977598f1ad388",
+     "slot": "mod_barrel"
+    }
+   ],
+   "rootId": "58414907245977598f1ad388",
+   "magazine": "56deee15d2720bee328b4567",
+   "magazineId": "58414907245977598f1ad38b",
+   "ammo": [
+    "560d5e524bdc2d25448b4571"
+   ],
+   "price": 25880,
+   "reload": "InternalMagazine",
+   "scav": 19.66,
+   "pmc": 50.87
+  },
+  {
+   "name": "weapon_izhmeh_mr153_12g",
+   "tpl": "56dee2bdd2720bc8328b4567",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "mp153handguard",
+     "tpl": "56deed6ed2720b4c698b4583",
+     "parent": "mp153",
+     "slot": "mod_handguard"
+    },
+    {
+     "id": "mp153barrel",
+     "tpl": "56deec93d2720bec348b4568",
+     "parent": "mp153",
+     "slot": "mod_barrel"
+    },
+    {
+     "id": "mp153magazine",
+     "tpl": "56deeefcd2720bc8328b4568",
+     "parent": "mp153",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "mp153stock",
+     "tpl": "56083be64bdc2d20478b456f",
+     "parent": "mp153",
+     "slot": "mod_stock"
+    }
+   ],
+   "rootId": "mp153",
+   "magazine": "56deeefcd2720bc8328b4568",
+   "magazineId": "mp153magazine",
+   "ammo": [
+    "560d5e524bdc2d25448b4571"
+   ],
+   "price": 26180,
+   "reload": "InternalMagazine",
+   "scav": 19.54,
+   "pmc": 51.17
+  },
+  {
+   "name": "weapon_izhmeh_mr133_12g",
+   "tpl": "54491c4f4bdc2db1078b4568",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "3ca20c24-873a-413f-b60b-fb349c675720",
+     "tpl": "56083cba4bdc2de22e8b456f",
+     "parent": "aab7bfe5-3190-442f-b2f1-6d9d2bdaf4d7",
+     "slot": "mod_stock"
+    },
+    {
+     "id": "70484efa-40d5-40f8-a1f1-0a65de6b7b74",
+     "tpl": "55d484b44bdc2d1d4e8b456d",
+     "parent": "aab7bfe5-3190-442f-b2f1-6d9d2bdaf4d7",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "c153eb25-fe30-48ea-9030-a44132d87c46",
+     "tpl": "55d45d3f4bdc2d972f8b456c",
+     "parent": "aab7bfe5-3190-442f-b2f1-6d9d2bdaf4d7",
+     "slot": "mod_handguard"
+    },
+    {
+     "id": "5a19c29f-fc53-48b3-980f-ce13494cf0e4",
+     "tpl": "560835c74bdc2dc8488b456f",
+     "parent": "aab7bfe5-3190-442f-b2f1-6d9d2bdaf4d7",
+     "slot": "mod_barrel"
+    }
+   ],
+   "rootId": "aab7bfe5-3190-442f-b2f1-6d9d2bdaf4d7",
+   "magazine": "55d484b44bdc2d1d4e8b456d",
+   "magazineId": "70484efa-40d5-40f8-a1f1-0a65de6b7b74",
+   "ammo": [
+    "560d5e524bdc2d25448b4571"
+   ],
+   "price": 26354,
+   "reload": "InternalMagazine",
+   "scav": 19.48,
+   "pmc": 51.34
+  },
+  {
+   "name": "weapon_izhmash_saiga12k_10_12g",
+   "tpl": "576165642459773c7a400233",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "58414a052459775a2b6d9f1c",
+     "tpl": "57616a9e2459773c7a400234",
+     "parent": "58414a052459775a2b6d9f15",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "58414a052459775a2b6d9f1b",
+     "tpl": "57616ca52459773c69055192",
+     "parent": "58414a052459775a2b6d9f15",
+     "slot": "mod_stock"
+    },
+    {
+     "id": "58414a052459775a2b6d9f1a",
+     "tpl": "57a9b9ce2459770ee926038d",
+     "parent": "58414a052459775a2b6d9f15",
+     "slot": "mod_sight_rear"
+    },
+    {
+     "id": "58414a052459775a2b6d9f19",
+     "tpl": "57616c112459773cce774d66",
+     "parent": "58414a052459775a2b6d9f15",
+     "slot": "mod_reciever"
+    },
+    {
+     "id": "58414a052459775a2b6d9f18",
+     "tpl": "5649ade84bdc2d1b2b8b4587",
+     "parent": "58414a052459775a2b6d9f15",
+     "slot": "mod_pistol_grip"
+    },
+    {
+     "id": "58414a052459775a2b6d9f17",
+     "tpl": "576167ab2459773cad038c43",
+     "parent": "58414a052459775a2b6d9f15",
+     "slot": "mod_muzzle"
+    },
+    {
+     "id": "58414a052459775a2b6d9f16",
+     "tpl": "576169e62459773c69055191",
+     "parent": "58414a052459775a2b6d9f15",
+     "slot": "mod_handguard"
+    }
+   ],
+   "rootId": "58414a052459775a2b6d9f15",
+   "magazine": "57616a9e2459773c7a400234",
+   "magazineId": "58414a052459775a2b6d9f1c",
+   "ammo": [
+    "560d5e524bdc2d25448b4571"
+   ],
+   "price": 26840,
+   "reload": "ExternalMagazine",
+   "scav": 19.3,
+   "pmc": 51.81
+  },
+  {
+   "name": "weapon_izhmeh_mr133_12g",
+   "tpl": "54491c4f4bdc2db1078b4568",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "e0a141f3-1dee-49e7-b042-654ea46c36b5",
+     "tpl": "56083a334bdc2dc8488b4571",
+     "parent": "7ffb5d46-bfd9-4653-b46b-3ec4bec40ac4",
+     "slot": "mod_stock"
+    },
+    {
+     "id": "483535a4-0f66-4a0e-8fcb-8e944ef36cac",
+     "tpl": "56deee15d2720bee328b4567",
+     "parent": "7ffb5d46-bfd9-4653-b46b-3ec4bec40ac4",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "ff068c0d-ca99-4ea4-9e16-e2cdfe6325d6",
+     "tpl": "55d45d3f4bdc2d972f8b456c",
+     "parent": "7ffb5d46-bfd9-4653-b46b-3ec4bec40ac4",
+     "slot": "mod_handguard"
+    },
+    {
+     "id": "0f1b4460-be4f-4c3e-b0fa-00ca8b4a0a4d",
+     "tpl": "55d4491a4bdc2d882f8b456e",
+     "parent": "7ffb5d46-bfd9-4653-b46b-3ec4bec40ac4",
+     "slot": "mod_barrel"
+    }
+   ],
+   "rootId": "7ffb5d46-bfd9-4653-b46b-3ec4bec40ac4",
+   "magazine": "56deee15d2720bee328b4567",
+   "magazineId": "483535a4-0f66-4a0e-8fcb-8e944ef36cac",
+   "ammo": [
+    "560d5e524bdc2d25448b4571"
+   ],
+   "price": 27385,
+   "reload": "InternalMagazine",
+   "scav": 19.11,
+   "pmc": 52.33
+  },
+  {
+   "name": "weapon_zmz_pp-9_9x18pmm",
+   "tpl": "57f4c844245977379d5c14d1",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "5841427d24597752602fdcf1",
+     "tpl": "57d1519e24597714373db79d",
+     "parent": "5841427d24597752602fdcc7",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "584149ad2459775a7726350d",
+     "tpl": "57d152ec245977144076ccdf",
+     "parent": "5841427d24597752602fdcc7",
+     "slot": "mod_pistol_grip"
+    }
+   ],
+   "rootId": "5841427d24597752602fdcc7",
+   "magazine": "57d1519e24597714373db79d",
+   "magazineId": "5841427d24597752602fdcf1",
+   "ammo": [
+    "573718ba2459775a75491131",
+    "573719762459775a626ccbc1",
+    "573719df2459775a626ccbc2",
+    "57371aab2459775a77142f22",
+    "57371b192459775a9f58a5e0",
+    "57371e4124597760ff7b25f1",
+    "57371eb62459776125652ac1",
+    "57371f2b24597761224311f1",
+    "57371f8d24597761006c6a81",
+    "5737201124597760fc4431f1",
+    "5737207f24597760ff7b25f2",
+    "573720e02459776143012541",
+    "57372140245977611f70ee91",
+    "5737218f245977612125ba51"
+   ],
+   "price": 29600,
+   "reload": "ExternalMagazine",
+   "scav": 18.38,
+   "pmc": 54.41
+  },
+  {
+   "name": "weapon_izhmash_aks74u_545x39",
+   "tpl": "57dc2fa62459775949412633",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "6afa52bf3d2787af8b20415a",
+     "tpl": "57dc334d245977597164366f",
+     "parent": "6afa52bf3d2787af8b204154",
+     "slot": "mod_reciever"
+    },
+    {
+     "id": "6afa52bf3d2787af8b204159",
+     "tpl": "57dc324a24597759501edc20",
+     "parent": "6afa52bf3d2787af8b204154",
+     "slot": "mod_muzzle"
+    },
+    {
+     "id": "6afa52bf3d2787af8b204158",
+     "tpl": "55d4837c4bdc2d1d4e8b456c",
+     "parent": "6afa52bf3d2787af8b204154",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "6afa52bf3d2787af8b204157",
+     "tpl": "57dc347d245977596754e7a1",
+     "parent": "6afa52bf3d2787af8b204154",
+     "slot": "mod_stock"
+    },
+    {
+     "id": "6afa52bf3d2787af8b204156",
+     "tpl": "5649ad3f4bdc2df8348b4585",
+     "parent": "6afa52bf3d2787af8b204154",
+     "slot": "mod_pistol_grip"
+    },
+    {
+     "id": "6afa52bf3d2787af8b204155",
+     "tpl": "57dc32dc245977596d4ef3d3",
+     "parent": "6afa52bf3d2787af8b204154",
+     "slot": "mod_handguard"
+    }
+   ],
+   "rootId": "6afa52bf3d2787af8b204154",
+   "magazine": "55d4837c4bdc2d1d4e8b456c",
+   "magazineId": "6afa52bf3d2787af8b204158",
+   "ammo": [
+    "56dfef82d2720bbd668b4567",
+    "56dff026d2720bb8668b4567",
+    "56dff061d2720bb5668b4567",
+    "56dff0bed2720bb0668b4567",
+    "56dff216d2720bbd668b4568",
+    "56dff2ced2720bb4668b4567",
+    "56dff338d2720bbd668b4569",
+    "56dff3afd2720bba668b4567",
+    "56dff421d2720b5f5a8b4567",
+    "56dff4a2d2720bbd668b456a",
+    "56dff4ecd2720b5f5a8b4568"
+   ],
+   "price": 33320,
+   "reload": "ExternalMagazine",
+   "scav": 17.32,
+   "pmc": 57.72
+  },
+  {
+   "name": "weapon_zmz_pp-91_9x18pm",
+   "tpl": "57d14d2524597714373db789",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "6afa53433d2787af8b204165",
+     "tpl": "57d14e1724597714010c3f4b",
+     "parent": "6afa53433d2787af8b204163",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "6afa53433d2787af8b204164",
+     "tpl": "57d152ec245977144076ccdf",
+     "parent": "6afa53433d2787af8b204163",
+     "slot": "mod_pistol_grip"
+    }
+   ],
+   "rootId": "6afa53433d2787af8b204163",
+   "magazine": "57d14e1724597714010c3f4b",
+   "magazineId": "6afa53433d2787af8b204165",
+   "ammo": [
+    "573718ba2459775a75491131",
+    "573719762459775a626ccbc1",
+    "573719df2459775a626ccbc2",
+    "57371b192459775a9f58a5e0",
+    "57371e4124597760ff7b25f1",
+    "57371eb62459776125652ac1",
+    "57371f2b24597761224311f1",
+    "57371f8d24597761006c6a81",
+    "5737201124597760fc4431f1",
+    "5737207f24597760ff7b25f2",
+    "573720e02459776143012541",
+    "57372140245977611f70ee91",
+    "5737218f245977612125ba51"
+   ],
+   "price": 41700,
+   "reload": "ExternalMagazine",
+   "scav": 0,
+   "pmc": 64.58
+  },
+  {
+   "name": "weapon_zmz_pp-91_9x18pm",
+   "tpl": "57d14d2524597714373db789",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "57ee35422459776d4e72158a",
+     "tpl": "57d1519e24597714373db79d",
+     "parent": "57ee35422459776d4e721588",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "57ee35422459776d4e721589",
+     "tpl": "57d152ec245977144076ccdf",
+     "parent": "57ee35422459776d4e721588",
+     "slot": "mod_pistol_grip"
+    }
+   ],
+   "rootId": "57ee35422459776d4e721588",
+   "magazine": "57d1519e24597714373db79d",
+   "magazineId": "57ee35422459776d4e72158a",
+   "ammo": [
+    "573718ba2459775a75491131",
+    "573719762459775a626ccbc1",
+    "573719df2459775a626ccbc2",
+    "57371b192459775a9f58a5e0",
+    "57371e4124597760ff7b25f1",
+    "57371eb62459776125652ac1",
+    "57371f2b24597761224311f1",
+    "57371f8d24597761006c6a81",
+    "5737201124597760fc4431f1",
+    "5737207f24597760ff7b25f2",
+    "573720e02459776143012541",
+    "57372140245977611f70ee91",
+    "5737218f245977612125ba51"
+   ],
+   "price": 42700,
+   "reload": "ExternalMagazine",
+   "scav": 0,
+   "pmc": 65.35
+  },
+  {
+   "name": "weapon_izhmash_ak74n_545x39",
+   "tpl": "5644bd2b4bdc2d3b4c8b4572",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "0dce0a21-d5e0-4b48-98ed-b098e34a86df",
+     "tpl": "55d482194bdc2d1d4e8b456b",
+     "parent": "ec044470-1d19-489c-a3f6-7969185f54da",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "260b7939-ee44-4e86-9b3f-0ced8d05bd80",
+     "tpl": "5649b1c04bdc2d16268b457c",
+     "parent": "ec044470-1d19-489c-a3f6-7969185f54da",
+     "slot": "mod_stock"
+    },
+    {
+     "id": "fae0c828-8fb2-49c2-8bcd-d2d67cf5562e",
+     "tpl": "5649d9a14bdc2d79388b4580",
+     "parent": "ec044470-1d19-489c-a3f6-7969185f54da",
+     "slot": "mod_sight_rear"
+    },
+    {
+     "id": "60d4ae45-22ea-427f-9ca0-326c1a760e3a",
+     "tpl": "5649af884bdc2d1b2b8b4589",
+     "parent": "ec044470-1d19-489c-a3f6-7969185f54da",
+     "slot": "mod_reciever"
+    },
+    {
+     "id": "7d975d6b-aea4-467d-b9ec-83b332153aae",
+     "tpl": "5649ad3f4bdc2df8348b4585",
+     "parent": "ec044470-1d19-489c-a3f6-7969185f54da",
+     "slot": "mod_pistol_grip"
+    },
+    {
+     "id": "36850ea7-2cef-4fb4-be91-57b6fc77de0e",
+     "tpl": "5649aa744bdc2ded0b8b457e",
+     "parent": "ec044470-1d19-489c-a3f6-7969185f54da",
+     "slot": "mod_muzzle"
+    },
+    {
+     "id": "264d0239-8416-4929-93e6-b0e6eba0d7e8",
+     "tpl": "5648b0744bdc2d363b8b4578",
+     "parent": "ec044470-1d19-489c-a3f6-7969185f54da",
+     "slot": "mod_handguard"
+    }
+   ],
+   "rootId": "ec044470-1d19-489c-a3f6-7969185f54da",
+   "magazine": "55d482194bdc2d1d4e8b456b",
+   "magazineId": "0dce0a21-d5e0-4b48-98ed-b098e34a86df",
+   "ammo": [
+    "56dfef82d2720bbd668b4567",
+    "56dff026d2720bb8668b4567",
+    "56dff061d2720bb5668b4567",
+    "56dff0bed2720bb0668b4567",
+    "56dff216d2720bbd668b4568",
+    "56dff2ced2720bb4668b4567",
+    "56dff338d2720bbd668b4569",
+    "56dff3afd2720bba668b4567",
+    "56dff421d2720b5f5a8b4567",
+    "56dff4a2d2720bbd668b456a",
+    "56dff4ecd2720b5f5a8b4568"
+   ],
+   "price": 44740,
+   "reload": "ExternalMagazine",
+   "scav": 0,
+   "pmc": 66.89
+  },
+  {
+   "name": "weapon_izhmeh_mr133_12g",
+   "tpl": "54491c4f4bdc2db1078b4568",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "325354c4-a955-4dd4-b29d-9e512d1f03b5",
+     "tpl": "56083be64bdc2d20478b456f",
+     "parent": "78c72a1d-50c6-41d2-b6af-196910e46198",
+     "slot": "mod_stock"
+    },
+    {
+     "id": "eb4633d1-3176-4279-9af7-8784e1da8d8f",
+     "tpl": "55d485804bdc2d8c2f8b456b",
+     "parent": "78c72a1d-50c6-41d2-b6af-196910e46198",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "d65d332e-b2f7-44fd-9b92-39de030333c9",
+     "tpl": "55d45f484bdc2d972f8b456d",
+     "parent": "78c72a1d-50c6-41d2-b6af-196910e46198",
+     "slot": "mod_handguard"
+    },
+    {
+     "id": "69c67a8c-8759-4891-83b9-f881df0a4528",
+     "tpl": "558032614bdc2de7118b4585",
+     "parent": "d65d332e-b2f7-44fd-9b92-39de030333c9",
+     "slot": "mod_foregrip"
+    },
+    {
+     "id": "ddb1558f-6230-4050-aae2-4866cb7639ea",
+     "tpl": "55d4491a4bdc2d882f8b456e",
+     "parent": "78c72a1d-50c6-41d2-b6af-196910e46198",
+     "slot": "mod_barrel"
+    }
+   ],
+   "rootId": "78c72a1d-50c6-41d2-b6af-196910e46198",
+   "magazine": "55d485804bdc2d8c2f8b456b",
+   "magazineId": "eb4633d1-3176-4279-9af7-8784e1da8d8f",
+   "ammo": [
+    "560d5e524bdc2d25448b4571"
+   ],
+   "price": 47035,
+   "reload": "InternalMagazine",
+   "scav": 0,
+   "pmc": 68.58
+  },
+  {
+   "name": "weapon_izhmeh_mr153_12g",
+   "tpl": "56dee2bdd2720bc8328b4567",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "56ffb5e8d2720b483b8b45b5",
+     "tpl": "55d48a634bdc2d8b2f8b456a",
+     "parent": "56ffb5e8d2720b483b8b45a8",
+     "slot": "mod_mount"
+    },
+    {
+     "id": "570fdbb9d2720bc0458b4584",
+     "tpl": "570fd721d2720bc5458b4596",
+     "parent": "56ffb5e8d2720b483b8b45b5",
+     "slot": "mod_scope"
+    },
+    {
+     "id": "56ffb5e8d2720b483b8b45b4",
+     "tpl": "56083be64bdc2d20478b456f",
+     "parent": "56ffb5e8d2720b483b8b45a8",
+     "slot": "mod_stock"
+    },
+    {
+     "id": "56ffb5e8d2720b483b8b45b3",
+     "tpl": "56deeefcd2720bc8328b4568",
+     "parent": "56ffb5e8d2720b483b8b45a8",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "56ffb5e8d2720b483b8b45b2",
+     "tpl": "56deed6ed2720b4c698b4583",
+     "parent": "56ffb5e8d2720b483b8b45a8",
+     "slot": "mod_handguard"
+    },
+    {
+     "id": "56ffb5e8d2720b483b8b45b1",
+     "tpl": "56deec93d2720bec348b4568",
+     "parent": "56ffb5e8d2720b483b8b45a8",
+     "slot": "mod_barrel"
+    },
+    {
+     "id": "56ffb5e8d2720b483b8b45ce",
+     "tpl": "560838c94bdc2d77798b4569",
+     "parent": "56ffb5e8d2720b483b8b45b1",
+     "slot": "mod_muzzle"
+    }
+   ],
+   "rootId": "56ffb5e8d2720b483b8b45a8",
+   "magazine": "56deeefcd2720bc8328b4568",
+   "magazineId": "56ffb5e8d2720b483b8b45b3",
+   "ammo": [
+    "560d5e524bdc2d25448b4571"
+   ],
+   "price": 58880,
+   "reload": "InternalMagazine",
+   "scav": 0,
+   "pmc": 76.73
+  },
+  {
+   "name": "weapon_izhmeh_mr133_12g",
+   "tpl": "54491c4f4bdc2db1078b4568",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "6afa541a3d2787af8b204172",
+     "tpl": "55d48a634bdc2d8b2f8b456a",
+     "parent": "6afa541a3d2787af8b20416c",
+     "slot": "mod_mount_001"
+    },
+    {
+     "id": "6afa541a3d2787af8b204173",
+     "tpl": "570fd721d2720bc5458b4596",
+     "parent": "6afa541a3d2787af8b204172",
+     "slot": "mod_scope"
+    },
+    {
+     "id": "6afa541a3d2787af8b204171",
+     "tpl": "56083cba4bdc2de22e8b456f",
+     "parent": "6afa541a3d2787af8b20416c",
+     "slot": "mod_stock"
+    },
+    {
+     "id": "6afa541a3d2787af8b204170",
+     "tpl": "55d484b44bdc2d1d4e8b456d",
+     "parent": "6afa541a3d2787af8b20416c",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "6afa541a3d2787af8b20416f",
+     "tpl": "55d45f484bdc2d972f8b456d",
+     "parent": "6afa541a3d2787af8b20416c",
+     "slot": "mod_handguard"
+    },
+    {
+     "id": "6afa541a3d2787af8b20416d",
+     "tpl": "55d4491a4bdc2d882f8b456e",
+     "parent": "6afa541a3d2787af8b20416c",
+     "slot": "mod_barrel"
+    },
+    {
+     "id": "6afa541a3d2787af8b20416e",
+     "tpl": "560838c94bdc2d77798b4569",
+     "parent": "6afa541a3d2787af8b20416d",
+     "slot": "mod_muzzle"
+    }
+   ],
+   "rootId": "6afa541a3d2787af8b20416c",
+   "magazine": "55d484b44bdc2d1d4e8b456d",
+   "magazineId": "6afa541a3d2787af8b204170",
+   "ammo": [
+    "560d5e524bdc2d25448b4571"
+   ],
+   "price": 59319,
+   "reload": "InternalMagazine",
+   "scav": 0,
+   "pmc": 77.02
+  },
+  {
+   "name": "weapon_izhmash_ak74n_545x39",
+   "tpl": "5644bd2b4bdc2d3b4c8b4572",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "3598371e-f8c0-481a-b4cd-d2cc5f775340",
+     "tpl": "564ca9df4bdc2d35148b4569",
+     "parent": "942a2f48-7cc0-4f44-8d43-699ffafe5ec2",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "0aa80970-7be9-4407-b906-7c7e8f012b0d",
+     "tpl": "5649b0fc4bdc2d17108b4588",
+     "parent": "942a2f48-7cc0-4f44-8d43-699ffafe5ec2",
+     "slot": "mod_stock"
+    },
+    {
+     "id": "1710bb1c-6b53-4a1e-b0ba-83ee2fa2fbed",
+     "tpl": "5649b0544bdc2d1b2b8b458a",
+     "parent": "942a2f48-7cc0-4f44-8d43-699ffafe5ec2",
+     "slot": "mod_sight_rear"
+    },
+    {
+     "id": "8bcc74a5-2e44-43d7-ad05-26b06f39ffda",
+     "tpl": "5649ae4a4bdc2d1b2b8b4588",
+     "parent": "942a2f48-7cc0-4f44-8d43-699ffafe5ec2",
+     "slot": "mod_pistol_grip"
+    },
+    {
+     "id": "c2cd034f-d91b-4a28-bc38-fa0e458e816c",
+     "tpl": "5649aa744bdc2ded0b8b457e",
+     "parent": "942a2f48-7cc0-4f44-8d43-699ffafe5ec2",
+     "slot": "mod_muzzle"
+    },
+    {
+     "id": "cc04e175-4ea1-4ae3-8358-36850f797977",
+     "tpl": "5648ae314bdc2d3d1c8b457f",
+     "parent": "942a2f48-7cc0-4f44-8d43-699ffafe5ec2",
+     "slot": "mod_handguard"
+    },
+    {
+     "id": "2a31cf76-fd0c-4f06-a43f-1e401f618e58",
+     "tpl": "558032614bdc2de7118b4585",
+     "parent": "cc04e175-4ea1-4ae3-8358-36850f797977",
+     "slot": "mod_foregrip"
+    }
+   ],
+   "rootId": "942a2f48-7cc0-4f44-8d43-699ffafe5ec2",
+   "magazine": "564ca9df4bdc2d35148b4569",
+   "magazineId": "3598371e-f8c0-481a-b4cd-d2cc5f775340",
+   "ammo": [
+    "56dfef82d2720bbd668b4567",
+    "56dff026d2720bb8668b4567",
+    "56dff061d2720bb5668b4567",
+    "56dff0bed2720bb0668b4567",
+    "56dff216d2720bbd668b4568",
+    "56dff2ced2720bb4668b4567",
+    "56dff338d2720bbd668b4569",
+    "56dff3afd2720bba668b4567",
+    "56dff421d2720b5f5a8b4567",
+    "56dff4a2d2720bbd668b456a",
+    "56dff4ecd2720b5f5a8b4568"
+   ],
+   "price": 60390,
+   "reload": "ExternalMagazine",
+   "scav": 0,
+   "pmc": 77.71
+  },
+  {
+   "name": "weapon_izhmash_ak74n_545x39",
+   "tpl": "5644bd2b4bdc2d3b4c8b4572",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "56ffb5e8d2720b483b8b45b0",
+     "tpl": "564ca99c4bdc2d16268b4589",
+     "parent": "56ffb5e8d2720b483b8b45a7",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "56ffb5e8d2720b483b8b45af",
+     "tpl": "5649b0fc4bdc2d17108b4588",
+     "parent": "56ffb5e8d2720b483b8b45a7",
+     "slot": "mod_stock"
+    },
+    {
+     "id": "56ffc742d2720b9a3b8b4589",
+     "tpl": "5649b0544bdc2d1b2b8b458a",
+     "parent": "56ffb5e8d2720b483b8b45a7",
+     "slot": "mod_sight_rear"
+    },
+    {
+     "id": "56ffb5e8d2720b483b8b45ad",
+     "tpl": "5649af094bdc2df8348b4586",
+     "parent": "56ffb5e8d2720b483b8b45a7",
+     "slot": "mod_reciever"
+    },
+    {
+     "id": "570fd976d2720bc7458b4585",
+     "tpl": "5648b6ff4bdc2d3d1c8b4581",
+     "parent": "56ffb5e8d2720b483b8b45ad",
+     "slot": "mod_mount"
+    },
+    {
+     "id": "570fda9ed2720bc3458b45a2",
+     "tpl": "570fd79bd2720bc7458b4583",
+     "parent": "570fd976d2720bc7458b4585",
+     "slot": "mod_scope"
+    },
+    {
+     "id": "56ffb5e8d2720b483b8b45ac",
+     "tpl": "5649ae4a4bdc2d1b2b8b4588",
+     "parent": "56ffb5e8d2720b483b8b45a7",
+     "slot": "mod_pistol_grip"
+    },
+    {
+     "id": "56ffb5e8d2720b483b8b45ab",
+     "tpl": "5649aa744bdc2ded0b8b457e",
+     "parent": "56ffb5e8d2720b483b8b45a7",
+     "slot": "mod_muzzle"
+    },
+    {
+     "id": "292ded7c-208c-4fb4-97eb-dc478bdddd85",
+     "tpl": "5648b4534bdc2d3d1c8b4580",
+     "parent": "56ffb5e8d2720b483b8b45a7",
+     "slot": "mod_handguard"
+    },
+    {
+     "id": "4d65c0c8-6564-4458-b25f-5f1b7bbda89a",
+     "tpl": "560d657b4bdc2da74d8b4572",
+     "parent": "292ded7c-208c-4fb4-97eb-dc478bdddd85",
+     "slot": "mod_tactical_001"
+    }
+   ],
+   "rootId": "56ffb5e8d2720b483b8b45a7",
+   "magazine": "564ca99c4bdc2d16268b4589",
+   "magazineId": "56ffb5e8d2720b483b8b45b0",
+   "ammo": [
+    "56dfef82d2720bbd668b4567",
+    "56dff026d2720bb8668b4567",
+    "56dff061d2720bb5668b4567",
+    "56dff0bed2720bb0668b4567",
+    "56dff216d2720bbd668b4568",
+    "56dff2ced2720bb4668b4567",
+    "56dff338d2720bbd668b4569",
+    "56dff3afd2720bba668b4567",
+    "56dff421d2720b5f5a8b4567",
+    "56dff4a2d2720bbd668b456a",
+    "56dff4ecd2720b5f5a8b4568"
+   ],
+   "price": 65107,
+   "reload": "ExternalMagazine",
+   "scav": 0,
+   "pmc": 80.69
+  },
+  {
+   "name": "weapon_zmz_pp-91-01_9x18pm",
+   "tpl": "57f3c6bd24597738e730fa2f",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "5841427d24597752602fdcf0",
+     "tpl": "57d1519e24597714373db79d",
+     "parent": "5841427d24597752602fdcc6",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "5841427d24597752602fdcef",
+     "tpl": "57f3c7e024597738ea4ba286",
+     "parent": "5841427d24597752602fdcc6",
+     "slot": "mod_muzzle"
+    },
+    {
+     "id": "5841427d24597752602fdd05",
+     "tpl": "57f3c8cc2459773ec4480328",
+     "parent": "5841427d24597752602fdcef",
+     "slot": "mod_muzzle"
+    },
+    {
+     "id": "5841427d24597752602fdcee",
+     "tpl": "57d152ec245977144076ccdf",
+     "parent": "5841427d24597752602fdcc6",
+     "slot": "mod_pistol_grip"
+    }
+   ],
+   "rootId": "5841427d24597752602fdcc6",
+   "magazine": "57d1519e24597714373db79d",
+   "magazineId": "5841427d24597752602fdcf0",
+   "ammo": [
+    "573718ba2459775a75491131",
+    "573719762459775a626ccbc1",
+    "573719df2459775a626ccbc2",
+    "57371b192459775a9f58a5e0",
+    "57371e4124597760ff7b25f1",
+    "57371eb62459776125652ac1",
+    "57371f2b24597761224311f1",
+    "57371f8d24597761006c6a81",
+    "5737201124597760fc4431f1",
+    "5737207f24597760ff7b25f2",
+    "573720e02459776143012541",
+    "57372140245977611f70ee91",
+    "5737218f245977612125ba51"
+   ],
+   "price": 73100,
+   "reload": "ExternalMagazine",
+   "scav": 0,
+   "pmc": 85.5
+  },
+  {
+   "name": "weapon_izhmash_sv-98_762x54r",
+   "tpl": "55801eed4bdc2d89578b4588",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "bd3ea699-1279-4481-a8a9-868182505bdd",
+     "tpl": "560e620e4bdc2d724b8b456b",
+     "parent": "709ef40a-6686-4105-8a1a-0980d4bd43f4",
+     "slot": "mod_muzzle"
+    },
+    {
+     "id": "7a5e4c61-21fb-4f78-a721-7d674ef6b067",
+     "tpl": "56083e1b4bdc2dc8488b4572",
+     "parent": "709ef40a-6686-4105-8a1a-0980d4bd43f4",
+     "slot": "mod_sight_rear"
+    },
+    {
+     "id": "4521e180-c9ce-439c-9508-8f248f39e3f8",
+     "tpl": "559ba5b34bdc2d1f1a8b4582",
+     "parent": "709ef40a-6686-4105-8a1a-0980d4bd43f4",
+     "slot": "mod_magazine"
+    }
+   ],
+   "rootId": "709ef40a-6686-4105-8a1a-0980d4bd43f4",
+   "magazine": "559ba5b34bdc2d1f1a8b4582",
+   "magazineId": "4521e180-c9ce-439c-9508-8f248f39e3f8",
+   "ammo": [
+    "560d61e84bdc2da74d8b4571"
+   ],
+   "price": 75880,
+   "reload": "ExternalMagazine",
+   "scav": 0,
+   "pmc": 87.11
+  },
+  {
+   "name": "weapon_izhmash_sv-98_762x54r",
+   "tpl": "55801eed4bdc2d89578b4588",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "5a3a860686f7746c1e64bb33",
+     "tpl": "56ea8222d2720b69698b4567",
+     "parent": "5a3a860686f7746c1e64bb2e",
+     "slot": "mod_bipod"
+    },
+    {
+     "id": "5a3a860686f7746c1e64bb32",
+     "tpl": "560e620e4bdc2d724b8b456b",
+     "parent": "5a3a860686f7746c1e64bb2e",
+     "slot": "mod_muzzle"
+    },
+    {
+     "id": "5a3a860686f7746c1e64bb31",
+     "tpl": "56083eab4bdc2d26448b456a",
+     "parent": "5a3a860686f7746c1e64bb2e",
+     "slot": "mod_tactical"
+    },
+    {
+     "id": "5a3a860686f7746c1e64bb30",
+     "tpl": "56083e1b4bdc2dc8488b4572",
+     "parent": "5a3a860686f7746c1e64bb2e",
+     "slot": "mod_sight_rear"
+    },
+    {
+     "id": "5a3a860686f7746c1e64bb2f",
+     "tpl": "559ba5b34bdc2d1f1a8b4582",
+     "parent": "5a3a860686f7746c1e64bb2e",
+     "slot": "mod_magazine"
+    }
+   ],
+   "rootId": "5a3a860686f7746c1e64bb2e",
+   "magazine": "559ba5b34bdc2d1f1a8b4582",
+   "magazineId": "5a3a860686f7746c1e64bb2f",
+   "ammo": [
+    "560d61e84bdc2da74d8b4571"
+   ],
+   "price": 82430,
+   "reload": "ExternalMagazine",
+   "scav": 0,
+   "pmc": 90.79
+  },
+  {
+   "name": "weapon_izhmash_sv-98_762x54r",
+   "tpl": "55801eed4bdc2d89578b4588",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "570fdbb9d2720bc0458b4589",
+     "tpl": "56ea8222d2720b69698b4567",
+     "parent": "570fdbb9d2720bc0458b4583",
+     "slot": "mod_bipod"
+    },
+    {
+     "id": "570fdbb9d2720bc0458b4588",
+     "tpl": "560e620e4bdc2d724b8b456b",
+     "parent": "570fdbb9d2720bc0458b4583",
+     "slot": "mod_muzzle"
+    },
+    {
+     "id": "570fdbb9d2720bc0458b4587",
+     "tpl": "56083eab4bdc2d26448b456a",
+     "parent": "570fdbb9d2720bc0458b4583",
+     "slot": "mod_tactical"
+    },
+    {
+     "id": "570fdbb9d2720bc0458b4586",
+     "tpl": "56ea70acd2720b844b8b4594",
+     "parent": "570fdbb9d2720bc0458b4583",
+     "slot": "mod_scope"
+    },
+    {
+     "id": "570fdbb9d2720bc0458b4585",
+     "tpl": "559ba5b34bdc2d1f1a8b4582",
+     "parent": "570fdbb9d2720bc0458b4583",
+     "slot": "mod_magazine"
+    }
+   ],
+   "rootId": "570fdbb9d2720bc0458b4583",
+   "magazine": "559ba5b34bdc2d1f1a8b4582",
+   "magazineId": "570fdbb9d2720bc0458b4585",
+   "ammo": [
+    "560d61e84bdc2da74d8b4571"
+   ],
+   "price": 82555,
+   "reload": "ExternalMagazine",
+   "scav": 0,
+   "pmc": 90.86
+  },
+  {
+   "name": "weapon_izhmash_sv-98_762x54r",
+   "tpl": "55801eed4bdc2d89578b4588",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "1613411992868715111",
+     "tpl": "559ba5b34bdc2d1f1a8b4582",
+     "parent": "1613411947903362577",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "1613411981904439728",
+     "tpl": "570fd721d2720bc5458b4596",
+     "parent": "1613411947903362577",
+     "slot": "mod_scope"
+    }
+   ],
+   "rootId": "1613411947903362577",
+   "magazine": "559ba5b34bdc2d1f1a8b4582",
+   "magazineId": "1613411992868715111",
+   "ammo": [
+    "560d61e84bdc2da74d8b4571"
+   ],
+   "price": 91570,
+   "reload": "ExternalMagazine",
+   "scav": 0,
+   "pmc": 95.69
+  },
+  {
+   "name": "weapon_izhmeh_mr153_12g",
+   "tpl": "56dee2bdd2720bc8328b4567",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "1613108944442083292",
+     "tpl": "55d48ebc4bdc2d8c2f8b456c",
+     "parent": "1613036024127095521",
+     "slot": "mod_mount_000"
+    },
+    {
+     "id": "57ee4a472459771b373634d9",
+     "tpl": "560d657b4bdc2da74d8b4572",
+     "parent": "1613108944442083292",
+     "slot": "mod_tactical_002"
+    },
+    {
+     "id": "1613036071765226532",
+     "tpl": "56083a334bdc2dc8488b4571",
+     "parent": "1613036024127095521",
+     "slot": "mod_stock"
+    },
+    {
+     "id": "57ee4a5a2459771c3024681f",
+     "tpl": "544a39de4bdc2d24388b4567",
+     "parent": "1613036071765226532",
+     "slot": "mod_scope"
+    },
+    {
+     "id": "161303604072872264",
+     "tpl": "56deeefcd2720bc8328b4568",
+     "parent": "1613036024127095521",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "1613036147623128756",
+     "tpl": "56deed6ed2720b4c698b4583",
+     "parent": "1613036024127095521",
+     "slot": "mod_handguard"
+    },
+    {
+     "id": "1613036036294001113",
+     "tpl": "56deec93d2720bec348b4568",
+     "parent": "1613036024127095521",
+     "slot": "mod_barrel"
+    },
+    {
+     "id": "1613036032522162972",
+     "tpl": "560838c94bdc2d77798b4569",
+     "parent": "1613036036294001113",
+     "slot": "mod_muzzle"
+    }
+   ],
+   "rootId": "1613036024127095521",
+   "magazine": "56deeefcd2720bc8328b4568",
+   "magazineId": "161303604072872264",
+   "ammo": [
+    "560d5e524bdc2d25448b4571"
+   ],
+   "price": 97568,
+   "reload": "InternalMagazine",
+   "scav": 0,
+   "pmc": 98.78
+  },
+  {
+   "name": "weapon_izhmash_ak74n_545x39",
+   "tpl": "5644bd2b4bdc2d3b4c8b4572",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "1613798826495125577",
+     "tpl": "5649b2314bdc2d79388b4576",
+     "parent": "ak74zenitco",
+     "slot": "mod_stock"
+    },
+    {
+     "id": "1613798828921770980",
+     "tpl": "5649be884bdc2d79388b4577",
+     "parent": "1613798826495125577",
+     "slot": "mod_stock"
+    },
+    {
+     "id": "1613798874152487480",
+     "tpl": "56eabf3bd2720b75698b4569",
+     "parent": "1613798828921770980",
+     "slot": "mod_stock_000"
+    },
+    {
+     "id": "1613798802992852431",
+     "tpl": "5649ab884bdc2ded0b8b457f",
+     "parent": "ak74zenitco",
+     "slot": "mod_muzzle"
+    },
+    {
+     "id": "1613798798881769889",
+     "tpl": "5649ae4a4bdc2d1b2b8b4588",
+     "parent": "ak74zenitco",
+     "slot": "mod_pistol_grip"
+    },
+    {
+     "id": "1613798793772204780",
+     "tpl": "5648b4534bdc2d3d1c8b4580",
+     "parent": "ak74zenitco",
+     "slot": "mod_handguard"
+    },
+    {
+     "id": "1613798786836493045",
+     "tpl": "55d481904bdc2d8c2f8b456a",
+     "parent": "ak74zenitco",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "ak74b33",
+     "tpl": "5649af884bdc2d1b2b8b4589",
+     "parent": "ak74zenitco",
+     "slot": "mod_reciever"
+    }
+   ],
+   "rootId": "ak74zenitco",
+   "magazine": "55d481904bdc2d8c2f8b456a",
+   "magazineId": "1613798786836493045",
+   "ammo": [
+    "56dfef82d2720bbd668b4567",
+    "56dff026d2720bb8668b4567",
+    "56dff061d2720bb5668b4567",
+    "56dff0bed2720bb0668b4567",
+    "56dff216d2720bbd668b4568",
+    "56dff2ced2720bb4668b4567",
+    "56dff338d2720bbd668b4569",
+    "56dff3afd2720bba668b4567",
+    "56dff421d2720b5f5a8b4567",
+    "56dff4a2d2720bbd668b456a",
+    "56dff4ecd2720b5f5a8b4568"
+   ],
+   "price": 99800,
+   "reload": "ExternalMagazine",
+   "scav": 0,
+   "pmc": 99.9
+  },
+  {
+   "name": "weapon_colt_m4a1_556x45",
+   "tpl": "5447a9cd4bdc2dbd208b4567",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "88285b22-fc73-4bd3-a762-4f9279c3a03c",
+     "tpl": "55d44fd14bdc2d962f8b456e",
+     "parent": "9f4c7eba-960b-45df-b814-a57b55b9273d",
+     "slot": "mod_charge"
+    },
+    {
+     "id": "6af0036b-6d00-4fc6-866c-fd11da551842",
+     "tpl": "5649be884bdc2d79388b4577",
+     "parent": "9f4c7eba-960b-45df-b814-a57b55b9273d",
+     "slot": "mod_stock"
+    },
+    {
+     "id": "96e791bd-f356-485a-b6c1-603d1b78544a",
+     "tpl": "55d4ae6c4bdc2d8b2f8b456e",
+     "parent": "6af0036b-6d00-4fc6-866c-fd11da551842",
+     "slot": "mod_stock_000"
+    },
+    {
+     "id": "f355fbdc-7bee-4032-a49f-c10a01044be1",
+     "tpl": "55d355e64bdc2d962f8b4569",
+     "parent": "9f4c7eba-960b-45df-b814-a57b55b9273d",
+     "slot": "mod_reciever"
+    },
+    {
+     "id": "8e5ee1f3-2c14-47d7-bdf9-6407806ad5fd",
+     "tpl": "55d5f46a4bdc2d1b198b4567",
+     "parent": "f355fbdc-7bee-4032-a49f-c10a01044be1",
+     "slot": "mod_sight_rear"
+    },
+    {
+     "id": "4131b292-e15c-494c-8a34-05c39f3ab8e4",
+     "tpl": "55d459824bdc2d892f8b4573",
+     "parent": "f355fbdc-7bee-4032-a49f-c10a01044be1",
+     "slot": "mod_handguard"
+    },
+    {
+     "id": "77940f51-c5fc-4b98-a06c-6fb27f2f7d00",
+     "tpl": "55d35ee94bdc2d61338b4568",
+     "parent": "f355fbdc-7bee-4032-a49f-c10a01044be1",
+     "slot": "mod_barrel"
+    },
+    {
+     "id": "ab268885-7e57-4ac0-9229-8a42396b071d",
+     "tpl": "56ea8d2fd2720b7c698b4570",
+     "parent": "77940f51-c5fc-4b98-a06c-6fb27f2f7d00",
+     "slot": "mod_gas_block"
+    },
+    {
+     "id": "c173d6d1-ba71-4f23-ad8c-85ecb40849f0",
+     "tpl": "55d4af3a4bdc2d972f8b456f",
+     "parent": "ab268885-7e57-4ac0-9229-8a42396b071d",
+     "slot": "mod_sight_front"
+    },
+    {
+     "id": "7cdb1664-e9b8-4671-8e77-2bb5dd6da295",
+     "tpl": "544a38634bdc2d58388b4568",
+     "parent": "77940f51-c5fc-4b98-a06c-6fb27f2f7d00",
+     "slot": "mod_muzzle"
+    },
+    {
+     "id": "1e30cbb7-ab9b-452f-b1cb-5d9bca2e80d4",
+     "tpl": "5448c1d04bdc2dff2f8b4569",
+     "parent": "9f4c7eba-960b-45df-b814-a57b55b9273d",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "491a072e-bda1-41b5-91ee-192f9b53a556",
+     "tpl": "55d4b9964bdc2d1d4e8b456e",
+     "parent": "9f4c7eba-960b-45df-b814-a57b55b9273d",
+     "slot": "mod_pistol_grip"
+    }
+   ],
+   "rootId": "9f4c7eba-960b-45df-b814-a57b55b9273d",
+   "magazine": "5448c1d04bdc2dff2f8b4569",
+   "magazineId": "1e30cbb7-ab9b-452f-b1cb-5d9bca2e80d4",
+   "ammo": [
+    "54527a984bdc2d4e668b4567",
+    "54527ac44bdc2d36668b4567",
+    "m995"
+   ],
+   "price": 102385,
+   "reload": "ExternalMagazine",
+   "scav": 0,
+   "pmc": 101.19
+  },
+  {
+   "name": "weapon_izhmeh_mr133_12g",
+   "tpl": "54491c4f4bdc2db1078b4568",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "161338597694108324",
+     "tpl": "55d48a634bdc2d8b2f8b456a",
+     "parent": "1613385926277028918",
+     "slot": "mod_mount_001"
+    },
+    {
+     "id": "1613409875738695958",
+     "tpl": "57ae0171245977343c27bfcf",
+     "parent": "161338597694108324",
+     "slot": "mod_scope"
+    },
+    {
+     "id": "1613385963130330574",
+     "tpl": "55d45f484bdc2d972f8b456d",
+     "parent": "1613385926277028918",
+     "slot": "mod_handguard"
+    },
+    {
+     "id": "1613262129505618514",
+     "tpl": "558032614bdc2de7118b4585",
+     "parent": "1613385963130330574",
+     "slot": "mod_foregrip"
+    },
+    {
+     "id": "1613201119803874423",
+     "tpl": "560d657b4bdc2da74d8b4572",
+     "parent": "1613385963130330574",
+     "slot": "mod_tactical_000"
+    },
+    {
+     "id": "1613385941882410938",
+     "tpl": "56deeefcd2720bc8328b4568",
+     "parent": "1613385926277028918",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "1613385935850955583",
+     "tpl": "560835c74bdc2dc8488b456f",
+     "parent": "1613385926277028918",
+     "slot": "mod_barrel"
+    },
+    {
+     "id": "1613036029848448310",
+     "tpl": "56083be64bdc2d20478b456f",
+     "parent": "1613385926277028918",
+     "slot": "mod_stock"
+    }
+   ],
+   "rootId": "1613385926277028918",
+   "magazine": "56deeefcd2720bc8328b4568",
+   "magazineId": "1613385941882410938",
+   "ammo": [
+    "560d5e524bdc2d25448b4571"
+   ],
+   "price": 106967,
+   "reload": "InternalMagazine",
+   "scav": 0,
+   "pmc": 103.42
+  },
+  {
+   "name": "weapon_tochmash_vss_9x39",
+   "tpl": "57838ad32459774a17445cd2",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "58414a3f2459775a7726352e",
+     "tpl": "578395e82459774a0e553c7b",
+     "parent": "58414a3f2459775a7726352a",
+     "slot": "mod_stock"
+    },
+    {
+     "id": "58414a3f2459775a7726352d",
+     "tpl": "578395402459774a256959b5",
+     "parent": "58414a3f2459775a7726352a",
+     "slot": "mod_reciever"
+    },
+    {
+     "id": "58414a3f2459775a7726352c",
+     "tpl": "57838c962459774a1651ec63",
+     "parent": "58414a3f2459775a7726352a",
+     "slot": "mod_muzzle"
+    },
+    {
+     "id": "58414a3f2459775a77263530",
+     "tpl": "57838e1b2459774a256959b1",
+     "parent": "58414a3f2459775a7726352c",
+     "slot": "mod_sight_rear"
+    },
+    {
+     "id": "58414a3f2459775a7726352b",
+     "tpl": "57838f0b2459774a256959b2",
+     "parent": "58414a3f2459775a7726352a",
+     "slot": "mod_magazine"
+    }
+   ],
+   "rootId": "58414a3f2459775a7726352a",
+   "magazine": "57838f0b2459774a256959b2",
+   "magazineId": "58414a3f2459775a7726352b",
+   "ammo": [
+    "57a0dfb82459774d3078b56c",
+    "57a0e5022459774d1673f889"
+   ],
+   "price": 110428,
+   "reload": "ExternalMagazine",
+   "scav": 0,
+   "pmc": 105.08
+  },
+  {
+   "name": "weapon_colt_m4a1_556x45",
+   "tpl": "5447a9cd4bdc2dbd208b4567",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "1613799692303041032",
+     "tpl": "55d4887d4bdc2d962f8b4570",
+     "parent": "m4a1stock",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "1613799575124548594",
+     "tpl": "55d44fd14bdc2d962f8b456e",
+     "parent": "m4a1stock",
+     "slot": "mod_charge"
+    },
+    {
+     "id": "1613799503199901886",
+     "tpl": "55d355e64bdc2d962f8b4569",
+     "parent": "m4a1stock",
+     "slot": "mod_reciever"
+    },
+    {
+     "id": "1613799508235106047",
+     "tpl": "55d459824bdc2d892f8b4573",
+     "parent": "1613799503199901886",
+     "slot": "mod_handguard"
+    },
+    {
+     "id": "1613799505461513704",
+     "tpl": "55d3632e4bdc2d972f8b4569",
+     "parent": "1613799503199901886",
+     "slot": "mod_barrel"
+    },
+    {
+     "id": "1613799451228036841",
+     "tpl": "56ea8180d2720bf2698b456a",
+     "parent": "1613799505461513704",
+     "slot": "mod_muzzle"
+    },
+    {
+     "id": "1613799432720793084",
+     "tpl": "56ea8d2fd2720b7c698b4570",
+     "parent": "1613799505461513704",
+     "slot": "mod_gas_block"
+    },
+    {
+     "id": "1613799461417880286",
+     "tpl": "55d4af3a4bdc2d972f8b456f",
+     "parent": "1613799432720793084",
+     "slot": "mod_sight_front"
+    },
+    {
+     "id": "1613799457732475021",
+     "tpl": "55d5f46a4bdc2d1b198b4567",
+     "parent": "1613799503199901886",
+     "slot": "mod_sight_rear"
+    },
+    {
+     "id": "1613799480783284557",
+     "tpl": "5649be884bdc2d79388b4577",
+     "parent": "m4a1stock",
+     "slot": "mod_stock"
+    },
+    {
+     "id": "1613799436770945787",
+     "tpl": "55d4ae6c4bdc2d8b2f8b456e",
+     "parent": "1613799480783284557",
+     "slot": "mod_stock_000"
+    },
+    {
+     "id": "1613799443320408008",
+     "tpl": "55d4b9964bdc2d1d4e8b456e",
+     "parent": "m4a1stock",
+     "slot": "mod_pistol_grip"
+    }
+   ],
+   "rootId": "m4a1stock",
+   "magazine": "55d4887d4bdc2d962f8b4570",
+   "magazineId": "1613799692303041032",
+   "ammo": [
+    "54527a984bdc2d4e668b4567",
+    "54527ac44bdc2d36668b4567",
+    "m995"
+   ],
+   "price": 119500,
+   "reload": "ExternalMagazine",
+   "scav": 0,
+   "pmc": 109.32
+  },
+  {
+   "name": "weapon_tochmash_val_9x39",
+   "tpl": "57c44b372459772d2b39b8ce",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "5841482e2459775a050cdda6",
+     "tpl": "57c450252459772d28133253",
+     "parent": "5841482e2459775a050cdda1",
+     "slot": "mod_stock"
+    },
+    {
+     "id": "5841482e2459775a050cdda5",
+     "tpl": "57c44fa82459772d2d75e415",
+     "parent": "5841482e2459775a050cdda1",
+     "slot": "mod_pistol_grip"
+    },
+    {
+     "id": "5841482e2459775a050cdda4",
+     "tpl": "57838f9f2459774a150289a0",
+     "parent": "5841482e2459775a050cdda1",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "5841482e2459775a050cdda3",
+     "tpl": "57c44f4f2459772d2c627113",
+     "parent": "5841482e2459775a050cdda1",
+     "slot": "mod_reciever"
+    },
+    {
+     "id": "5841482e2459775a050cdda2",
+     "tpl": "57c44dd02459772d2e0ae249",
+     "parent": "5841482e2459775a050cdda1",
+     "slot": "mod_muzzle"
+    },
+    {
+     "id": "5841482e2459775a050cdda7",
+     "tpl": "57c44e7b2459772d28133248",
+     "parent": "5841482e2459775a050cdda2",
+     "slot": "mod_sight_rear"
+    }
+   ],
+   "rootId": "5841482e2459775a050cdda1",
+   "magazine": "57838f9f2459774a150289a0",
+   "magazineId": "5841482e2459775a050cdda4",
+   "ammo": [
+    "57a0dfb82459774d3078b56c",
+    "57a0e5022459774d1673f889"
+   ],
+   "price": 157178,
+   "reload": "ExternalMagazine",
+   "scav": 0,
+   "pmc": 125.37
+  },
+  {
+   "name": "weapon_izhmash_ak74n_545x39",
+   "tpl": "5644bd2b4bdc2d3b4c8b4572",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "6afa55a73d2787af8b20418f",
+     "tpl": "55d480c04bdc2d1d4e8b456a",
+     "parent": "6afa55a73d2787af8b204184",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "6afa55a73d2787af8b20418c",
+     "tpl": "5649b2314bdc2d79388b4576",
+     "parent": "6afa55a73d2787af8b204184",
+     "slot": "mod_stock"
+    },
+    {
+     "id": "6afa55a73d2787af8b20418d",
+     "tpl": "5649be884bdc2d79388b4577",
+     "parent": "6afa55a73d2787af8b20418c",
+     "slot": "mod_stock"
+    },
+    {
+     "id": "6afa55a73d2787af8b20418e",
+     "tpl": "55d4ae6c4bdc2d8b2f8b456e",
+     "parent": "6afa55a73d2787af8b20418d",
+     "slot": "mod_stock_000"
+    },
+    {
+     "id": "6afa55a73d2787af8b20418b",
+     "tpl": "5649b0544bdc2d1b2b8b458a",
+     "parent": "6afa55a73d2787af8b204184",
+     "slot": "mod_sight_rear"
+    },
+    {
+     "id": "6afa55a73d2787af8b20418a",
+     "tpl": "5649af884bdc2d1b2b8b4589",
+     "parent": "6afa55a73d2787af8b204184",
+     "slot": "mod_reciever"
+    },
+    {
+     "id": "6afa55a73d2787af8b204189",
+     "tpl": "5649ade84bdc2d1b2b8b4587",
+     "parent": "6afa55a73d2787af8b204184",
+     "slot": "mod_pistol_grip"
+    },
+    {
+     "id": "6afa55a73d2787af8b204188",
+     "tpl": "5649ab884bdc2ded0b8b457f",
+     "parent": "6afa55a73d2787af8b204184",
+     "slot": "mod_muzzle"
+    },
+    {
+     "id": "6afa55a73d2787af8b204185",
+     "tpl": "5648b4534bdc2d3d1c8b4580",
+     "parent": "6afa55a73d2787af8b204184",
+     "slot": "mod_handguard"
+    },
+    {
+     "id": "6afa55a73d2787af8b204187",
+     "tpl": "544a39de4bdc2d24388b4567",
+     "parent": "6afa55a73d2787af8b204185",
+     "slot": "mod_scope"
+    },
+    {
+     "id": "6afa55a73d2787af8b204186",
+     "tpl": "558032574bdc2d89578b458a",
+     "parent": "6afa55a73d2787af8b204185",
+     "slot": "mod_foregrip"
+    }
+   ],
+   "rootId": "6afa55a73d2787af8b204184",
+   "magazine": "55d480c04bdc2d1d4e8b456a",
+   "magazineId": "6afa55a73d2787af8b20418f",
+   "ammo": [
+    "56dfef82d2720bbd668b4567",
+    "56dff026d2720bb8668b4567",
+    "56dff061d2720bb5668b4567",
+    "56dff0bed2720bb0668b4567",
+    "56dff216d2720bbd668b4568",
+    "56dff2ced2720bb4668b4567",
+    "56dff338d2720bbd668b4569",
+    "56dff3afd2720bba668b4567",
+    "56dff421d2720b5f5a8b4567",
+    "56dff4a2d2720bbd668b456a",
+    "56dff4ecd2720b5f5a8b4568"
+   ],
+   "price": 158307,
+   "reload": "ExternalMagazine",
+   "scav": 0,
+   "pmc": 125.82
+  },
+  {
+   "name": "weapon_tochmash_vss_9x39",
+   "tpl": "57838ad32459774a17445cd2",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "1613561339192290228",
+     "tpl": "57486e672459770abd687134",
+     "parent": "1613561180789735049",
+     "slot": "mod_mount_004"
+    },
+    {
+     "id": "1613561193867033361",
+     "tpl": "57838f9f2459774a150289a0",
+     "parent": "1613561180789735049",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "1613561191341197386",
+     "tpl": "578395e82459774a0e553c7b",
+     "parent": "1613561180789735049",
+     "slot": "mod_stock"
+    },
+    {
+     "id": "161356118515308883",
+     "tpl": "57c44f4f2459772d2c627113",
+     "parent": "1613561180789735049",
+     "slot": "mod_reciever"
+    },
+    {
+     "id": "1613561184937576713",
+     "tpl": "57c44dd02459772d2e0ae249",
+     "parent": "1613561180789735049",
+     "slot": "mod_muzzle"
+    }
+   ],
+   "rootId": "1613561180789735049",
+   "magazine": "57838f9f2459774a150289a0",
+   "magazineId": "1613561193867033361",
+   "ammo": [
+    "57a0e5022459774d1673f889",
+    "57a0dfb82459774d3078b56c"
+   ],
+   "price": 161450,
+   "reload": "ExternalMagazine",
+   "scav": 0,
+   "pmc": 127.06
+  },
+  {
+   "name": "weapon_izhmeh_mr153_12g",
+   "tpl": "56dee2bdd2720bc8328b4567",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "57d2c27f2459771f00576f7d",
+     "tpl": "55d48a634bdc2d8b2f8b456a",
+     "parent": "57d2c27f2459771f00576f78",
+     "slot": "mod_mount"
+    },
+    {
+     "id": "57d2c27f2459771f00576f89",
+     "tpl": "57adff4f24597737f373b6e6",
+     "parent": "57d2c27f2459771f00576f7d",
+     "slot": "mod_scope"
+    },
+    {
+     "id": "57d2c27f2459771f00576f7c",
+     "tpl": "56083be64bdc2d20478b456f",
+     "parent": "57d2c27f2459771f00576f78",
+     "slot": "mod_stock"
+    },
+    {
+     "id": "57d2c27f2459771f00576f7b",
+     "tpl": "55d485804bdc2d8c2f8b456b",
+     "parent": "57d2c27f2459771f00576f78",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "57d2c27f2459771f00576f7a",
+     "tpl": "56deed6ed2720b4c698b4583",
+     "parent": "57d2c27f2459771f00576f78",
+     "slot": "mod_handguard"
+    },
+    {
+     "id": "57d2c27f2459771f00576f79",
+     "tpl": "56deec93d2720bec348b4568",
+     "parent": "57d2c27f2459771f00576f78",
+     "slot": "mod_barrel"
+    },
+    {
+     "id": "57d2c27f2459771f00576f88",
+     "tpl": "560838c94bdc2d77798b4569",
+     "parent": "57d2c27f2459771f00576f79",
+     "slot": "mod_muzzle"
+    }
+   ],
+   "rootId": "57d2c27f2459771f00576f78",
+   "magazine": "55d485804bdc2d8c2f8b456b",
+   "magazineId": "57d2c27f2459771f00576f7b",
+   "ammo": [
+    "560d5e524bdc2d25448b4571"
+   ],
+   "price": 161880,
+   "reload": "InternalMagazine",
+   "scav": 0,
+   "pmc": 127.23
+  },
+  {
+   "name": "weapon_colt_m4a1_556x45",
+   "tpl": "5447a9cd4bdc2dbd208b4567",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "47c7658a-eb1a-44e7-98ed-9d5bb3e2a1ff",
+     "tpl": "56ea7165d2720b6e518b4583",
+     "parent": "7da18af1-f3c8-47f0-8bc7-5c77ad0828d2",
+     "slot": "mod_charge"
+    },
+    {
+     "id": "13330680-1e4b-4901-92b1-370fba77d7d4",
+     "tpl": "5649be884bdc2d79388b4577",
+     "parent": "7da18af1-f3c8-47f0-8bc7-5c77ad0828d2",
+     "slot": "mod_stock"
+    },
+    {
+     "id": "e3cc4bae-ea2a-4c5a-80d2-32719e01fe91",
+     "tpl": "56eabf3bd2720b75698b4569",
+     "parent": "13330680-1e4b-4901-92b1-370fba77d7d4",
+     "slot": "mod_stock_000"
+    },
+    {
+     "id": "d07c4075-c8ad-4648-833b-d3bd16ab33c6",
+     "tpl": "55d355e64bdc2d962f8b4569",
+     "parent": "7da18af1-f3c8-47f0-8bc7-5c77ad0828d2",
+     "slot": "mod_reciever"
+    },
+    {
+     "id": "7fb36135-9134-4192-a5be-c6bdc4456832",
+     "tpl": "55f84c3c4bdc2d5f408b4576",
+     "parent": "d07c4075-c8ad-4648-833b-d3bd16ab33c6",
+     "slot": "mod_handguard"
+    },
+    {
+     "id": "9fe383ea-1b07-42de-a889-ec0e36c002cc",
+     "tpl": "544909bb4bdc2d6f028b4577",
+     "parent": "7fb36135-9134-4192-a5be-c6bdc4456832",
+     "slot": "mod_tactical"
+    },
+    {
+     "id": "af032d7f-d6b4-4330-afba-8517c9ebccdb",
+     "tpl": "558032614bdc2de7118b4585",
+     "parent": "7fb36135-9134-4192-a5be-c6bdc4456832",
+     "slot": "mod_foregrip"
+    },
+    {
+     "id": "6ab80f66-7398-4736-9329-69ef5341b1cf",
+     "tpl": "55d35ee94bdc2d61338b4568",
+     "parent": "d07c4075-c8ad-4648-833b-d3bd16ab33c6",
+     "slot": "mod_barrel"
+    },
+    {
+     "id": "1c68479f-965d-4299-bc25-eeb842bb2bf9",
+     "tpl": "56eabcd4d2720b66698b4574",
+     "parent": "6ab80f66-7398-4736-9329-69ef5341b1cf",
+     "slot": "mod_gas_block"
+    },
+    {
+     "id": "88cec0dc-7d11-4c05-af99-2e5c42bcda5f",
+     "tpl": "56ea6fafd2720b844b8b4593",
+     "parent": "6ab80f66-7398-4736-9329-69ef5341b1cf",
+     "slot": "mod_muzzle"
+    },
+    {
+     "id": "e6654273-79cc-4967-9876-f0c704e5fd6c",
+     "tpl": "558022b54bdc2dac148b458d",
+     "parent": "d07c4075-c8ad-4648-833b-d3bd16ab33c6",
+     "slot": "mod_scope"
+    },
+    {
+     "id": "497ee5f7-2d0d-4d55-881d-dc2bbb16d8e8",
+     "tpl": "55d4887d4bdc2d962f8b4570",
+     "parent": "7da18af1-f3c8-47f0-8bc7-5c77ad0828d2",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "af35f1df-6a8a-46c2-b43d-58438dab1016",
+     "tpl": "55d4b9964bdc2d1d4e8b456e",
+     "parent": "7da18af1-f3c8-47f0-8bc7-5c77ad0828d2",
+     "slot": "mod_pistol_grip"
+    }
+   ],
+   "rootId": "7da18af1-f3c8-47f0-8bc7-5c77ad0828d2",
+   "magazine": "55d4887d4bdc2d962f8b4570",
+   "magazineId": "497ee5f7-2d0d-4d55-881d-dc2bbb16d8e8",
+   "ammo": [
+    "54527a984bdc2d4e668b4567",
+    "54527ac44bdc2d36668b4567",
+    "m995"
+   ],
+   "price": 212808,
+   "reload": "ExternalMagazine",
+   "scav": 0,
+   "pmc": 145.88
+  },
+  {
+   "name": "weapon_colt_m4a1_556x45",
+   "tpl": "5447a9cd4bdc2dbd208b4567",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "1613262146663918605",
+     "tpl": "571659bb2459771fb2755a12",
+     "parent": "1613262085220237873",
+     "slot": "mod_pistol_grip"
+    },
+    {
+     "id": "1613262141632584135",
+     "tpl": "5649be884bdc2d79388b4577",
+     "parent": "1613262085220237873",
+     "slot": "mod_stock"
+    },
+    {
+     "id": "1613262091110669792",
+     "tpl": "56eabf3bd2720b75698b4569",
+     "parent": "1613262141632584135",
+     "slot": "mod_stock_000"
+    },
+    {
+     "id": "1613262125418805038",
+     "tpl": "55d355e64bdc2d962f8b4569",
+     "parent": "1613262085220237873",
+     "slot": "mod_reciever"
+    },
+    {
+     "id": "1613262144891186976",
+     "tpl": "55f84c3c4bdc2d5f408b4576",
+     "parent": "1613262125418805038",
+     "slot": "mod_handguard"
+    },
+    {
+     "id": "1613262136464718891",
+     "tpl": "544909bb4bdc2d6f028b4577",
+     "parent": "1613262144891186976",
+     "slot": "mod_tactical"
+    },
+    {
+     "id": "1613262124433055056",
+     "tpl": "55d35ee94bdc2d61338b4568",
+     "parent": "1613262125418805038",
+     "slot": "mod_barrel"
+    },
+    {
+     "id": "1613262162546076270",
+     "tpl": "56eabcd4d2720b66698b4574",
+     "parent": "1613262124433055056",
+     "slot": "mod_gas_block"
+    },
+    {
+     "id": "1613108286152230260",
+     "tpl": "56ea6fafd2720b844b8b4593",
+     "parent": "1613262124433055056",
+     "slot": "mod_muzzle"
+    },
+    {
+     "id": "1613261738726753286",
+     "tpl": "560d3b2d4bdc2d773f8b4573",
+     "parent": "1613262125418805038",
+     "slot": "mod_scope"
+    },
+    {
+     "id": "1613262098650520624",
+     "tpl": "56ea7165d2720b6e518b4583",
+     "parent": "1613262085220237873",
+     "slot": "mod_charge"
+    },
+    {
+     "id": "1613108273844529981",
+     "tpl": "55d4887d4bdc2d962f8b4570",
+     "parent": "1613262085220237873",
+     "slot": "mod_magazine"
+    }
+   ],
+   "rootId": "1613262085220237873",
+   "magazine": "55d4887d4bdc2d962f8b4570",
+   "magazineId": "1613108273844529981",
+   "ammo": [
+    "54527a984bdc2d4e668b4567",
+    "54527ac44bdc2d36668b4567",
+    "m995"
+   ],
+   "price": 226028,
+   "reload": "ExternalMagazine",
+   "scav": 0,
+   "pmc": 150.34
+  },
+  {
+   "name": "weapon_colt_m4a1_556x45",
+   "tpl": "5447a9cd4bdc2dbd208b4567",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "570fdccdd2720bc2458b45a5",
+     "tpl": "56ea7165d2720b6e518b4583",
+     "parent": "570fdccdd2720bc2458b45a0",
+     "slot": "mod_charge"
+    },
+    {
+     "id": "570fdccdd2720bc2458b45a4",
+     "tpl": "5649be884bdc2d79388b4577",
+     "parent": "570fdccdd2720bc2458b45a0",
+     "slot": "mod_stock"
+    },
+    {
+     "id": "570fdccdd2720bc2458b45a9",
+     "tpl": "55d4ae6c4bdc2d8b2f8b456e",
+     "parent": "570fdccdd2720bc2458b45a4",
+     "slot": "mod_stock_000"
+    },
+    {
+     "id": "570fdccdd2720bc2458b45a3",
+     "tpl": "55d355e64bdc2d962f8b4569",
+     "parent": "570fdccdd2720bc2458b45a0",
+     "slot": "mod_reciever"
+    },
+    {
+     "id": "570fdccdd2720bc2458b45a8",
+     "tpl": "55f84c3c4bdc2d5f408b4576",
+     "parent": "570fdccdd2720bc2458b45a3",
+     "slot": "mod_handguard"
+    },
+    {
+     "id": "570fdccdd2720bc2458b45ac",
+     "tpl": "544909bb4bdc2d6f028b4577",
+     "parent": "570fdccdd2720bc2458b45a8",
+     "slot": "mod_tactical"
+    },
+    {
+     "id": "56ffb5e8d2720b483b8b45cb",
+     "tpl": "558032614bdc2de7118b4585",
+     "parent": "570fdccdd2720bc2458b45a8",
+     "slot": "mod_foregrip"
+    },
+    {
+     "id": "570fdccdd2720bc2458b45a7",
+     "tpl": "55d35ee94bdc2d61338b4568",
+     "parent": "570fdccdd2720bc2458b45a3",
+     "slot": "mod_barrel"
+    },
+    {
+     "id": "570fdccdd2720bc2458b45ab",
+     "tpl": "56eabcd4d2720b66698b4574",
+     "parent": "570fdccdd2720bc2458b45a7",
+     "slot": "mod_gas_block"
+    },
+    {
+     "id": "570fdccdd2720bc2458b45aa",
+     "tpl": "56ea6fafd2720b844b8b4593",
+     "parent": "570fdccdd2720bc2458b45a7",
+     "slot": "mod_muzzle"
+    },
+    {
+     "id": "570fde1dd2720bc5458b45a3",
+     "tpl": "570fd6c2d2720bc6458b457f",
+     "parent": "570fdccdd2720bc2458b45a3",
+     "slot": "mod_scope"
+    },
+    {
+     "id": "570fdccdd2720bc2458b45a2",
+     "tpl": "55d4887d4bdc2d962f8b4570",
+     "parent": "570fdccdd2720bc2458b45a0",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "570fdccdd2720bc2458b45a1",
+     "tpl": "55d4b9964bdc2d1d4e8b456e",
+     "parent": "570fdccdd2720bc2458b45a0",
+     "slot": "mod_pistol_grip"
+    }
+   ],
+   "rootId": "570fdccdd2720bc2458b45a0",
+   "magazine": "55d4887d4bdc2d962f8b4570",
+   "magazineId": "570fdccdd2720bc2458b45a2",
+   "ammo": [
+    "54527a984bdc2d4e668b4567",
+    "54527ac44bdc2d36668b4567",
+    "m995"
+   ],
+   "price": 228293,
+   "reload": "ExternalMagazine",
+   "scav": 0,
+   "pmc": 151.09
+  },
+  {
+   "name": "weapon_colt_m4a1_556x45",
+   "tpl": "5447a9cd4bdc2dbd208b4567",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "1613800098960324960",
+     "tpl": "55d355e64bdc2d962f8b4569",
+     "parent": "m4a1tactical",
+     "slot": "mod_reciever"
+    },
+    {
+     "id": "1613800191748162491",
+     "tpl": "570fd721d2720bc5458b4596",
+     "parent": "1613800098960324960",
+     "slot": "mod_scope"
+    },
+    {
+     "id": "1613800100407682659",
+     "tpl": "55d35ee94bdc2d61338b4568",
+     "parent": "1613800098960324960",
+     "slot": "mod_barrel"
+    },
+    {
+     "id": "161380017847359534",
+     "tpl": "56ea6fafd2720b844b8b4593",
+     "parent": "1613800100407682659",
+     "slot": "mod_muzzle"
+    },
+    {
+     "id": "1613799995488453258",
+     "tpl": "56eabcd4d2720b66698b4574",
+     "parent": "1613800100407682659",
+     "slot": "mod_gas_block"
+    },
+    {
+     "id": "1613800039590091492",
+     "tpl": "55f84c3c4bdc2d5f408b4576",
+     "parent": "1613800098960324960",
+     "slot": "mod_handguard"
+    },
+    {
+     "id": "1613800228852498103",
+     "tpl": "544909bb4bdc2d6f028b4577",
+     "parent": "1613800039590091492",
+     "slot": "mod_tactical001"
+    },
+    {
+     "id": "1613800019526978200",
+     "tpl": "558032574bdc2d89578b458a",
+     "parent": "1613800039590091492",
+     "slot": "mod_foregrip"
+    },
+    {
+     "id": "1613800076598823978",
+     "tpl": "56ea7165d2720b6e518b4583",
+     "parent": "m4a1tactical",
+     "slot": "mod_charge"
+    },
+    {
+     "id": "1613800055782074995",
+     "tpl": "5649be884bdc2d79388b4577",
+     "parent": "m4a1tactical",
+     "slot": "mod_stock"
+    },
+    {
+     "id": "1613799989463994347",
+     "tpl": "56eabf3bd2720b75698b4569",
+     "parent": "1613800055782074995",
+     "slot": "mod_stock_000"
+    },
+    {
+     "id": "1613800049812431589",
+     "tpl": "571659bb2459771fb2755a12",
+     "parent": "m4a1tactical",
+     "slot": "mod_pistol_grip"
+    },
+    {
+     "id": "1613800025479483859",
+     "tpl": "55802d5f4bdc2dac148b458e",
+     "parent": "m4a1tactical",
+     "slot": "mod_magazine"
+    }
+   ],
+   "rootId": "m4a1tactical",
+   "magazine": "55802d5f4bdc2dac148b458e",
+   "magazineId": "1613800025479483859",
+   "ammo": [
+    "54527a984bdc2d4e668b4567",
+    "54527ac44bdc2d36668b4567",
+    "m995"
+   ],
+   "price": 232828,
+   "reload": "ExternalMagazine",
+   "scav": 0,
+   "pmc": 152.59
+  },
+  {
+   "name": "weapon_colt_m4a1_556x45",
+   "tpl": "5447a9cd4bdc2dbd208b4567",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "7b73c2d6-fb08-4911-9265-228c19af4495",
+     "tpl": "55d44fd14bdc2d962f8b456e",
+     "parent": "ed70b5d5-d83d-447b-a639-637e16245036",
+     "slot": "mod_charge"
+    },
+    {
+     "id": "a73ad04c-5dca-4949-8812-6a0d39feca7b",
+     "tpl": "5649be884bdc2d79388b4577",
+     "parent": "ed70b5d5-d83d-447b-a639-637e16245036",
+     "slot": "mod_stock"
+    },
+    {
+     "id": "b393fe5f-81e6-4a6e-b1c6-f61a9c22e61e",
+     "tpl": "55d4ae6c4bdc2d8b2f8b456e",
+     "parent": "a73ad04c-5dca-4949-8812-6a0d39feca7b",
+     "slot": "mod_stock_000"
+    },
+    {
+     "id": "87f1c3a7-2565-4bc2-ab75-3e940c1e2885",
+     "tpl": "55d355e64bdc2d962f8b4569",
+     "parent": "ed70b5d5-d83d-447b-a639-637e16245036",
+     "slot": "mod_reciever"
+    },
+    {
+     "id": "150a6fa7-9bf8-4119-89eb-c8b05dd04e86",
+     "tpl": "55d459824bdc2d892f8b4573",
+     "parent": "87f1c3a7-2565-4bc2-ab75-3e940c1e2885",
+     "slot": "mod_handguard"
+    },
+    {
+     "id": "aa9eede2-4f12-4d33-b024-4ad71306bd5c",
+     "tpl": "5649a2464bdc2d91118b45a8",
+     "parent": "150a6fa7-9bf8-4119-89eb-c8b05dd04e86",
+     "slot": "mod_mount"
+    },
+    {
+     "id": "223b8a70-0b1c-4e88-9b4e-3b5069192bea",
+     "tpl": "558032614bdc2de7118b4585",
+     "parent": "150a6fa7-9bf8-4119-89eb-c8b05dd04e86",
+     "slot": "mod_foregrip"
+    },
+    {
+     "id": "3604f77d-7fdb-4d5a-b7c9-129ca54ed3cd",
+     "tpl": "56def37dd2720bec348b456a",
+     "parent": "150a6fa7-9bf8-4119-89eb-c8b05dd04e86",
+     "slot": "mod_tactical_2"
+    },
+    {
+     "id": "c021fe60-df23-4118-b746-f5eb702dbe31",
+     "tpl": "55d3632e4bdc2d972f8b4569",
+     "parent": "87f1c3a7-2565-4bc2-ab75-3e940c1e2885",
+     "slot": "mod_barrel"
+    },
+    {
+     "id": "4532ef3b-b22c-444c-9b72-108acd2db5da",
+     "tpl": "56eabcd4d2720b66698b4574",
+     "parent": "c021fe60-df23-4118-b746-f5eb702dbe31",
+     "slot": "mod_gas_block"
+    },
+    {
+     "id": "2de23c58-c061-4c6b-9e65-0f81a83a4f87",
+     "tpl": "56ea6fafd2720b844b8b4593",
+     "parent": "c021fe60-df23-4118-b746-f5eb702dbe31",
+     "slot": "mod_muzzle"
+    },
+    {
+     "id": "59652756-2d63-4d2b-b7f7-00a1f9dc1414",
+     "tpl": "560d3b2d4bdc2d773f8b4573",
+     "parent": "87f1c3a7-2565-4bc2-ab75-3e940c1e2885",
+     "slot": "mod_scope"
+    },
+    {
+     "id": "43837923-dbcf-4f28-b976-6b47aa98040b",
+     "tpl": "544a37c44bdc2d25388b4567",
+     "parent": "ed70b5d5-d83d-447b-a639-637e16245036",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "913f1250-f8f4-4073-aaed-f041f1700d8d",
+     "tpl": "55d4b9964bdc2d1d4e8b456e",
+     "parent": "ed70b5d5-d83d-447b-a639-637e16245036",
+     "slot": "mod_pistol_grip"
+    }
+   ],
+   "rootId": "ed70b5d5-d83d-447b-a639-637e16245036",
+   "magazine": "544a37c44bdc2d25388b4567",
+   "magazineId": "43837923-dbcf-4f28-b976-6b47aa98040b",
+   "ammo": [
+    "54527a984bdc2d4e668b4567",
+    "54527ac44bdc2d36668b4567",
+    "m995"
+   ],
+   "price": 237565,
+   "reload": "ExternalMagazine",
+   "scav": 0,
+   "pmc": 154.13
+  },
+  {
+   "name": "weapon_izhmash_sv-98_762x54r",
+   "tpl": "55801eed4bdc2d89578b4588",
+   "slot": "FirstPrimaryWeapon",
+   "parts": [
+    {
+     "id": "1613800464311347317",
+     "tpl": "57c69dd424597774c03b7bbc",
+     "parent": "sv98sniper",
+     "slot": "mod_scope"
+    },
+    {
+     "id": "1613800466599179931",
+     "tpl": "57c5ac0824597754771e88a9",
+     "parent": "1613800464311347317",
+     "slot": "mod_scope"
+    },
+    {
+     "id": "1613800427274749957",
+     "tpl": "56ea8222d2720b69698b4567",
+     "parent": "sv98sniper",
+     "slot": "mod_bipod"
+    },
+    {
+     "id": "1613800396566457334",
+     "tpl": "56083eab4bdc2d26448b456a",
+     "parent": "sv98sniper",
+     "slot": "mod_tactical"
+    },
+    {
+     "id": "1613800373438057109",
+     "tpl": "559ba5b34bdc2d1f1a8b4582",
+     "parent": "sv98sniper",
+     "slot": "mod_magazine"
+    }
+   ],
+   "rootId": "sv98sniper",
+   "magazine": "559ba5b34bdc2d1f1a8b4582",
+   "magazineId": "1613800373438057109",
+   "ammo": [
+    "560d61e84bdc2da74d8b4571"
+   ],
+   "price": 247635,
+   "reload": "ExternalMagazine",
+   "scav": 0,
+   "pmc": 157.36
+  },
+  {
+   "name": "weapon_izhmeh_pm_9x18pm",
+   "tpl": "5448bd6b4bdc2dfc2f8b4569",
+   "slot": "Holster",
+   "parts": [
+    {
+     "id": "6afa52853d2787af8b204153",
+     "tpl": "5448c12b4bdc2d02308b456f",
+     "parent": "6afa52393d2787af8b20414e",
+     "slot": "mod_magazine"
+    }
+   ],
+   "rootId": "6afa52393d2787af8b20414e",
+   "magazine": "5448c12b4bdc2d02308b456f",
+   "magazineId": "6afa52853d2787af8b204153",
+   "ammo": [
+    "573718ba2459775a75491131",
+    "573719762459775a626ccbc1",
+    "573719df2459775a626ccbc2",
+    "57371aab2459775a77142f22",
+    "57371b192459775a9f58a5e0",
+    "57371e4124597760ff7b25f1",
+    "57371eb62459776125652ac1",
+    "57371f2b24597761224311f1",
+    "57371f8d24597761006c6a81",
+    "5737201124597760fc4431f1",
+    "5737207f24597760ff7b25f2",
+    "573720e02459776143012541",
+    "57372140245977611f70ee91",
+    "5737218f245977612125ba51"
+   ],
+   "price": 3280,
+   "reload": "ExternalMagazine",
+   "scav": 55.22,
+   "pmc": 18.11
+  },
+  {
+   "name": "weapon_izhmeh_mp443_9x19",
+   "tpl": "576a581d2459771e7b1bc4f1",
+   "slot": "Holster",
+   "parts": [
+    {
+     "id": "584148a524597759eb357a42",
+     "tpl": "576a63cd2459771e796e0e11",
+     "parent": "584148a524597759eb357a40",
+     "slot": "mod_pistol_grip"
+    },
+    {
+     "id": "584148a524597759eb357a41",
+     "tpl": "576a5ed62459771e9c2096cb",
+     "parent": "584148a524597759eb357a40",
+     "slot": "mod_magazine"
+    }
+   ],
+   "rootId": "584148a524597759eb357a40",
+   "magazine": "576a5ed62459771e9c2096cb",
+   "magazineId": "584148a524597759eb357a41",
+   "ammo": [
+    "56d59d3ad2720bdb418b4577"
+   ],
+   "price": 10000,
+   "reload": "ExternalMagazine",
+   "scav": 31.62,
+   "pmc": 31.62
+  },
+  {
+   "name": "weapon_izhmeh_pm_treaded_9x18pm",
+   "tpl": "579204f224597773d619e051",
+   "slot": "Holster",
+   "parts": [
+    {
+     "id": "5841499024597759f825ff3c",
+     "tpl": "5448c12b4bdc2d02308b456f",
+     "parent": "5841499024597759f825ff3b",
+     "slot": "mod_magazine"
+    }
+   ],
+   "rootId": "5841499024597759f825ff3b",
+   "magazine": "5448c12b4bdc2d02308b456f",
+   "magazineId": "5841499024597759f825ff3c",
+   "ammo": [
+    "573718ba2459775a75491131",
+    "573719762459775a626ccbc1",
+    "573719df2459775a626ccbc2",
+    "57371aab2459775a77142f22",
+    "57371b192459775a9f58a5e0",
+    "57371e4124597760ff7b25f1",
+    "57371eb62459776125652ac1",
+    "57371f2b24597761224311f1",
+    "57371f8d24597761006c6a81",
+    "5737201124597760fc4431f1",
+    "5737207f24597760ff7b25f2",
+    "573720e02459776143012541",
+    "57372140245977611f70ee91",
+    "5737218f245977612125ba51"
+   ],
+   "price": 13000,
+   "reload": "ExternalMagazine",
+   "scav": 27.74,
+   "pmc": 36.06
+  },
+  {
+   "name": "weapon_toz_tt_762x25tt",
+   "tpl": "571a12c42459771f627b58a0",
+   "slot": "Holster",
+   "parts": [
+    {
+     "id": "57ab5a6c2459777e356c68ad",
+     "tpl": "571a29dc2459771fb2755a6a",
+     "parent": "57ab5a6c2459777e356c68aa",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "57ab5a6c2459777e356c68ac",
+     "tpl": "571a282c2459771fb2755a69",
+     "parent": "57ab5a6c2459777e356c68aa",
+     "slot": "mod_pistol_grip"
+    },
+    {
+     "id": "57ab5a6c2459777e356c68ab",
+     "tpl": "571a26d524597720680fbe8a",
+     "parent": "57ab5a6c2459777e356c68aa",
+     "slot": "mod_barrel"
+    }
+   ],
+   "rootId": "57ab5a6c2459777e356c68aa",
+   "magazine": "571a29dc2459771fb2755a6a",
+   "magazineId": "57ab5a6c2459777e356c68ad",
+   "ammo": [
+    "5735fdcd2459776445391d61",
+    "5735ff5c245977640e39ba7e",
+    "573601b42459776410737435",
+    "573602322459776445391df1",
+    "5736026a245977644601dc61",
+    "573603562459776430731618",
+    "573603c924597764442bd9cb"
+   ],
+   "price": 24300,
+   "reload": "ExternalMagazine",
+   "scav": 20.29,
+   "pmc": 49.3
+  },
+  {
+   "name": "weapon_sig_p226r_9x19",
+   "tpl": "56d59856d2720bd8418b456a",
+   "slot": "Holster",
+   "parts": [
+    {
+     "id": "584149242459775a77263506",
+     "tpl": "56d59948d2720bb7418b4582",
+     "parent": "584149242459775a77263502",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "584149242459775a77263505",
+     "tpl": "56d5a407d2720bb3418b456b",
+     "parent": "584149242459775a77263502",
+     "slot": "mod_reciever"
+    },
+    {
+     "id": "584149242459775a77263508",
+     "tpl": "56d5a661d2720bd8418b456b",
+     "parent": "584149242459775a77263505",
+     "slot": "mod_sight_front"
+    },
+    {
+     "id": "584149242459775a77263507",
+     "tpl": "56d5a77ed2720b90418b4568",
+     "parent": "584149242459775a77263505",
+     "slot": "mod_sight_rear"
+    },
+    {
+     "id": "584149242459775a77263504",
+     "tpl": "56d5a2bbd2720bb8418b456a",
+     "parent": "584149242459775a77263502",
+     "slot": "mod_pistol_grip"
+    },
+    {
+     "id": "584149242459775a77263503",
+     "tpl": "56d5a1f7d2720bb3418b456a",
+     "parent": "584149242459775a77263502",
+     "slot": "mod_barrel"
+    }
+   ],
+   "rootId": "584149242459775a77263502",
+   "magazine": "56d59948d2720bb7418b4582",
+   "magazineId": "584149242459775a77263506",
+   "ammo": [
+    "56d59d3ad2720bdb418b4577"
+   ],
+   "price": 29160,
+   "reload": "ExternalMagazine",
+   "scav": 18.52,
+   "pmc": 54.0
+  },
+  {
+   "name": "weapon_sig_p226r_9x19",
+   "tpl": "56d59856d2720bd8418b456a",
+   "slot": "Holster",
+   "parts": [
+    {
+     "id": "57a1ca8d24597734e82ea582",
+     "tpl": "56def37dd2720bec348b456a",
+     "parent": "57a1ca8d24597734e82ea576",
+     "slot": "mod_tactical"
+    },
+    {
+     "id": "57a1ca8d24597734e82ea581",
+     "tpl": "56d59948d2720bb7418b4582",
+     "parent": "57a1ca8d24597734e82ea576",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "57a1ca8d24597734e82ea580",
+     "tpl": "56d5a407d2720bb3418b456b",
+     "parent": "57a1ca8d24597734e82ea576",
+     "slot": "mod_reciever"
+    },
+    {
+     "id": "57a1ca8d24597734e82ea58b",
+     "tpl": "56d5a661d2720bd8418b456b",
+     "parent": "57a1ca8d24597734e82ea580",
+     "slot": "mod_sight_front"
+    },
+    {
+     "id": "57a1ca8d24597734e82ea58a",
+     "tpl": "56d5a77ed2720b90418b4568",
+     "parent": "57a1ca8d24597734e82ea580",
+     "slot": "mod_sight_rear"
+    },
+    {
+     "id": "57a1ca8d24597734e82ea57f",
+     "tpl": "56d5a2bbd2720bb8418b456a",
+     "parent": "57a1ca8d24597734e82ea576",
+     "slot": "mod_pistol_grip"
+    },
+    {
+     "id": "57a1ca8d24597734e82ea57e",
+     "tpl": "56d5a1f7d2720bb3418b456a",
+     "parent": "57a1ca8d24597734e82ea576",
+     "slot": "mod_barrel"
+    }
+   ],
+   "rootId": "57a1ca8d24597734e82ea576",
+   "magazine": "56d59948d2720bb7418b4582",
+   "magazineId": "57a1ca8d24597734e82ea581",
+   "ammo": [
+    "56d59d3ad2720bdb418b4577"
+   ],
+   "price": 53515,
+   "reload": "ExternalMagazine",
+   "scav": 0,
+   "pmc": 73.15
+  },
+  {
+   "name": "weapon_tochmash_pb_9x18pm",
+   "tpl": "56e0598dd2720bb5668b45a6",
+   "slot": "Holster",
+   "parts": [
+    {
+     "id": "6afa526e3d2787af8b204152",
+     "tpl": "56e05a6ed2720bd0748b4567",
+     "parent": "6afa526e3d2787af8b20414f",
+     "slot": "mod_pistol_grip"
+    },
+    {
+     "id": "6afa526e3d2787af8b204151",
+     "tpl": "56e05b06d2720bb2668b4586",
+     "parent": "6afa526e3d2787af8b20414f",
+     "slot": "mod_muzzle"
+    },
+    {
+     "id": "6afa526e3d2787af8b204150",
+     "tpl": "5448c12b4bdc2d02308b456f",
+     "parent": "6afa526e3d2787af8b20414f",
+     "slot": "mod_magazine"
+    }
+   ],
+   "rootId": "6afa526e3d2787af8b20414f",
+   "magazine": "5448c12b4bdc2d02308b456f",
+   "magazineId": "6afa526e3d2787af8b204150",
+   "ammo": [
+    "573718ba2459775a75491131",
+    "573719762459775a626ccbc1",
+    "573719df2459775a626ccbc2",
+    "57371aab2459775a77142f22",
+    "57371b192459775a9f58a5e0",
+    "57371e4124597760ff7b25f1",
+    "57371eb62459776125652ac1",
+    "57371f2b24597761224311f1",
+    "57371f8d24597761006c6a81",
+    "5737201124597760fc4431f1",
+    "5737207f24597760ff7b25f2",
+    "573720e02459776143012541",
+    "57372140245977611f70ee91",
+    "5737218f245977612125ba51"
+   ],
+   "price": 71520,
+   "reload": "ExternalMagazine",
+   "scav": 0,
+   "pmc": 84.57
+  },
+  {
+   "name": "weapon_sig_p226r_9x19",
+   "tpl": "56d59856d2720bd8418b456a",
+   "slot": "Holster",
+   "parts": [
+    {
+     "id": "570fde1dd2720bc5458b459e",
+     "tpl": "56def37dd2720bec348b456a",
+     "parent": "570fde1dd2720bc5458b4597",
+     "slot": "mod_tactical"
+    },
+    {
+     "id": "f0b94f44-2476-4f3c-9311-9178fac88144",
+     "tpl": "56d59948d2720bb7418b4582",
+     "parent": "570fde1dd2720bc5458b4597",
+     "slot": "mod_magazine"
+    },
+    {
+     "id": "570fde1dd2720bc5458b459c",
+     "tpl": "56d5a407d2720bb3418b456b",
+     "parent": "570fde1dd2720bc5458b4597",
+     "slot": "mod_reciever"
+    },
+    {
+     "id": "570fde1dd2720bc5458b45a0",
+     "tpl": "56d5a661d2720bd8418b456b",
+     "parent": "570fde1dd2720bc5458b459c",
+     "slot": "mod_sight_front"
+    },
+    {
+     "id": "570fde1dd2720bc5458b459f",
+     "tpl": "56ea7293d2720b8d4b8b45ba",
+     "parent": "570fde1dd2720bc5458b459c",
+     "slot": "mod_sight_rear"
+    },
+    {
+     "id": "570fde1dd2720bc5458b45a2",
+     "tpl": "544a39de4bdc2d24388b4567",
+     "parent": "570fde1dd2720bc5458b459f",
+     "slot": "mod_scope"
+    },
+    {
+     "id": "570fde1dd2720bc5458b459b",
+     "tpl": "56d5a2bbd2720bb8418b456a",
+     "parent": "570fde1dd2720bc5458b4597",
+     "slot": "mod_pistol_grip"
+    },
+    {
+     "id": "570fde1dd2720bc5458b459a",
+     "tpl": "56d5a1f7d2720bb3418b456a",
+     "parent": "570fde1dd2720bc5458b4597",
+     "slot": "mod_barrel"
+    }
+   ],
+   "rootId": "570fde1dd2720bc5458b4597",
+   "magazine": "56d59948d2720bb7418b4582",
+   "magazineId": "f0b94f44-2476-4f3c-9311-9178fac88144",
+   "ammo": [
+    "56d59d3ad2720bdb418b4577"
+   ],
+   "price": 110792,
+   "reload": "ExternalMagazine",
+   "scav": 0,
+   "pmc": 105.26
+  }
+ ],
+ "gear": [
+  {
+   "slot": "Scabbard",
+   "name": "weapon_bars_a-2607_damask",
+   "tpl": "57e26ea924597715ca604a09",
+   "price": 1000,
+   "scav": 100.0,
+   "pmc": 10.0
+  },
+  {
+   "slot": "Scabbard",
+   "name": "weapon_bars_a-2607_95x18",
+   "tpl": "57e26fc7245977162a14b800",
+   "price": 1000,
+   "scav": 100.0,
+   "pmc": 10.0
+  },
+  {
+   "slot": "Scabbard",
+   "name": "ER Bayonet",
+   "tpl": "54491bb74bdc2d09088b4567",
+   "price": 8040,
+   "scav": 35.27,
+   "pmc": 28.35
+  },
+  {
+   "slot": "Scabbard",
+   "name": "weapon_gerber_downrange_tomahawk",
+   "tpl": "57cd379a24597778e7682ecf",
+   "price": 25000,
+   "scav": 20.0,
+   "pmc": 50.0
+  },
+  {
+   "slot": "Helm",
+   "name": "knitcap",
+   "tpl": "572b7fa124597762b472f9d2",
+   "price": 240,
+   "scav": 100.0,
+   "pmc": 10.0
+  },
+  {
+   "slot": "Helm",
+   "name": "cap",
+   "tpl": "572b7d8524597762b472f9d1",
+   "price": 400,
+   "scav": 100.0,
+   "pmc": 10.0
+  },
+  {
+   "slot": "Helm",
+   "name": "head_ushanka",
+   "tpl": "59e7708286f7742cbd762753",
+   "price": 1964,
+   "scav": 45.13,
+   "pmc": 22.16
+  },
+  {
+   "slot": "Helm",
+   "name": "head_army_cap",
+   "tpl": "59e770f986f7742cbe3164ef",
+   "price": 530,
+   "scav": 86.87,
+   "pmc": 11.51
+  },
+  {
+   "slot": "Helm",
+   "name": "head_usec_cap",
+   "tpl": "5aa2a7e8e5b5b00016327c16",
+   "price": 643,
+   "scav": 78.87,
+   "pmc": 12.68
+  },
+  {
+   "slot": "Helm",
+   "name": "head_bear_cap",
+   "tpl": "5aa2b87de5b5b00016327c25",
+   "price": 676,
+   "scav": 76.92,
+   "pmc": 13.0
+  },
+  {
+   "slot": "Helm",
+   "name": "head_ufpro_beanie",
+   "tpl": "5aa2ba46e5b5b000137b758d",
+   "price": 800,
+   "scav": 70.71,
+   "pmc": 14.14
+  },
+  {
+   "slot": "Helm",
+   "name": "head_boonie",
+   "tpl": "5b4327aa5acfc400175496e0",
+   "price": 850,
+   "scav": 68.6,
+   "pmc": 14.58
+  },
+  {
+   "slot": "Helm",
+   "name": "head_cowboy",
+   "tpl": "5aa2b9ede5b5b000137b758b",
+   "price": 7645,
+   "scav": 22.87,
+   "pmc": 43.72
+  },
+  {
+   "slot": "Helm",
+   "name": "head_bandana",
+   "tpl": "5b43271c5acfc432ff4dce65",
+   "price": 782,
+   "scav": 71.52,
+   "pmc": 13.98
+  },
+  {
+   "slot": "FaceCover",
+   "name": "mask",
+   "tpl": "572b7fa524597762b747ce82",
+   "price": 800,
+   "scav": 100.0,
+   "pmc": 10.0
+  },
+  {
+   "slot": "FaceCover",
+   "name": "balaclava",
+   "tpl": "572b7f1624597762ae139822",
+   "price": 1600,
+   "scav": 79.06,
+   "pmc": 12.65
+  },
+  {
+   "slot": "FaceCover",
+   "name": "facecover_respirator",
+   "tpl": "59e7715586f7742ee5789605",
+   "price": 1104,
+   "scav": 95.18,
+   "pmc": 10.51
+  },
+  {
+   "slot": "FaceCover",
+   "name": "facecover_shemagh",
+   "tpl": "5ab8f85d86f7745cd93a1cf5",
+   "price": 2631,
+   "scav": 61.65,
+   "pmc": 16.22
+  },
+  {
+   "slot": "FaceCover",
+   "name": "facecover_neoprene",
+   "tpl": "5b4326435acfc433000ed01d",
+   "price": 3241,
+   "scav": 55.55,
+   "pmc": 18.0
+  },
+  {
+   "slot": "FaceCover",
+   "name": "facecover_momex",
+   "tpl": "5b432f3d5acfc4704b4a1dfb",
+   "price": 1984,
+   "scav": 71.0,
+   "pmc": 14.09
+  },
+  {
+   "slot": "FaceCover",
+   "name": "facecover_coldfear",
+   "tpl": "5ab8f39486f7745cd93a1cca",
+   "price": 2135,
+   "scav": 68.44,
+   "pmc": 14.61
+  },
+  {
+   "slot": "FaceCover",
+   "name": "facecover_ghost",
+   "tpl": "5ab8f4ff86f77431c60d91ba",
+   "price": 4195,
+   "scav": 48.83,
+   "pmc": 20.48
+  },
+  {
+   "slot": "FaceCover",
+   "name": "facecover_mustache",
+   "tpl": "5bd073a586f7747e6f135799",
+   "price": 14022,
+   "scav": 5.0,
+   "pmc": 2.0
+  },
+  {
+   "slot": "Helm",
+   "name": "helmet",
+   "tpl": "5645bc214bdc2d363b8b4571",
+   "price": 20100,
+   "scav": 22.3,
+   "pmc": 44.83
+  },
+  {
+   "slot": "Helm",
+   "name": "helmet_6b47",
+   "tpl": "5a7c4850e899ef00150be885",
+   "price": 19751,
+   "scav": 22.5,
+   "pmc": 44.44
+  },
+  {
+   "slot": "Helm",
+   "name": "helmet_crye_airframe",
+   "tpl": "5c17a7ed2e2216152142459c",
+   "price": 78239,
+   "scav": 11.3,
+   "pmc": 88.45
+  },
+  {
+   "slot": "Helm",
+   "name": "helmet_opscore_fast",
+   "tpl": "5a154d5cfcdbcb001a3b00da",
+   "price": 84585,
+   "scav": 10.87,
+   "pmc": 91.96
+  },
+  {
+   "slot": "Helm",
+   "name": "helmet_tor_2",
+   "tpl": "65719f0775149d62ce0a670b",
+   "price": 40239,
+   "scav": 15.76,
+   "pmc": 63.43
+  },
+  {
+   "slot": "HeadGear",
+   "name": "Goggles",
+   "tpl": "557ff21e4bdc2d89578b4586",
+   "price": 340,
+   "scav": 100.0,
+   "pmc": 10.0
+  },
+  {
+   "slot": "HeadGear",
+   "name": "glasses_antifrag",
+   "tpl": "59e770b986f7742cbd762754",
+   "price": 444,
+   "scav": 87.51,
+   "pmc": 11.43
+  },
+  {
+   "slot": "HeadGear",
+   "name": "glasses_round",
+   "tpl": "5aa2b923e5b5b000137b7589",
+   "price": 628,
+   "scav": 73.58,
+   "pmc": 13.59
+  },
+  {
+   "slot": "HeadGear",
+   "name": "glasses_raybench",
+   "tpl": "5aa2b9aee5b5b00015693121",
+   "price": 729,
+   "scav": 68.29,
+   "pmc": 14.64
+  },
+  {
+   "slot": "HeadGear",
+   "name": "glasses_6b34",
+   "tpl": "5b432be65acfc433000ed01f",
+   "price": 561,
+   "scav": 77.85,
+   "pmc": 12.85
+  },
+  {
+   "slot": "HeadGear",
+   "name": "glasses_dundukk",
+   "tpl": "5aa2b986e5b5b00014028f4c",
+   "price": 413,
+   "scav": 90.73,
+   "pmc": 11.02
+  },
+  {
+   "slot": "HeadGear",
+   "name": "glasses_crossbow",
+   "tpl": "5d5fca1ea4b93635fd598c07",
+   "price": 713,
+   "scav": 69.05,
+   "pmc": 14.48
+  },
+  {
+   "slot": "HeadGear",
+   "name": "ПНХ",
+   "tpl": "57235b6f24597759bf5a30f1",
+   "price": 148004,
+   "scav": 8.22,
+   "pmc": 121.66
+  },
+  {
+   "slot": "TacticalVest",
+   "name": "wild_vest",
+   "tpl": "572b7adb24597762ae139821",
+   "price": 1100,
+   "scav": 95.35,
+   "pmc": 10.49
+  },
+  {
+   "slot": "TacticalVest",
+   "name": "bearRig",
+   "tpl": "5648a69d4bdc2ded0b8b457b",
+   "price": 3700,
+   "scav": 51.99,
+   "pmc": 19.24
+  },
+  {
+   "slot": "TacticalVest",
+   "name": "rig_micro",
+   "tpl": "5d5d8ca986f7742798716522",
+   "price": 873,
+   "scav": 107.03,
+   "pmc": 9.35
+  },
+  {
+   "slot": "TacticalVest",
+   "name": "rig_commando",
+   "tpl": "5b44c8ea86f7742d1627baf1",
+   "price": 7024,
+   "scav": 37.73,
+   "pmc": 26.51
+  },
+  {
+   "slot": "TacticalVest",
+   "name": "rig_tv109",
+   "tpl": "59e7643b86f7742cbf2c109a",
+   "price": 4572,
+   "scav": 46.77,
+   "pmc": 21.39
+  },
+  {
+   "slot": "TacticalVest",
+   "name": "rig_triton",
+   "tpl": "5ca20abf86f77418567a43f2",
+   "price": 5939,
+   "scav": 41.04,
+   "pmc": 24.38
+  },
+  {
+   "slot": "TacticalVest",
+   "name": "rig_6sh112",
+   "tpl": "5929a2a086f7744f4b234d43",
+   "price": 4469,
+   "scav": 47.31,
+   "pmc": 21.15
+  },
+  {
+   "slot": "TacticalVest",
+   "name": "rig_beltab",
+   "tpl": "5c0e6a1586f77404597b4965",
+   "price": 11495,
+   "scav": 29.5,
+   "pmc": 33.91
+  },
+  {
+   "slot": "TacticalVest",
+   "name": "rig_ana_alpha",
+   "tpl": "592c2d1a86f7746dbe2af32a",
+   "price": 9620,
+   "scav": 32.24,
+   "pmc": 31.02
+  },
+  {
+   "slot": "TacticalVest",
+   "name": "rig_mk3",
+   "tpl": "5ab8dab586f77441cd04f2a2",
+   "price": 9071,
+   "scav": 33.2,
+   "pmc": 30.13
+  },
+  {
+   "slot": "TacticalVest",
+   "name": "rig_d3crx",
+   "tpl": "5d5d85c586f774279a21cbdb",
+   "price": 2873,
+   "scav": 59.0,
+   "pmc": 16.95
+  },
+  {
+   "slot": "TacticalVest",
+   "name": "rig_mppv",
+   "tpl": "5df8a42886f77412640e2e75",
+   "price": 3936,
+   "scav": 50.41,
+   "pmc": 19.84
+  },
+  {
+   "slot": "TacticalVest",
+   "name": "standartRig",
+   "tpl": "544a5caa4bdc2d1a388b4568",
+   "price": 5400,
+   "scav": 43.03,
+   "pmc": 23.24
+  },
+  {
+   "slot": "Backpack",
+   "name": "backpack_wild",
+   "tpl": "56e335e4d2720b6c058b456d",
+   "price": 2200,
+   "scav": 67.42,
+   "pmc": 14.83
+  },
+  {
+   "slot": "Backpack",
+   "name": "tactical_backpack",
+   "tpl": "56e33680d2720be2748b4576",
+   "price": 4600,
+   "scav": 46.63,
+   "pmc": 21.45
+  },
+  {
+   "slot": "Backpack",
+   "name": "forward_backpack",
+   "tpl": "56e33634d2720bd8058b456b",
+   "price": 5900,
+   "scav": 41.17,
+   "pmc": 24.29
+  },
+  {
+   "slot": "Backpack",
+   "name": "bigBackpack",
+   "tpl": "545cdae64bdc2d39198b4568",
+   "price": 8240,
+   "scav": 34.84,
+   "pmc": 28.71
+  },
+  {
+   "slot": "Backpack",
+   "name": "standartBackpack",
+   "tpl": "544a5cde4bdc2d39388b456b",
+   "price": 9500,
+   "scav": 32.44,
+   "pmc": 30.82
+  },
+  {
+   "slot": "Backpack",
+   "name": "backpack_pilgrim",
+   "tpl": "59e763f286f7742ee57895da",
+   "price": 33390,
+   "scav": 17.3,
+   "pmc": 57.78
+  },
+  {
+   "slot": "Backpack",
+   "name": "backpack_vkbo",
+   "tpl": "5ab8ee7786f7742d8f33f0b9",
+   "price": 2059,
+   "scav": 69.68,
+   "pmc": 14.35
+  },
+  {
+   "slot": "Backpack",
+   "name": "backpack_sling",
+   "tpl": "5ab8f04f86f774585f4237d8",
+   "price": 1555,
+   "scav": 80.18,
+   "pmc": 12.47
+  },
+  {
+   "slot": "Backpack",
+   "name": "backpack_betav2",
+   "tpl": "5b44c6ae86f7742d1627baea",
+   "price": 42775,
+   "scav": 15.29,
+   "pmc": 65.4
+  },
+  {
+   "slot": "Backpack",
+   "name": "backpack_berkut",
+   "tpl": "5ca20d5986f774331e7c9602",
+   "price": 16203,
+   "scav": 24.84,
+   "pmc": 40.25
+  },
+  {
+   "slot": "Backpack",
+   "name": "backpack_gr99t20",
+   "tpl": "618bb76513f5097c8d5aa2d5",
+   "price": 32069,
+   "scav": 17.66,
+   "pmc": 56.63
+  },
+  {
+   "slot": "Backpack",
+   "name": "backpack_sso",
+   "tpl": "5ab8ebf186f7742d8b372e80",
+   "price": 44786,
+   "scav": 14.94,
+   "pmc": 66.92
+  },
+  {
+   "slot": "Backpack",
+   "name": "backpack_blackjack",
+   "tpl": "5c0e774286f77468413cc5b2",
+   "price": 69201,
+   "scav": 12.02,
+   "pmc": 83.18
+  },
+  {
+   "slot": "Backpack",
+   "name": "backpack_paratus",
+   "tpl": "5c0e805e86f774683f3dd637",
+   "price": 49960,
+   "scav": 14.15,
+   "pmc": 70.68
+  },
+  {
+   "slot": "Backpack",
+   "name": "backpack_mechanism",
+   "tpl": "5d5d940f86f7742797262046",
+   "price": 45150,
+   "scav": 14.88,
+   "pmc": 67.19
+  },
+  {
+   "slot": "Backpack",
+   "name": "backpack_6sh118",
+   "tpl": "5df8a4d786f77412672a1e3b",
+   "price": 128487,
+   "scav": 8.82,
+   "pmc": 113.34
+  },
+  {
+   "slot": "Backpack",
+   "name": "backpack_gr99t30",
+   "tpl": "628e1ffc83ec92260c0f437f",
+   "price": 41352,
+   "scav": 15.55,
+   "pmc": 64.3
+  },
+  {
+   "slot": "Backpack",
+   "name": "backpack_daypack",
+   "tpl": "5e9dcf5986f7746c417435b3",
+   "price": 19073,
+   "scav": 22.89,
+   "pmc": 43.67
+  },
+  {
+   "slot": "ArmorVest",
+   "name": "notHeavy",
+   "tpl": "5648a7494bdc2d9d488b4583",
+   "price": 34730,
+   "scav": 16.97,
+   "pmc": 58.93
+  },
+  {
+   "slot": "ArmorVest",
+   "name": "armor_module_3m",
+   "tpl": "59e7635f86f7742cbf2c1095",
+   "price": 13400,
+   "scav": 27.32,
+   "pmc": 36.6
+  },
+  {
+   "slot": "ArmorVest",
+   "name": "armor_6b2",
+   "tpl": "5df8a2ca86f7740bfe6df777",
+   "price": 6348,
+   "scav": 39.69,
+   "pmc": 25.19
+  },
+  {
+   "slot": "ArmorVest",
+   "name": "armor_untar",
+   "tpl": "5ab8e4ed86f7742d8e50c7fa",
+   "price": 19592,
+   "scav": 22.59,
+   "pmc": 44.26
+  },
+  {
+   "slot": "ArmorVest",
+   "name": "armor_kirasa",
+   "tpl": "5b44d22286f774172b0c9de8",
+   "price": 28466,
+   "scav": 18.74,
+   "pmc": 53.35
+  },
+  {
+   "slot": "ArmorVest",
+   "name": "armor_zhuk3",
+   "tpl": "5c0e5edb86f77461f55ed1f7",
+   "price": 22714,
+   "scav": 20.98,
+   "pmc": 47.66
+  },
+  {
+   "slot": "ArmorVest",
+   "name": "armor_6b23_1",
+   "tpl": "5c0e5bab86f77461f55ed1f3",
+   "price": 23671,
+   "scav": 20.56,
+   "pmc": 48.65
+  },
+  {
+   "slot": "ArmorVest",
+   "name": "heavy",
+   "tpl": "545cdb794bdc2d3a198b456a",
+   "price": 85150,
+   "scav": 10.84,
+   "pmc": 92.28
+  },
+  {
+   "slot": "ArmorVest",
+   "name": "armor_6b23_2",
+   "tpl": "5c0e57ba86f7747fa141986d",
+   "price": 44934,
+   "scav": 14.92,
+   "pmc": 67.04
+  },
+  {
+   "slot": "ArmorVest",
+   "name": "armor_trooper",
+   "tpl": "5c0e655586f774045612eeb2",
+   "price": 47577,
+   "scav": 14.5,
+   "pmc": 68.98
+  },
+  {
+   "slot": "ArmorVest",
+   "name": "armor_gzhel",
+   "tpl": "5ab8e79e86f7742d8b372e78",
+   "price": 66860,
+   "scav": 12.23,
+   "pmc": 81.77
+  },
+  {
+   "slot": "ArmorVest",
+   "name": "armor_iotv",
+   "tpl": "5b44cd8b86f774503d30cba2",
+   "price": 116767,
+   "scav": 9.26,
+   "pmc": 108.06
+  },
+  {
+   "slot": "ArmorVest",
+   "name": "armor_redut_m",
+   "tpl": "5ca2151486f774244a3b8d30",
+   "price": 60425,
+   "scav": 12.87,
+   "pmc": 77.74
+  },
+  {
+   "slot": "ArmorVest",
+   "name": "armor_redut_t5",
+   "tpl": "5ca21c6986f77479963115a7",
+   "price": 110600,
+   "scav": 9.51,
+   "pmc": 105.17
+  },
+  {
+   "slot": "ArmorVest",
+   "name": "armor_zhuk6a",
+   "tpl": "5c0e625a86f7742d77340f62",
+   "price": 73421,
+   "scav": 11.67,
+   "pmc": 85.69
+  },
+  {
+   "slot": "ArmorVest",
+   "name": "armor_6b13",
+   "tpl": "5c0e51be86f774598e797894",
+   "price": 35888,
+   "scav": 16.7,
+   "pmc": 59.91
+  },
+  {
+   "slot": "Headset",
+   "name": "headphones",
+   "tpl": "5645bcc04bdc2d363b8b4572",
+   "price": 16170,
+   "scav": 24.87,
+   "pmc": 40.21
+  },
+  {
+   "slot": "Headset",
+   "name": "headset_cens_proflex",
+   "tpl": "69413241b1ce1e5fbb09ed0a",
+   "price": 36382,
+   "scav": 16.58,
+   "pmc": 60.31
+  },
+  {
+   "slot": "Headset",
+   "name": "headset_comtaciv",
+   "tpl": "628e4e576d783146b124c64d",
+   "price": 33722,
+   "scav": 17.22,
+   "pmc": 58.07
+  },
+  {
+   "slot": "Headset",
+   "name": "headset_gsh01",
+   "tpl": "5b432b965acfc47a8774094e",
+   "price": 10922,
+   "scav": 30.26,
+   "pmc": 33.05
+  },
+  {
+   "slot": "Headset",
+   "name": "headset_walkers_razor",
+   "tpl": "5e4d34ca86f774264f758330",
+   "price": 14916,
+   "scav": 25.89,
+   "pmc": 38.62
+  },
+  {
+   "slot": "Headset",
+   "name": "headphones_MSA",
+   "tpl": "5aa2ba71e5b5b000137b758f",
+   "price": 21142,
+   "scav": 8.7,
+   "pmc": 30.16
+  }
+ ],
+ "loot": [
+  {
+   "name": "РГД-5",
+   "tpl": "5448be9a4bdc2dfd2f8b456a",
+   "price": 7000,
+   "scav": 0.76,
+   "pmc": 7.56
+  },
+  {
+   "name": "Бутылка воды 0.6",
+   "tpl": "5448fee04bdc2dbc018b4567",
+   "price": 220,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "хлебцы армейские",
+   "tpl": "5448ff904bdc2d6f028b456e",
+   "price": 100,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "weapon_grenade_f1",
+   "tpl": "5710c24ad2720bc3458b45a3",
+   "price": 15000,
+   "scav": 0.52,
+   "pmc": 5.16
+  },
+  {
+   "name": "juice_army",
+   "tpl": "544fb62a4bdc2dfb738b4568",
+   "price": 250,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "slippers",
+   "tpl": "544fb6cc4bdc2d34748b456e",
+   "price": 160,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "car_battery",
+   "tpl": "5733279d245977289b77ec24",
+   "price": 11300,
+   "scav": 2.97,
+   "pmc": 2.97
+  },
+  {
+   "name": "chain",
+   "tpl": "573474f924597738002c6174",
+   "price": 11000,
+   "scav": 3.02,
+   "pmc": 3.02
+  },
+  {
+   "name": "item_battery_aa",
+   "tpl": "5672cb124bdc2d1a0f8b4568",
+   "price": 1250,
+   "scav": 8.94,
+   "pmc": 8.94
+  },
+  {
+   "name": "chain_gold",
+   "tpl": "5734758f24597738025ee253",
+   "price": 32000,
+   "scav": 1.77,
+   "pmc": 1.77
+  },
+  {
+   "name": "cigarettes_soyuz_apollo",
+   "tpl": "573475fb24597737fb1379e1",
+   "price": 500,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "item_battery_d",
+   "tpl": "5672cb304bdc2dc2088b456a",
+   "price": 1530,
+   "scav": 8.08,
+   "pmc": 8.08
+  },
+  {
+   "name": "cigarettes_malboro",
+   "tpl": "573476d324597737da2adc13",
+   "price": 500,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "cigarettes_wilston",
+   "tpl": "573476f124597737e04bf328",
+   "price": 500,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "item_geiger_counter",
+   "tpl": "5672cb724bdc2dc2088b456b",
+   "price": 17500,
+   "scav": 2.39,
+   "pmc": 2.39
+  },
+  {
+   "name": "cigarettes_strike",
+   "tpl": "5734770f24597738025ee254",
+   "price": 500,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "condensed_milk",
+   "tpl": "5734773724597737fd047c14",
+   "price": 8500,
+   "scav": 3.43,
+   "pmc": 3.43
+  },
+  {
+   "name": "cooler_fan",
+   "tpl": "5734779624597737e04bf329",
+   "price": 2500,
+   "scav": 6.32,
+   "pmc": 6.32
+  },
+  {
+   "name": "CPU",
+   "tpl": "573477e124597737dd42e191",
+   "price": 17500,
+   "scav": 2.39,
+   "pmc": 2.39
+  },
+  {
+   "name": "dvd_drive",
+   "tpl": "5734781f24597737e04bf32a",
+   "price": 2500,
+   "scav": 6.32,
+   "pmc": 6.32
+  },
+  {
+   "name": "horse_figurine",
+   "tpl": "573478bc24597738002c6175",
+   "price": 1500,
+   "scav": 8.16,
+   "pmc": 8.16
+  },
+  {
+   "name": "insulation_tape",
+   "tpl": "5734795124597738002c6176",
+   "price": 150,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "matches",
+   "tpl": "57347b8b24597737dd42e192",
+   "price": 150,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "ram_module",
+   "tpl": "57347baf24597738002c6178",
+   "price": 1750,
+   "scav": 7.56,
+   "pmc": 7.56
+  },
+  {
+   "name": "ducttape",
+   "tpl": "57347c1124597737fb1379e3",
+   "price": 150,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "power_supply_unit",
+   "tpl": "57347c2e24597744902c94a1",
+   "price": 3050,
+   "scav": 5.73,
+   "pmc": 5.73
+  },
+  {
+   "name": "screw_bolts",
+   "tpl": "57347c5b245977448d35f6e1",
+   "price": 50,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "screw_nuts",
+   "tpl": "57347c77245977448d35f6e2",
+   "price": 50,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "toothpaste",
+   "tpl": "57347c93245977448d35f6e3",
+   "price": 50,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "video_card",
+   "tpl": "57347ca924597744596b4e71",
+   "price": 28500,
+   "scav": 1.87,
+   "pmc": 1.87
+  },
+  {
+   "name": "tplug",
+   "tpl": "57347cd0245977445a2d6ff1",
+   "price": 550,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "dog_tags",
+   "tpl": "57347cf924597744902c94a2",
+   "price": 150,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "borodinskiye",
+   "tpl": "57347d3d245977448f7b7f61",
+   "price": 90,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "humpback",
+   "tpl": "57347d5f245977448b40fa81",
+   "price": 320,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "peas",
+   "tpl": "57347d692459774491567cf1",
+   "price": 250,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "canned_beef",
+   "tpl": "57347d7224597744596b4e72",
+   "price": 550,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "item_food_konserva_fish",
+   "tpl": "5673de654bdc2d180f8b456d",
+   "price": 450,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "squashspread",
+   "tpl": "57347d8724597744596b4e76",
+   "price": 350,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "oatmeal",
+   "tpl": "57347d90245977448f7b7f65",
+   "price": 125,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "crickent",
+   "tpl": "56742c284bdc2d98058b456d",
+   "price": 400,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "zibbo",
+   "tpl": "56742c2e4bdc2d95058b456d",
+   "price": 100,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "herring",
+   "tpl": "57347d9c245977448b40fa85",
+   "price": 220,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "phone",
+   "tpl": "56742c324bdc2d150f8b456d",
+   "price": 35000,
+   "scav": 1.69,
+   "pmc": 1.69
+  },
+  {
+   "name": "beefstew",
+   "tpl": "57347da92459774491567cf5",
+   "price": 650,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "alyonka",
+   "tpl": "57505f6224597709a92585a9",
+   "price": 913,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "drink_icegreen",
+   "tpl": "575062b524597720a31c09a1",
+   "price": 1120,
+   "scav": 9.45,
+   "pmc": 9.45
+  },
+  {
+   "name": "drink_juice_apple",
+   "tpl": "57513f07245977207e26a311",
+   "price": 790,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "drink_juice_grand",
+   "tpl": "57513f9324597720a7128161",
+   "price": 1200,
+   "scav": 9.13,
+   "pmc": 9.13
+  },
+  {
+   "name": "drink_juice_vita",
+   "tpl": "57513fcc24597720a31c09a6",
+   "price": 920,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "drink_maxenergy",
+   "tpl": "5751435d24597720a27126d1",
+   "price": 570,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "drink_tarcola",
+   "tpl": "57514643245977207f2c2d09",
+   "price": 530,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "drink_milk",
+   "tpl": "575146b724597720a27126d5",
+   "price": 700,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "emelya",
+   "tpl": "5751487e245977207e26a315",
+   "price": 110,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "hotrod",
+   "tpl": "5751496424597720a27126da",
+   "price": 660,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "copy_paper",
+   "tpl": "577e1c9d2459773cd707c525",
+   "price": 550,
+   "scav": 10.0,
+   "pmc": 10.0
+  }
+ ],
+ "meds": [
+  {
+   "name": "bandage",
+   "tpl": "544fb25a4bdc2dfb738b4567",
+   "price": 880,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "splint",
+   "tpl": "544fb3364bdc2d34748b456a",
+   "price": 2225,
+   "scav": 6.7,
+   "pmc": 6.7
+  },
+  {
+   "name": "painkiller",
+   "tpl": "544fb37f4bdc2dee738b4567",
+   "price": 1260,
+   "scav": 8.91,
+   "pmc": 8.91
+  },
+  {
+   "name": "salewa",
+   "tpl": "544fb45d4bdc2dee738b4568",
+   "price": 6500,
+   "scav": 3.92,
+   "pmc": 3.92
+  },
+  {
+   "name": "bandage_army",
+   "tpl": "5751a25924597722c463c472",
+   "price": 830,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "golden_star_balm",
+   "tpl": "5751a89d24597722aa0e8db0",
+   "price": 510,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "medkit",
+   "tpl": "5755356824597772cb798962",
+   "price": 1500,
+   "scav": 8.16,
+   "pmc": 8.16
+  },
+  {
+   "name": "vaseline",
+   "tpl": "5755383e24597772cb798966",
+   "price": 60,
+   "scav": 10.0,
+   "pmc": 10.0
+  },
+  {
+   "name": "grizzly",
+   "tpl": "6af8d1a595b1df23c4ec96df",
+   "price": 15000,
+   "scav": 2.58,
+   "pmc": 2.58
+  }
+ ]
+}

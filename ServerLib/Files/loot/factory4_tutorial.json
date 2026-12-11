@@ -1,0 +1,95 @@
+{
+ "location": "factory4_tutorial",
+ "_readme": "Tutorial raid loot (0.5.0, 2026-12-02). Only fixed loot: containers and points come from the tutorial scene (Unity: Reconstruction > Tutorial > Export loot). A container or point with 'items' gets exactly those; nothing else is rolled (loose chance 0).",
+ "rules": {
+  "source": "tables",
+  "pointChance": 0.0
+ },
+ "containers": [],
+ "points": [],
+ "exits": [
+  {
+   "name": "exit (3)",
+   "center": [
+    77.529,
+    -4.657,
+    -28.891
+   ],
+   "size": [
+    6.216,
+    1.0,
+    4.357
+   ],
+   "rotation": [
+    0.0,
+    -0.725673,
+    0.0,
+    0.68804
+   ]
+  },
+  {
+   "name": "exit (1)",
+   "center": [
+    58.709,
+    0.84,
+    64.112
+   ],
+   "size": [
+    6.216,
+    1.0,
+    4.357
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "exit",
+   "center": [
+    44.891,
+    0.594,
+    -53.48
+   ],
+   "size": [
+    6.216,
+    1.0,
+    4.357
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "exit (2)",
+   "center": [
+    -63.74,
+    1.749,
+    55.902
+   ],
+   "size": [
+    6.216,
+    1.0,
+    4.357
+   ],
+   "rotation": [
+    0.0,
+    -0.725673,
+    0.0,
+    0.68804
+   ]
+  }
+ ],
+ "tables": {
+  "loose": {
+   "chance": 0.0,
+   "table": null,
+   "filterByPoint": true
+  }
+ }
+}

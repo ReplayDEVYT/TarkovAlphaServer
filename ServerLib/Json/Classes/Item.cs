@@ -251,6 +251,10 @@ namespace ServerLib.Json.Classes
             [JsonProperty("MaxDurability", NullValueHandling = NullValueHandling.Ignore)]
             public long? MaxDurability { get; set; }
 
+            // repair (client 0.1.0.1002, ported from 1191): roubles per durability point before the trader's price rate
+            [JsonProperty("RepairCost", NullValueHandling = NullValueHandling.Ignore)]
+            public long? RepairCost { get; set; }
+
             [JsonProperty("OperatingResource", NullValueHandling = NullValueHandling.Ignore)]
             public long? OperatingResource { get; set; }
 
@@ -313,6 +317,11 @@ namespace ServerLib.Json.Classes
 
             [JsonProperty("ReloadMode", NullValueHandling = NullValueHandling.Ignore)]
             public ReloadMode? ReloadMode { get; set; }
+
+            /// <summary>Magazines (2026-11-28, ported Mosin): how a magazine reloads on an InternalMagazine weapon (EFT 0.11's
+            /// key; the 10-round ProMag is ExternalMagazine, so the Mosin swaps it like a detachable magazine).</summary>
+            [JsonProperty("ReloadMagType", NullValueHandling = NullValueHandling.Ignore)]
+            public ReloadMode? ReloadMagType { get; set; }
 
             [JsonProperty("CenterOfImpact", NullValueHandling = NullValueHandling.Ignore)]
             public double? CenterOfImpact { get; set; }
@@ -583,6 +592,27 @@ namespace ServerLib.Json.Classes
 
             [JsonProperty("scaleMax", NullValueHandling = NullValueHandling.Ignore)]
             public long? ScaleMax { get; set; }
+
+            /// <summary>Flashbangs (2026-11-29, EFT 0.11's keys): blinding x = full-strength distance, y = radius, z = seconds.</summary>
+            [JsonProperty("Blindness", NullValueHandling = NullValueHandling.Ignore)]
+            public GrenadeRange Blindness { get; set; }
+
+            /// <summary>Flashbangs (2026-11-29, EFT 0.11's keys): concussion x = full-strength distance, y = radius, z = seconds.</summary>
+            [JsonProperty("Contusion", NullValueHandling = NullValueHandling.Ignore)]
+            public GrenadeRange Contusion { get; set; }
+        }
+
+        /// <summary>EFT 0.11's grenade Vector3 values (Blindness, Contusion).</summary>
+        public partial class GrenadeRange
+        {
+            [JsonProperty("x")]
+            public double X { get; set; }
+
+            [JsonProperty("y")]
+            public double Y { get; set; }
+
+            [JsonProperty("z")]
+            public double Z { get; set; }
         }
 
         public partial class Cartridge
@@ -863,7 +893,7 @@ namespace ServerLib.Json.Classes
 
         public enum SightModType { Hybrid, Iron, Optic, Reflex };
 
-        public enum WeapFireType { Doublet, Fullauto, Single };
+        public enum WeapFireType { Doublet, Fullauto, Single, Burst }; // Burst: 3-round burst (MP5 Navy 3, ported 2026-11-28)
 
         public enum WeapUseType { Primary, Secondary };
 
@@ -1765,6 +1795,8 @@ namespace ServerLib.Json.Classes
                         return WeapFireType.Fullauto;
                     case "single":
                         return WeapFireType.Single;
+                    case "burst":
+                        return WeapFireType.Burst;
                 }
                 throw new Exception("Cannot unmarshal type WeapFireType");
             }
@@ -1787,6 +1819,9 @@ namespace ServerLib.Json.Classes
                         return;
                     case WeapFireType.Single:
                         serializer.Serialize(writer, "single");
+                        return;
+                    case WeapFireType.Burst:
+                        serializer.Serialize(writer, "burst");
                         return;
                 }
                 throw new Exception("Cannot marshal type WeapFireType");

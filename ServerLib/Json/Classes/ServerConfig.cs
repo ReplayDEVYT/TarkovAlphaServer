@@ -2,9 +2,10 @@
 
 namespace ServerLib.Json
 {
-    public class ServerConfig
+    // 0.5.0 (2026-12-01): partial so each feature keeps its settings in its own file (ServerConfig.<Feature>.cs).
+    public partial class ServerConfig
     {
-        public class Base
+        public partial class Base
         {
             [JsonProperty("ip")]
             public string Ip { get; set; }
@@ -18,11 +19,20 @@ namespace ServerLib.Json
             [JsonProperty("version")]
             public string Version { get; set; }
 
+            /// <summary>0.5.0 (2026-12-03): a short text about the server (message of the day) for the game's server
+            /// browser info page. Optional.</summary>
+            [JsonProperty("description")]
+            public string? Description { get; set; }
+
             [JsonProperty("debug")]     //  Can be used same as argument
             public bool Debug { get; set; }
 
             [JsonProperty("servers")]   //   Multiplayer server IPS
             public List<IPPort> Servers { get; set; }
+
+            /// <summary>Usernames (or account ids) of server admins, besides accounts made Admin with !op.</summary>
+            [JsonProperty("admins")]
+            public List<string> Admins { get; set; } = new();
 
             [JsonProperty("matchmaking")]   //   Optional; defaults apply when missing
             public MatchmakingConfig Matchmaking { get; set; } = new();
@@ -69,6 +79,42 @@ namespace ServerLib.Json
 
                 [JsonProperty("saleMaxPercent")]
                 public int SaleMaxPercent { get; set; } = 30;
+
+                // Reconstruction (2026-11-28): traders that never have a sale (the everything traders sell for 1 rouble,
+                // a sale changes no price; user report of a hang with the everything trader's discount)
+                [JsonProperty("noSaleTraders")]
+                public List<string> NoSaleTraders { get; set; } = new List<string> { "5e7e7e7e7e7e7e7e7e7e7e7e", "5e7e7e7e7e7e7e7e7e7e7e7f" };
+            }
+
+            /// <summary>Discord status message (Controllers/DiscordStatus.cs). Optional; off without a webhook URL.</summary>
+            [JsonProperty("discord")]
+            public DiscordConfig Discord { get; set; } = new();
+
+            public class DiscordConfig
+            {
+                /// <summary>Channel webhook (Server Settings, Integrations, Webhooks, Copy Webhook URL). Empty = off.</summary>
+                [JsonProperty("webhookUrl")]
+                public string WebhookUrl { get; set; } = "";
+
+                /// <summary>Seconds between updates of the status message (at least 15).</summary>
+                [JsonProperty("updateSeconds")]
+                public int UpdateSeconds { get; set; } = 60;
+
+                /// <summary>Show the leaderboard (highest level, most kills) under the status.</summary>
+                [JsonProperty("leaderboard")]
+                public bool Leaderboard { get; set; } = true;
+
+                /// <summary>Players per leaderboard list (1 to 25).</summary>
+                [JsonProperty("leaderboardSize")]
+                public int LeaderboardSize { get; set; } = 10;
+
+                /// <summary>Nicknames left out of the leaderboard (test or admin characters).</summary>
+                [JsonProperty("leaderboardExclude")]
+                public List<string> LeaderboardExclude { get; set; } = new();
+
+                /// <summary>Address players connect to, shown in the message ("" = not shown).</summary>
+                [JsonProperty("address")]
+                public string Address { get; set; } = "";
             }
 
             public class IPPort
@@ -88,7 +134,7 @@ namespace ServerLib.Json
     /// <summary>
     /// How matches get a game server address. See MatchController.
     /// </summary>
-    public class MatchmakingConfig
+    public partial class MatchmakingConfig
     {
         /// <summary>
         /// "dedicated": every match gets its own port from [portStart, portEnd] on matchIp.
@@ -138,9 +184,10 @@ namespace ServerLib.Json
 
         /// <summary>Matches older than this are removed (raid crashed, nobody exited).</summary>
         /// <summary>
-        /// Full path of the game exe with the reconstructed Assembly-CSharp (e.g. TestGame's). When set, the
-        /// backend starts a headless game server for every dedicated match on that match's port. Empty = you
-        /// start game servers yourself.
+        /// Path of the game exe with the reconstructed Assembly-CSharp; the backend starts a headless game server for
+        /// every dedicated match on that match's port. A relative path is taken from the server's folder. Empty = the
+        /// stripped copy next to the server exe (GameServer\Escape from Tarkov Alpha.exe, Tools\make_game_server.ps1)
+        /// when it exists, otherwise none (you start game servers yourself).
         /// </summary>
         [JsonProperty("gameServerPath")]
         public string GameServerPath { get; set; } = "";
@@ -161,12 +208,16 @@ namespace ServerLib.Json
         public int RaidMinutes { get; set; } = 50;
 
         /// <summary>
-        /// A started match still takes new players while it has fewer than maxPlayers * lateJoinPlayerFraction
-        /// players and started less than lateJoinMinutes ago (0 = never join a started match).
+        /// No longer used (since 1.3.3, 2026-11-30): late joining does not look at the player count any more, only at
+        /// maxPlayers and lateJoinMinutes. Kept so existing server.json files still load.
         /// </summary>
         [JsonProperty("lateJoinPlayerFraction")]
         public double LateJoinPlayerFraction { get; set; } = 0.5;
 
+        /// <summary>
+        /// A started match still takes new players (up to maxPlayers) while it started less than this many minutes ago
+        /// (0 = never join a started match).
+        /// </summary>
         [JsonProperty("lateJoinMinutes")]
         public int LateJoinMinutes { get; set; } = 10;
 
@@ -188,8 +239,25 @@ namespace ServerLib.Json
         [JsonProperty("loseGearOnDeath")]
         public bool LoseGearOnDeath { get; set; } = true;
 
-        /// <summary>Players who queue with the same group name (in the game's hosting box) join the same match and spawn together.</summary>
+        /// <summary>How far apart (m) players of one group spawn (players who queue in the same group join one match).</summary>
         [JsonProperty("groupSpawnRadius")]
         public float GroupSpawnRadius { get; set; } = 3f;
+
+        /// <summary>
+        /// World clock (ported from 0.1.0.1191's /client/weather2 "acceleration"; patch 1036: "server time runs 4x
+        /// faster"): the time of day runs this many times faster than real time, the same for everyone. Online raids
+        /// start at the world clock's time and keep running at this speed. 1 = real time.
+        /// </summary>
+        [JsonProperty("timeAcceleration")]
+        public float TimeAcceleration { get; set; } = 4f;
+
+        /// <summary>
+        /// Season of every raid (2026-11-29, winter season): "winter" (snow instead of rain, winter fog, visible breath),
+        /// "summer", or "auto" = winter from 15 November to 15 March (real date). Sent with /client/weather2, so every
+        /// player and the game server get the same.
+        /// 0.5.0 (2026-12-01): default "summer" (winter turned off; client 0.5.0 also ignores "winter", SeasonRecon).
+        /// </summary>
+        [JsonProperty("season")]
+        public string Season { get; set; } = "summer";
     }
 }

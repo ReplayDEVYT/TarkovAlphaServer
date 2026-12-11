@@ -33,14 +33,19 @@ namespace ServerLib
             string _ip_port = $"https://{Ip}:{port}";
             IP = _ip_port;
             ip_port = $"{Ip}:{port}";
+            // Modding API v2 (2026-12-06): server mods add their game data before anything reads it
+            if (!ArgumentHandler.DontLoadPlugin) Modding.ServerModLoader.LoadContent();
             DatabaseController.Init();
             AccountController.Init();
             CharacterController.Init();
+            Controllers.DialogueController.Init(); // 0.5.0 chat rooms, groups, mutes
             Start(Ip, port);
+            Controllers.DiscordStatus.Start(); // 2026-11-29: optional status message (server.json "discord")
             //WebSocket.Start(Ip, port + 1);
             if (!ArgumentHandler.DontLoadPlugin)
             {
                 PluginLoader.LoadPlugins();
+                Modding.ServerModLoader.Start(); // 2026-12-06: server mods' routes, events, commands
             }
         }
 
@@ -59,6 +64,8 @@ namespace ServerLib
                 Directory.Delete("ServerResponses", true);
                 Directory.CreateDirectory("ServerResponses");
             }
+            // Modding API v2 (2026-12-06): server mods add their game data before anything reads it
+            if (!ArgumentHandler.DontLoadPlugin) Modding.ServerModLoader.LoadContent();
             DatabaseController.Init();
             var Ip = ConfigController.Configs.Server.Ip;
             var port = ConfigController.Configs.Server.Port;
@@ -67,11 +74,14 @@ namespace ServerLib
             ip_port = $"{Ip}:{port}";
             AccountController.Init();
             CharacterController.Init();
+            Controllers.DialogueController.Init(); // 0.5.0 chat rooms, groups, mutes
             Start(Ip, port);
+            Controllers.DiscordStatus.Start(); // 2026-11-29: optional status message (server.json "discord")
             //WebSocket.Start(Ip, port + 1);
             if (!ArgumentHandler.DontLoadPlugin)
             {
                 PluginLoader.LoadPlugins();
+                Modding.ServerModLoader.Start(); // 2026-12-06: server mods' routes, events, commands
             }
         }
 
@@ -92,7 +102,10 @@ namespace ServerLib
             if (IsAlreadyQuited)
                 return;
             PluginLoader.UnloadPlugins();
+            Modding.ServerModLoader.Stop(); // 2026-12-06
+            Controllers.DiscordStatus.Stop(); // the status message says Offline
             Controllers.GameServerLauncher.StopAll();
+            Controllers.DialogueController.SaveAll(); // 0.5.0 chat: last few seconds of messages
             ConfigController.Save();
             HTTPServer.Stop();
             WebSocket.Stop();

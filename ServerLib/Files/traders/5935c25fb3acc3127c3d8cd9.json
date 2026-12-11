@@ -9,7 +9,7 @@
 	"balance_rub": 0,
 	"balance_dol": 700000,
 	"balance_eur": 0,
-	"display": true,
+	"display": false,
 	"discount": 0,
 	"discount_end": 0,
 	"buyer_up": true,

@@ -52,7 +52,13 @@ namespace ServerLib.Handlers
                 if (plugin.ignore)
                     continue;
 
-                IPlugin iPlugin = (IPlugin)Activator.CreateInstance(Assembly.LoadFile(file).GetType("Plugin.Plugin"));
+                // Reconstruction fix (0.5.0, 2026-12-01): one DLL that is not a plugin (or fails to load) no longer
+                // stops the server start.
+                IPlugin? iPlugin = null;
+                try { iPlugin = CreatePlugin(Assembly.LoadFile(file)); }
+                catch (Exception ex) { Debug.PrintError($"Plugin {prettyname} could not be loaded: {ex.Message}"); }
+                if (iPlugin == null)
+                    continue;
 
                 plugin.dependencies = iPlugin.Dependencies;
 
@@ -66,36 +72,117 @@ namespace ServerLib.Handlers
                 plugins.Add(plugin);
             }
 
-            var ordered = PluginDependencies.OrderBy(x=>x.Value.Count);
+            // 0.5.0 (2026-12-01): backend plugins of enabled mods, Mods/<guid>/server/*.dll (ModController).
+            LoadModPlugins(PluginDependencies);
 
-            foreach (var item in ordered)
+            // 2026-12-06 (modding API v2): real dependency order - passes until nothing more can load (was: sorted by the
+            // NUMBER of dependencies, which skipped a plugin whose dependency had more dependencies than it)
+            var pending = PluginDependencies.ToList();
+            bool progress = true;
+            while (pending.Count > 0 && progress)
             {
-                Console.WriteLine(item.Key.Name);
-                Console.WriteLine(string.Join(", ", item.Value));
-
-                foreach (var dependency in item.Value)
+                progress = false;
+                foreach (var item in pending.ToList())
                 {
-                    if (!pluginsList.ContainsKey(dependency))
+                    var deps = item.Value ?? new List<string>();
+                    if (!deps.All(d => pluginsList.ContainsKey(d))) continue;
+                    pending.Remove(item);
+                    progress = true;
+                    if (pluginsList.ContainsKey(item.Key.Name))
                     {
-                        Debug.PrintError($"Plugin ({item.Key.Name}) cannot be loaded! (Dependency Error)");
-                        return;
+                        Debug.PrintWarn($"Plugin {item.Key.Name} is already loaded!");
+                        continue;
                     }
-                }
-
-                if (pluginsList.ContainsKey(item.Key.Name))
-                {
-                    Debug.PrintWarn("Plugin already loaded!");
-                }
-                else
-                {
-                    PluginInit(item.Key);
+                    try
+                    {
+                        PluginInit(item.Key);
+                    }
+                    catch (Exception ex)
+                    {
+                        Debug.PrintError($"Plugin ({item.Key.Name}) failed to initialize: {ex.Message}");
+                        continue;
+                    }
                     pluginsList.Add(item.Key.Name, new PluginInfos
                     {
                         Plugin = item.Key
                     });
                 }
             }
+            foreach (var item in pending)
+                Debug.PrintError($"Plugin ({item.Key.Name}) cannot be loaded! (Dependency Error: {string.Join(", ", (item.Value ?? new List<string>()).Where(d => !pluginsList.ContainsKey(d)))})");
 
+        }
+
+        /// <summary>0.5.0 (2026-12-01): the plugin class of an assembly: Plugin.Plugin as before, else the first public
+        /// class implementing IPlugin. Null for a DLL without one (a mod's dependency library).</summary>
+        static IPlugin? CreatePlugin(Assembly assembly)
+        {
+            Type? type = assembly.GetType("Plugin.Plugin");
+            // 2026-12-06: a class that is also an IServerMod belongs to the server mod loader (Modding/ServerModLoader)
+            if (type != null && typeof(Modding.IServerMod).IsAssignableFrom(type)) type = null;
+            if (type == null || !typeof(IPlugin).IsAssignableFrom(type))
+            {
+                Type[] types;
+                try { types = assembly.GetTypes(); }
+                catch (ReflectionTypeLoadException ex) { types = ex.Types.Where(t => t != null).ToArray()!; }
+                type = types.FirstOrDefault(t => t.IsClass && !t.IsAbstract && t.IsPublic && typeof(IPlugin).IsAssignableFrom(t) && !typeof(Modding.IServerMod).IsAssignableFrom(t));
+            }
+            return type == null ? null : (IPlugin?)Activator.CreateInstance(type);
+        }
+
+        static bool modResolverAdded;
+
+        /// <summary>0.5.0 (2026-12-01): loads Mods/&lt;guid&gt;/server/*.dll of enabled mods (ModController). Assemblies
+        /// load with LoadFrom, so a mod's other DLLs in its server/ folder resolve as dependencies.</summary>
+        static void LoadModPlugins(Dictionary<IPlugin, List<string>> pluginDependencies)
+        {
+            List<(string Guid, string Dir)> dirs;
+            try { dirs = ModController.BackendPluginDirs(); }
+            catch (Exception ex)
+            {
+                Debug.PrintError("Mods could not be listed: " + ex.Message);
+                return;
+            }
+            if (dirs.Count == 0)
+                return;
+            if (!modResolverAdded)
+            {
+                modResolverAdded = true;
+                AppDomain.CurrentDomain.AssemblyResolve += (sender, args) =>
+                {
+                    string name = new AssemblyName(args.Name).Name + ".dll";
+                    foreach (var d in ModController.BackendPluginDirs())
+                    {
+                        string candidate = Path.Combine(d.Dir, name);
+                        if (File.Exists(candidate))
+                            return Assembly.LoadFrom(candidate);
+                    }
+                    return null;
+                };
+            }
+            foreach (var (guid, dir) in dirs)
+            {
+                foreach (string file in Directory.GetFiles(dir, "*.dll"))
+                {
+                    try
+                    {
+                        IPlugin? iPlugin = CreatePlugin(Assembly.LoadFrom(file));
+                        if (iPlugin == null)
+                            continue; // a library the mod's plugin uses
+                        if (pluginDependencies.Keys.Any(p => p.Name == iPlugin.Name))
+                        {
+                            Debug.PrintWarn($"Mod {guid}: plugin {iPlugin.Name} is already loaded from Plugins/; skipped.");
+                            continue;
+                        }
+                        pluginDependencies.Add(iPlugin, iPlugin.Dependencies ?? new List<string>());
+                        Debug.PrintInfo($"Mod {guid}: backend plugin {iPlugin.Name} {iPlugin.Version} ({Path.GetFileName(file)})", "MODS");
+                    }
+                    catch (Exception ex)
+                    {
+                        Debug.PrintError($"Mod {guid}: {Path.GetFileName(file)} could not be loaded: {ex.Message}");
+                    }
+                }
+            }
         }
 
         public static Dictionary<string, MethodInfo> UrlLoader(Assembly assembly)
@@ -124,14 +211,28 @@ namespace ServerLib.Handlers
             return ret;
         }
 
-        public static List<bool> PluginHttpRequest(HttpRequest request, HttpsBackendSession session)
+        /// <summary>2026-12-06 (modding API v2): the plugins in load order until one answers (true); a plugin that throws
+        /// is logged and the request fails with an error answer instead of taking the server down.</summary>
+        public static bool PluginHttpRequest(HttpRequest request, HttpsBackendSession session)
         {
-            List<bool> boolret = new();
-            foreach (var plugin in pluginsList)
+            foreach (var plugin in pluginsList.ToList())
             {
-                boolret.Add(plugin.Value.Plugin.HttpRequest(request, session));
+                try
+                {
+                    if (plugin.Value.Plugin.HttpRequest(request, session)) return true;
+                }
+                catch (Exception ex)
+                {
+                    Debug.PrintError($"Plugin {plugin.Key} failed on {session.CurrentUrl}: {ex.Message}", "PLUGIN");
+                    if (!session.ResponseSent)
+                    {
+                        try { Utils.SendUnityResponse(session, Web.ResponseControl.GetBody("null", 500, "Server error in plugin " + plugin.Key)); }
+                        catch (Exception) { }
+                    }
+                    return true;
+                }
             }
-            return boolret;
+            return false;
         }
 
         public static void UnloadPlugins()

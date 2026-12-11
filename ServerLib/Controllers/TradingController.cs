@@ -20,8 +20,8 @@ namespace ServerLib.Controllers
             lock (AssortCache)
             {
                 if (traderId.Contains('/') || traderId.Contains('\\') || traderId.Contains("..")) return null;
-                var path = $"Files/assort/{traderId}.json";
-                if (!File.Exists(path)) return null;
+                var path = Modding.GameFiles.PathOf($"assort/{traderId}.json"); // 2026-12-06: or a mod's
+                if (path == null) return null;
                 var written = File.GetLastWriteTimeUtc(path);
                 if (AssortCache.TryGetValue(traderId, out var cached) && cached.written == written) return cached.data;
                 var root = JObject.Parse(File.ReadAllText(path));
@@ -92,6 +92,16 @@ namespace ServerLib.Controllers
                             double now = TraderStock.Cost(traderId, cost["_tpl"]?.ToString() ?? "", count);
                             if (now != count) cost["count"] = now;
                         }
+            // 2026-12-04 (skill tool): money prices with the player's skill discount (Buy charges the same, SkillMoney)
+            if (ch != null && SkillsController.BuyFactor(ch) < 1.0 && copy["barter_scheme"] is JObject skillSchemes)
+                foreach (var offer in skillSchemes.Properties())
+                    foreach (var scheme in offer.Value.OfType<JArray>())
+                        foreach (var cost in scheme.OfType<JObject>())
+                        {
+                            double count = cost["count"]?.Value<double>() ?? 0;
+                            double now = SkillMoney(ch, cost["_tpl"]?.ToString() ?? "", count);
+                            if (now != count) cost["count"] = (long)Math.Round(now); // whole units: the client reads an int
+                        }
             if (hidden > 0) Debug.PrintDebug($"Assort {traderId}: {hidden} offers above loyalty level {level} hidden", "TRADING");
             return Web.ResponseControl.GetBody(copy.ToString(Newtonsoft.Json.Formatting.None));
         }
@@ -101,8 +111,8 @@ namespace ServerLib.Controllers
         public static string TraderFor(string sessionId, string traderId)
         {
             if (traderId.Contains('/') || traderId.Contains('\\') || traderId.Contains("..")) return Web.ResponseControl.GetBody("null", 1, "\"Trader not found\"");
-            var path = $"Files/traders/{traderId}.json";
-            if (!File.Exists(path)) return Web.ResponseControl.GetBody("null", 1, "\"Trader not found\"");
+            var path = Modding.GameFiles.PathOf($"traders/{traderId}.json"); // 2026-12-06: or a mod's
+            if (path == null) return Web.ResponseControl.GetBody("null", 1, "\"Trader not found\"");
             var root = JToken.Parse(File.ReadAllText(path));
             bool wrapped = root is JObject o && o["data"] is JObject;
             var trader = (wrapped ? root["data"] : root) as JObject;
@@ -111,9 +121,18 @@ namespace ServerLib.Controllers
                 var ch = CharacterController.GetCharacter(sessionId);
                 if (ch != null) QuestController.ApplyStanding(ch, trader);
                 TraderStock.ApplyInfo(trader);
+                RepairController.NormaliseTerms(trader);
             }
             // trader files are stored with or without the {err, data} answer wrapper
             return wrapped ? root.ToString(Newtonsoft.Json.Formatting.None) : Web.ResponseControl.GetBody(root.ToString(Newtonsoft.Json.Formatting.None));
+        }
+
+        /// <summary>2026-12-04 (skill tool): a money cost per unit with the player's skill discount, whole units.</summary>
+        static double SkillMoney(Character.Base ch, string tpl, double count)
+        {
+            if (tpl != InventoryHelper.RoublesTpl && tpl != DollarsTpl && tpl != EurosTpl) return count;
+            double factor = SkillsController.BuyFactor(ch);
+            return factor >= 1.0 ? count : Math.Max(1, Math.Ceiling(count * factor));
         }
 
         /// <summary>Rouble price the trader pays for one item (with its contents and attachments).</summary>
@@ -126,6 +145,8 @@ namespace ServerLib.Controllers
                 int each = InventoryHelper.GetTemplate(part.Tpl)?.Props?.CreditsPrice ?? 0;
                 total += each * (part.Upd?.StackObjectsCount ?? 1);
             }
+            // 2026-12-04 (skill tool): skills that raise trader sell prices
+            total = (int)Math.Floor(total * SkillsController.SellFactor(ch));
             return Math.Max(total, 1);
         }
 
@@ -199,7 +220,7 @@ namespace ServerLib.Controllers
                 foreach (var cost in scheme)
                 {
                     string tpl = cost["_tpl"]?.ToString() ?? "";
-                    int c = (int)Math.Ceiling(TraderStock.Cost(tid, tpl, cost["count"]?.Value<double>() ?? 0) * count);
+                    int c = (int)Math.Ceiling(SkillMoney(ch, tpl, TraderStock.Cost(tid, tpl, cost["count"]?.Value<double>() ?? 0)) * count);
                     required[tpl] = required.GetValueOrDefault(tpl) + c;
                 }
 
@@ -293,6 +314,8 @@ namespace ServerLib.Controllers
             // the trade volume counts towards the loyalty levels (paid goods at their rouble value)
             long paidValue = required.Sum(r => MoneyValue(r.Key, r.Value));
             TraderProgress.AddTrade(ch, tid, paidValue);
+            SkillsController.TradeXp(ch);
+            Utilities.ServerEvents.RaiseTraderTrade(ch.Aid, tid, true, paidValue); // 2026-12-06: modding API v2
             Debug.PrintDebug($"Bought {delivered}x {offer.Tpl} from {tid} ({paidValue} RUB of trade)", "TRADING");
         }
 
@@ -337,6 +360,8 @@ namespace ServerLib.Controllers
                 return;
             }
             TraderProgress.AddTrade(ch, tid, roubles);
+            SkillsController.TradeXp(ch);
+            Utilities.ServerEvents.RaiseTraderTrade(ch.Aid, tid, false, roubles); // 2026-12-06: modding API v2
 
             if (roubles > 0)
             {

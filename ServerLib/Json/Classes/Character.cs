@@ -241,6 +241,21 @@ namespace ServerLib.Json.Classes
             [JsonProperty("stash")]
             public string Stash { get; set; }
 
+            // Reconstruction (sorting table, 2026-11-27): root item of the player's sorting table (template
+            // InventoryHelper.SortingTableTpl, made on login by InventoryHelper.EnsureSortingTable)
+            [JsonProperty("sortingTable", NullValueHandling = NullValueHandling.Ignore)]
+            public string? SortingTable { get; set; }
+
+            // 0.5.0 (2026-12-01): root of the player's transfer stash (same template as the sorting table): received
+            // mail items wait there until the player drags them into the stash (EFT 0.8's TransferItemsScreen)
+            [JsonProperty("mailTransfer", NullValueHandling = NullValueHandling.Ignore)]
+            public string? MailTransfer { get; set; }
+
+            // 0.5.0 (2026-12-01): root of the member's clan stash window (ClanController): filled from the clan's store
+            // while the member has it open, empty otherwise. Template by clan level (ClanController.StashTemplate).
+            [JsonProperty("clanStash", NullValueHandling = NullValueHandling.Ignore)]
+            public string? ClanStash { get; set; }
+
             [JsonProperty("fastPanel")]
             public object FastPanel { get; set; }
         }
@@ -323,6 +338,14 @@ namespace ServerLib.Json.Classes
 
             [JsonProperty("Points")]
             public long Points { get; set; }
+
+            // 0.5.0 (2026-12-03, SkillsController): points already given for player levels (2 per 10 levels) and the
+            // preset chosen at creation; the backend's own (unknown to the client, kept through raid saves)
+            [JsonProperty("levelPoints", NullValueHandling = NullValueHandling.Ignore)]
+            public int? LevelPoints { get; set; }
+
+            [JsonProperty("preset", NullValueHandling = NullValueHandling.Ignore)]
+            public string? Preset { get; set; }
         }
 
         public partial class Common

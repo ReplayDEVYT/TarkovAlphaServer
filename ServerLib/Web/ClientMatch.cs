@@ -35,11 +35,27 @@ namespace ServerLib.Web
                 Utils.SendUnityResponse(session, ResponseControl.GetBody("null", 500, "Character not found"));
                 return true;
             }
+            Utilities.ServerEvents.RaiseRaidJoining(sessionId, jsonreq.location ?? ""); // 2026-12-06: modding API v2
+            // Groups (ported from 1191): a group queues together into one match (Controllers/GroupController)
+            string? groupId = GroupController.BeforeJoin(sessionId, jsonreq.location, out string? groupError, out var waitFor);
+            if (groupError != null)
+            {
+                Utils.SendUnityResponse(session, ResponseControl.GetBody("null", 503, groupError));
+                return true;
+            }
+            SetPartyGroup(sessionId, groupId);
             var match = JoinMatch(sessionId, jsonreq, ServerMatch.RemoteIp(session), out string error);
+            SetPartyGroup(sessionId, null);
             if (match == null)
             {
+                if (groupId != null) GroupController.JoinFailed(groupId, sessionId);
                 Utils.SendUnityResponse(session, ResponseControl.GetBody("null", 503, error));
                 return true;
+            }
+            if (groupId != null)
+            {
+                if (waitFor != null) HoldFor(match, waitFor);
+                GroupController.AfterJoin(groupId);
             }
             Other.ProfileStatus[] response = { StatusFor(sessionId, character.Id, ServerMatch.Endpoint(session)) };
             var rsp = ResponseControl.GetBody(JsonConvert.SerializeObject(response));

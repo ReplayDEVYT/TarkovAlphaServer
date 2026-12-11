@@ -1,0 +1,228 @@
+{
+  "_comment": "Recoil springs per weapon class (rifle = every class but pistol and shotgun), tuned with the recoil editor (2026-11-26). Edit with the recoil editor, which writes recoil.json next to this file (recoil.json wins). Read per request: applies to the next raid. The game's original values: Tools/RecoilEditor/make_recoil_base.py.",
+  "pistol": {
+    "recoil": {
+      "returnSpeedScale": 2.9103922843933105,
+      "damping": 0.6441479325294495,
+      "inputIntensity": 1.1840976476669312,
+      "accelerationMax": 12.642058372497559,
+      "useCurve": true,
+      "curveValueScale": 1.3804562091827393,
+      "curveTimeScale": 1.906752586364746,
+      "curve": [
+        {
+          "time": 0.0,
+          "value": 0.012996423989534378,
+          "inSlope": 0.04535338655114174,
+          "outSlope": 0.04535338655114174
+        },
+        {
+          "time": 1.3920135498046875,
+          "value": 0.04917222261428833,
+          "inSlope": 0.014337843284010887,
+          "outSlope": 0.014337843284010887
+        },
+        {
+          "time": 1.5625194311141968,
+          "value": 0.03083217889070511,
+          "inSlope": 0.0037997961044311523,
+          "outSlope": 0.0037997961044311523
+        },
+        {
+          "time": 1.701345682144165,
+          "value": 0.0569479838013649,
+          "inSlope": 0.03546476364135742,
+          "outSlope": 0.03546476364135742
+        },
+        {
+          "time": 1.9339137077331543,
+          "value": 0.03211323916912079,
+          "inSlope": 0.02536635845899582,
+          "outSlope": 0.02536635845899582
+        },
+        {
+          "time": 2.0924465656280518,
+          "value": 0.05797415226697922,
+          "inSlope": 0.014975666999816895,
+          "outSlope": 0.014975666999816895
+        },
+        {
+          "time": 2.277783155441284,
+          "value": 0.03178761899471283,
+          "inSlope": -0.03565102815628052,
+          "outSlope": -0.03565102815628052
+        },
+        {
+          "time": 2.5654096603393555,
+          "value": 0.04554688185453415,
+          "inSlope": 0.0,
+          "outSlope": 0.0
+        }
+      ]
+    },
+    "handsPosition": {
+      "returnSpeed": 0.29551225900650024,
+      "damping": 0.6426711082458496
+    },
+    "cameraRotation": {
+      "returnSpeed": 0.2837330400943756,
+      "damping": 0.5
+    },
+    "kick": {
+      "upToRecoil": 0.15121710300445557,
+      "sidewaysToRecoil": 0.0548858679831028,
+      "backToHands": 0.001991872675716877,
+      "cameraScale": 0.5772705078125
+    }
+  },
+  "shotgun": {
+    "recoil": {
+      "returnSpeedScale": 1.008113980293274,
+      "damping": 0.6600000262260437,
+      "inputIntensity": 1.0,
+      "accelerationMax": 10.0,
+      "useCurve": true,
+      "curveValueScale": 1.3593196868896484,
+      "curveTimeScale": 1.0618232488632202,
+      "curve": [
+        {
+          "time": 0.0,
+          "value": 0.012996423989534378,
+          "inSlope": 0.04535338655114174,
+          "outSlope": 0.04535338655114174
+        },
+        {
+          "time": 1.3920135498046875,
+          "value": 0.04917222261428833,
+          "inSlope": 0.014337843284010887,
+          "outSlope": 0.014337843284010887
+        },
+        {
+          "time": 1.5625194311141968,
+          "value": 0.03083217889070511,
+          "inSlope": 0.0037997961044311523,
+          "outSlope": 0.0037997961044311523
+        },
+        {
+          "time": 1.701345682144165,
+          "value": 0.0569479838013649,
+          "inSlope": 0.03546476364135742,
+          "outSlope": 0.03546476364135742
+        },
+        {
+          "time": 1.9339137077331543,
+          "value": 0.03211323916912079,
+          "inSlope": 0.02536635845899582,
+          "outSlope": 0.02536635845899582
+        },
+        {
+          "time": 2.0924465656280518,
+          "value": 0.05797415226697922,
+          "inSlope": 0.014975666999816895,
+          "outSlope": 0.014975666999816895
+        },
+        {
+          "time": 2.277783155441284,
+          "value": 0.03178761899471283,
+          "inSlope": -0.03565102815628052,
+          "outSlope": -0.03565102815628052
+        },
+        {
+          "time": 2.5654096603393555,
+          "value": 0.04554688185453415,
+          "inSlope": 0.0,
+          "outSlope": 0.0
+        }
+      ]
+    },
+    "handsPosition": {
+      "returnSpeed": 0.690609335899353,
+      "damping": 0.5690748691558838
+    },
+    "cameraRotation": {
+      "returnSpeed": 0.5320861339569092,
+      "damping": 0.29920393228530884
+    },
+    "kick": {
+      "upToRecoil": 0.06439737230539322,
+      "sidewaysToRecoil": 0.1860922873020172,
+      "backToHands": 0.0013049400877207518,
+      "cameraScale": 0.6276576519012451
+    }
+  },
+  "rifle": {
+    "recoil": {
+      "returnSpeedScale": 1.972275733947754,
+      "damping": 0.6483364701271057,
+      "inputIntensity": 1.0,
+      "accelerationMax": 10.0,
+      "useCurve": true,
+      "curveValueScale": 1.951139211654663,
+      "curveTimeScale": 1.9484472274780273,
+      "curve": [
+        {
+          "time": 0.0,
+          "value": 0.012996423989534378,
+          "inSlope": 0.04535338655114174,
+          "outSlope": 0.04535338655114174
+        },
+        {
+          "time": 1.3920135498046875,
+          "value": 0.04917222261428833,
+          "inSlope": 0.014337843284010887,
+          "outSlope": 0.014337843284010887
+        },
+        {
+          "time": 1.5625194311141968,
+          "value": 0.03083217889070511,
+          "inSlope": 0.0037997961044311523,
+          "outSlope": 0.0037997961044311523
+        },
+        {
+          "time": 1.701345682144165,
+          "value": 0.0569479838013649,
+          "inSlope": 0.03546476364135742,
+          "outSlope": 0.03546476364135742
+        },
+        {
+          "time": 1.9339137077331543,
+          "value": 0.03211323916912079,
+          "inSlope": 0.02536635845899582,
+          "outSlope": 0.02536635845899582
+        },
+        {
+          "time": 2.0924465656280518,
+          "value": 0.05797415226697922,
+          "inSlope": 0.014975666999816895,
+          "outSlope": 0.014975666999816895
+        },
+        {
+          "time": 2.277783155441284,
+          "value": 0.03178761899471283,
+          "inSlope": -0.03565102815628052,
+          "outSlope": -0.03565102815628052
+        },
+        {
+          "time": 2.5654096603393555,
+          "value": 0.04554688185453415,
+          "inSlope": 0.0,
+          "outSlope": 0.0
+        }
+      ]
+    },
+    "handsPosition": {
+      "returnSpeed": 0.4264041483402252,
+      "damping": 0.5
+    },
+    "cameraRotation": {
+      "returnSpeed": 0.12926161289215088,
+      "damping": 0.5849273204803467
+    },
+    "kick": {
+      "upToRecoil": 0.16389885544776917,
+      "sidewaysToRecoil": 0.12268286198377609,
+      "backToHands": 0.002150397514924407,
+      "cameraScale": 0.32363396883010864
+    }
+  }
+}

@@ -55,8 +55,25 @@ namespace ServerLib.Controllers
                     string actionType = actionData["Action"]?.ToString() ?? string.Empty;
                     try
                     {
+                        // 0.5.0 (2026-12-01): taking items out of the clan stash needs the clan rank (ClanController)
+                        Utilities.ServerEvents.RaiseItemsAction(SessionId, actionType); // 2026-12-06: modding API v2
+                        string? clanRefusal = ClanController.CheckMove(SessionId, ch, actionType, actionData);
+                        if (clanRefusal != null)
+                        {
+                            Fail(228, clanRefusal);
+                            continue;
+                        }
                         switch (actionType)
                         {
+                            case "ClanCreate":
+                                ClanController.Create(SessionId, ch, actionData, MoveActionResult);
+                                break;
+                            case "ClanStashOpen":
+                                ClanController.StashOpen(SessionId, ch, MoveActionResult);
+                                break;
+                            case "ClanStashClose":
+                                ClanController.StashClose(SessionId, ch, MoveActionResult);
+                                break;
                             // the client sends "QuestAccept" {qid} and "QuestComplete" {qid, removeExcessItems} (GClass183.imethod_21/22)
                             case "QuestAccept":
                                 QuestController.Accept(SessionId, actionData, MoveActionResult);
@@ -64,9 +81,29 @@ namespace ServerLib.Controllers
                             case "QuestComplete":
                                 QuestController.Complete(SessionId, actionData, MoveActionResult);
                                 break;
+                            // 0.5.0 (2026-12-01) chat: collect mail attachments / send stash items in a message
+                            case "MailReceive":
+                                DialogueController.Receive(SessionId, actionData, MoveActionResult);
+                                break;
+                            case "MailSend":
+                                DialogueController.SendItems(SessionId, actionData, MoveActionResult);
+                                break;
+                            case "MailTransferClose":
+                                DialogueController.CloseTransfer(SessionId, MoveActionResult);
+                                break;
                             case "QuestHandover":
                                 // HANDOVER button of a HandoverItem objective (client EFT.Reconstruction.QuestHandover)
                                 QuestController.Handover(SessionId, actionData, MoveActionResult);
+                                break;
+                            // admin panel (client EFT.Reconstruction.AdminTools); AdminController refuses non-admins
+                            case "AdminGive":
+                                AdminController.Give(SessionId, ch, actionData, MoveActionResult);
+                                break;
+                            case "AdminQuest":
+                                AdminController.SetQuest(SessionId, ch, actionData);
+                                break;
+                            case "AdminStanding":
+                                AdminController.SetStanding(SessionId, ch, actionData);
                                 break;
                             case "TradingConfirm":
                                 TradingController.Confirm(SessionId, actionData, MoveActionResult);

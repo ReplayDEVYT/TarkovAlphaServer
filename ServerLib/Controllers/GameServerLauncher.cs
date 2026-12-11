@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using Debug = ServerLib.Utilities.Debug;
 
 namespace ServerLib.Controllers
@@ -13,13 +13,32 @@ namespace ServerLib.Controllers
     {
         static readonly Dictionary<string, Process> Running = new();
 
-        public static bool Enabled => !string.IsNullOrEmpty(ConfigController.Configs.Server?.Matchmaking?.GameServerPath);
+        /// <summary>The stripped game-server copy shipped next to the server exe (Tools\make_game_server.ps1).</summary>
+        public const string BundledExe = "GameServer/Escape from Tarkov Alpha.exe";
+
+        /// <summary>
+        /// The game server exe: matchmaking.gameServerPath (a relative path is taken from the server's own folder), or,
+        /// when that is empty, the bundled GameServer folder next to the server exe if it exists. Null = none.
+        /// </summary>
+        public static string? ExePath
+        {
+            get
+            {
+                var configured = ConfigController.Configs.Server?.Matchmaking?.GameServerPath;
+                if (!string.IsNullOrWhiteSpace(configured))
+                    return Path.IsPathRooted(configured) ? configured : Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, configured));
+                var bundled = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, BundledExe));
+                return File.Exists(bundled) ? bundled : null;
+            }
+        }
+
+        public static bool Enabled => ExePath != null;
 
         public static bool Launch(MatchController.MatchData match, out string error)
         {
             error = "";
             var cfg = ConfigController.Configs.Server.Matchmaking;
-            var exe = cfg.GameServerPath;
+            var exe = ExePath ?? "";
             if (!File.Exists(exe))
             {
                 error = "the game server exe (matchmaking.gameServerPath) does not exist on the server PC";
@@ -42,13 +61,20 @@ namespace ServerLib.Controllers
             {
                 FileName = exe,
                 WorkingDirectory = Path.GetDirectoryName(exe)!,
-                Arguments = $"-batchmode -nographics -gameserver={match.Port} -match={match.MatchId} -backend={backend} -logFile \"{log}\" {cfg.GameServerArgs}".Trim(),
+                // 0.5.0 (2026-12-01): -matchSecret = the match's secret; the game server sends it as X-Match-Secret on its
+                // /server/... calls (loopback calls work without it, a game server elsewhere needs it)
+                Arguments = $"-batchmode -nographics -gameserver={match.Port} -match={match.MatchId} -matchSecret={match.Secret} -backend={backend} -logFile \"{log}\" {cfg.GameServerArgs}".Trim(),
                 UseShellExecute = false,
                 CreateNoWindow = true
             };
             // Keep BepInEx (and its plugins) out of the server process; it also avoids two processes
             // fighting over BepInEx\LogOutput.log when a client runs from the same folder.
-            info.Environment["DOORSTOP_DISABLE"] = "TRUE";
+            // 0.5.0 (mods): BepInEx only when enabled server mods have game-server plugins (ModController copies them in)
+            bool mods = false;
+            try { mods = ModController.PrepareGameServer(Path.GetDirectoryName(exe)!); }
+            catch (Exception ex) { Debug.PrintWarn("Game server mods not prepared: " + ex.Message, "GameServer"); }
+            if (!mods)
+                info.Environment["DOORSTOP_DISABLE"] = "TRUE";
             try
             {
                 var process = Process.Start(info);

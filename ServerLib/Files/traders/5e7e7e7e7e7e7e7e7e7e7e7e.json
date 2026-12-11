@@ -3,6 +3,7 @@
 	"errmsg": null,
 	"data": {
 		"_id": "5e7e7e7e7e7e7e7e7e7e7e7e",
+		"listOrder": 30,
 		"working": true,
 		"name": "5e7e7e7e7e7e7e7e7e7e7e7e",
 		"surname": "5e7e7e7e7e7e7e7e7e7e7e7e",
@@ -45,7 +46,7 @@
 				"min_standing": 0
 			}
 		},
-		"gridHeight": 178,
+		"gridHeight": 329,
 		"loyalty": {
 			"currentLevel": 1,
 			"currentStanding": 0,

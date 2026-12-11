@@ -229,15 +229,6 @@
 				}
 			},
 			{
-				"_id": "5a16b8a9fcdbcb00165aa6ca",
-				"_tpl": "5a16b8a9fcdbcb00165aa6ca",
-				"parentId": "hideout",
-				"slotId": "hideout",
-				"upd": {
-					"StackObjectsCount": 1337
-				}
-			},
-			{
 				"_id": "5a27b281c4a28200741e1e52",
 				"_tpl": "5a27b281c4a28200741e1e52",
 				"parentId": "hideout",
@@ -1348,14 +1339,6 @@
 					}
 				]
 			],
-			"5a16b8a9fcdbcb00165aa6ca": [
-				[
-					{
-						"count": 3551,
-						"_tpl": "5449016a4bdc2d6f028b456f"
-					}
-				]
-			],
 			"5a27b281c4a28200741e1e52": [
 				[
 					{
@@ -2191,7 +2174,6 @@
 			"5b3a08b25acfc4001754880c": 1,
 			"5b7be4895acfc400170e2dd5": 1,
 			"59e0be5d86f7742d48765bd2": 1,
-			"5a16b8a9fcdbcb00165aa6ca": 1,
 			"5a27b281c4a28200741e1e52": 1,
 			"5b84038986f774774913b0c1": 1,
 			"5c064c400db834001d23f468": 1,

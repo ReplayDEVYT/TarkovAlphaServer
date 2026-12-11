@@ -1,0 +1,207 @@
+{
+  "_readme": [
+    "Handbook data (0.5.0). Edit with the Unity editor: Reconstruction > Handbook Editor. Read by the server's HandbookController (POST /client/handbook), cached for a minute.",
+    "items.auto: show the items players can obtain (listed traders' assorts, loot tables and map loot, bot loadouts, quest rewards, starting kits).",
+    "items.include / items.exclude: item or category template ids always shown / never shown.",
+    "categories: entries {id, group, title, subtitle, text, item, ru{title, subtitle, text}}; group = a sub-list inside the category; item = a template id whose 3D model the entry shows; image = a backend file path (files/banners/<name>, files/trader/avatar/<name>) shown as the entry's banner.",
+    "video / audio: media file names (Unity StreamingAssets/Handbook in the game files first, else Files/res/media on the server): an Ogg Theora .ogv behind the entry's WATCH VIDEO button and its Ogg Vorbis sound track (ru.audio for Russian). A text line [img=name|caption] puts a picture (same lookup, or a backend path like files/banners/usec.jpg) between paragraphs."
+  ],
+  "items": {
+    "auto": true,
+    "include": [],
+    "exclude": []
+  },
+  "categories": {
+    "Places": [
+      {
+        "id": "55f2d3fd4bdc2d5f408b4567",
+        "group": "Locations",
+        "title": "Factory",
+        "subtitle": "Location",
+        "text": "The industrial estate and facilities of the chemical plant No.16 were rented out illegally to the TerraGroup company. During the Contract Wars the premises of the plant became a scene for numerous firefights between USEC and BEAR that determined control over the industrial district of Tarkov.\n\nLater on, in the wake of chaos, the plant facilities turned into  a shelter for remaining civilians, Scavs and all kinds of straggling military and armed forces, including scattered remains of USEC and BEAR",
+        "item": "",
+        "image": "files/banners/tglabs.jpg",
+        "ru": {
+          "title": "Завод",
+          "subtitle": "Локация",
+          "text": "Территория и производственные помещения химического комбината №16 были незаконно сданы компании TerraGroup. В период Контрактных Войн здесь проходили бои между подразделениями USEC и BEAR, определяющие контроль за заводским районом города Таркова.\n\nВ дальнейшем с началом хаоса территория комбината стала использоваться как убежище гражданского населения, Диких и бойцов отбившихся военных и силовых структур, в том числе разрозненных сил USEC и BEAR."
+        }
+      },
+      {
+        "id": "56c5928bd2720bd5288b456a",
+        "group": "Locations",
+        "title": "Customs",
+        "subtitle": "Location",
+        "text": "Large piece of industrial park adjacent to the factory - includes customs terminal, dorm,  fuel oil storage and other infrastructure objects.",
+        "item": "",
+        "image": "files/banners/tarkov.jpg",
+        "ru": {
+          "title": "Таможня",
+          "subtitle": "Локация",
+          "text": "Большой участок околозаводской территории, включающий в себя таможенный терминал, общежитие, мазутное хозяйство и прочие объекты инфраструктуры."
+        }
+      },
+      {
+        "id": "5704e3c2d2720bac5b8b4567",
+        "group": "Locations",
+        "title": "Woods",
+        "subtitle": "Location",
+        "text": "The Priozersk Natural Reserve was recently included into the list of state-protected wildlife reserves of the North-Western Federal District.",
+        "item": "",
+        "image": "files/banners/norvinskzone.jpg",
+        "ru": {
+          "title": "Лес",
+          "subtitle": "Локация",
+          "text": "Приозерская заповедная зона была недавно включена в список охраняемых заповедников Северо-Западного региона."
+        }
+      }
+    ],
+    "Companies": [
+      {
+        "id": "united-security",
+        "group": "Private military companies",
+        "title": "United Security",
+        "subtitle": "Company",
+        "text": "The USEC private military company was established in 1999 after merger of two companies: KerniSEC and Safe Sea. In 2004, an agent of Terra Group international holding made contact with USEC, which have consecutively become, essentially, a private army of the holding, with offices all around the world and over 7500 strong of staff.",
+        "item": "",
+        "image": "files/banners/usec.jpg",
+        "ru": {
+          "title": "United Security",
+          "subtitle": "Компания",
+          "text": "The USEC private military company was established in 1999 after merger of two companies: KerniSEC and Safe Sea. In 2004, an agent of Terra Group international holding made contact with USEC, which have consecutively become, essentially, a private army of the holding, with offices all around the world and over 7500 strong of staff."
+        }
+      },
+      {
+        "id": "bear",
+        "group": "Private military companies",
+        "title": "BEAR",
+        "subtitle": "Company",
+        "text": "The BEAR private military company was established by a secret decree of the Russian Federation Government as a countermeasure against illegal activities of the Terra Group in the Russian territory.",
+        "item": "",
+        "image": "files/banners/bear.jpg",
+        "ru": {
+          "title": "BEAR",
+          "subtitle": "Компания",
+          "text": "The BEAR private military company was established by a secret decree of the Russian Federation Government as a countermeasure against illegal activities of the Terra Group in the Russian territory."
+        }
+      },
+      {
+        "id": "terra-group",
+        "group": "Corporations",
+        "title": "TERRA GROUP",
+        "subtitle": "Company",
+        "text": "TG is a transnational holding company which subsidiaries engage in a wide range of activities. It incorporates over 40 large enterprises, represented by branch offices in over 120 countries of the world.",
+        "item": "",
+        "image": "files/banners/terragroup.jpg",
+        "ru": {
+          "title": "TERRA GROUP",
+          "subtitle": "Компания",
+          "text": "TG – транснациональный холдинг, компании которого осуществляют различные виды деятельности. В состав холдинга входит более 40 крупных компаний, имеющих офисы более чем в 120 странах мира."
+        }
+      }
+    ],
+    "Individuals": [
+      {
+        "id": "54cb50c76803fa8b248b4571",
+        "group": "Traders",
+        "title": "Prapor",
+        "subtitle": "Pavel Yegorovich Romanenko - Town",
+        "text": "Warrant officer in charge of supply warehouses on the sustaining base for the Internal Troops enforcing the Norvinsk region blockade. During the Contract Wars secretly supplied the BEAR PMC operators with weapons, ammunition and various other provisions he had at his disposal.",
+        "item": "",
+        "image": "files/trader/avatar/prapor.png",
+        "ru": {
+          "title": "Прапор",
+          "subtitle": "Романенко Павел Егорович",
+          "text": "Прапорщик на складах тыловой базы снабжения Внутренних войск, заблокировавших Норвинскую область. В период КВ снабжал из-под полы бойцов ЧВК BEAR вооружением, боеприпасами и пр. доступным имуществом."
+        }
+      },
+      {
+        "id": "5ac3b934156ae10c4430e83c",
+        "group": "Traders",
+        "title": "Ragman",
+        "subtitle": "Abramyan Arshavir Sarkisovich - Tarkov",
+        "text": "Before the conflict he ran a clothing market at the Ultra shopping mall. Now he deals in clothes, armour, rigs and backpacks, and will patch up your gear for a price.",
+        "item": "",
+        "image": "files/trader/avatar/ragman.png",
+        "ru": {
+          "title": "Барахольщик",
+          "subtitle": "Абрамян Аршавир Саркисович",
+          "text": "До конфликта держал вещевой рынок в торговом центре «Ультра». Теперь торгует одеждой, бронёй, разгрузками и рюкзаками и за плату чинит снаряжение."
+        }
+      },
+      {
+        "id": "6afa55d33d2787af8b204192",
+        "group": "Traders",
+        "title": "Nurse",
+        "subtitle": "Habibulina Elvira - Tarkov",
+        "text": "Head of the Trauma Care Department of the Tarkov Central City Hospital.",
+        "item": "",
+        "image": "files/trader/avatar/6afa55d33d2787af8b204192.png",
+        "ru": {
+          "title": "Терапевт",
+          "subtitle": "Эльвира Хабибуллина",
+          "text": "Заведующая отделением травматологии Центральной городской больницы города Таркова. "
+        }
+      }
+    ],
+    "Events": [
+      {
+        "id": "norvinsk-blockade",
+        "group": "History",
+        "title": "Norvinsk region blockade",
+        "subtitle": "Event",
+        "text": "Internal Troops close off the Norvinsk region around Tarkov. Supply warehouses on the sustaining base keep the blockade running, and some of their stock finds its way into the city. (Example entry: edit it in the Handbook Editor.)",
+        "item": "",
+        "image": "files/banners/norvinskzone.jpg"
+      },
+      {
+        "id": "contract-wars",
+        "group": "History",
+        "title": "The Contract Wars",
+        "subtitle": "Event",
+        "text": "USEC, hired by TerraGroup, and BEAR, sent by the Russian government to uncover TerraGroup's activities, fight for control of Tarkov's districts.\n[img=contract-wars-firefight.jpg|A firefight in one of Tarkov's districts, seen from a drone]\nThe Factory's industrial district changes hands in numerous firefights. The city is sealed off, and the people who could not leave are caught between the two private military companies.\n[img=contract-wars-terragroup.jpg|The TerraGroup building after the fighting]\nPress WATCH VIDEO for the story of the Contract Wars.",
+        "item": "",
+        "image": "files/banners/tarkov.jpg",
+        "video": "eft-intro.ogv",
+        "audio": "eft-intro-en.ogg",
+        "ru": {
+          "title": "Контрактные войны",
+          "subtitle": "Событие",
+          "text": "USEC, нанятая TerraGroup, и BEAR, направленная российским правительством для расследования деятельности TerraGroup, сражаются за контроль над районами Таркова.\n[img=contract-wars-firefight.jpg|Перестрелка в одном из районов Таркова, вид с дрона]\nПромышленный район Завода много раз переходит из рук в руки. Город закрыт, а те, кто не успел уехать, оказались между двумя частными военными компаниями.\n[img=contract-wars-terragroup.jpg|Здание TerraGroup после боёв]\nНажмите «СМОТРЕТЬ ВИДЕО», чтобы узнать историю Контрактных войн.",
+          "audio": "eft-intro-ru.ogg"
+        }
+      }
+    ],
+    "Character": [
+      {
+        "id": "health",
+        "group": "Survival",
+        "title": "Health",
+        "subtitle": "Character",
+        "text": "The body has seven parts: head, thorax, stomach, both arms and both legs. A destroyed head or thorax is fatal; other destroyed parts spread their damage to the rest of the body. (Example entry.)",
+        "item": "",
+        "image": ""
+      },
+      {
+        "id": "energy-hydration",
+        "group": "Survival",
+        "title": "Energy and hydration",
+        "subtitle": "Character",
+        "text": "Energy and hydration drop over time and faster when you run. Food and drinks restore them; food picked up in a raid can be eaten once it is in your inventory. (Example entry.)",
+        "item": "",
+        "image": ""
+      }
+    ],
+    "Diaries": [
+      {
+        "id": "example-diary",
+        "group": "Notes",
+        "title": "Unknown diary, page 1",
+        "subtitle": "Diary",
+        "text": "\"Third day without power at the dorms. The checkpoint on the bridge stopped letting anyone through.\" (Example entry: diaries are notes found in Tarkov; add your own in the Handbook Editor.)",
+        "item": "",
+        "image": ""
+      }
+    ]
+  }
+}

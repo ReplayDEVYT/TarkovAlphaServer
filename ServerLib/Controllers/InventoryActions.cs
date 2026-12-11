@@ -1,4 +1,4 @@
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using ServerLib.Json.Classes;
 using ServerLib.Utilities;
@@ -74,8 +74,45 @@ namespace ServerLib.Controllers
         {
             var item = Find(ch, a["item"]);
             if (item == null) { ItemController.Fail(228, "Item to move not found"); return; }
+            // 0.5.0: items only leave the transfer stash (received mail); moving them around inside it is fine
+            string? transfer = ch.Inventory.MailTransfer;
+            if (!string.IsNullOrEmpty(transfer) && a["to"]?["id"]?.ToString() == transfer && item.ParentId != transfer)
+            {
+                ItemController.Fail(228, "Items can only be taken out of the received items.");
+                return;
+            }
+            // 0.5.5 (2026-12-10, user: "putting a backpack into itself" crashed the game and the game server): never into
+            // the item itself or anything inside it (the client refuses it too since 0.5.5; a profile that has the loop is
+            // repaired when it loads, InventoryHelper.RepairNesting)
+            string? targetId = a["to"]?["id"]?.ToString();
+            if (!string.IsNullOrEmpty(targetId) && InventoryHelper.GetTree(ch, item.Id).Any(p => p.Id == targetId))
+            {
+                ItemController.Fail(228, "An item cannot go inside itself.");
+                return;
+            }
             Place(item, a["to"]);
             Changed(result, item);
+            // 2026-12-04 (Weapon Modding): a part put into a weapon's mod slot trains the skill (not magazines)
+            try
+            {
+                string slot = a["to"]?["container"]?.ToString() ?? "";
+                if (a["to"]?["location"] == null && slot.StartsWith("mod_") && slot != "mod_magazine" && InWeapon(ch, item.ParentId))
+                    SkillsController.ModXp(ch, item.Id);
+            }
+            catch (Exception e) { Debug.PrintWarn("modding experience: " + e.Message, "SKILLS"); }
+        }
+
+        /// <summary>2026-12-04: the item (by id) is a weapon or sits in a weapon's tree.</summary>
+        static bool InWeapon(Character.Base ch, string? id)
+        {
+            for (int depth = 0; depth < 12 && !string.IsNullOrEmpty(id); depth++)
+            {
+                var it = ch.Inventory.Items.FirstOrDefault(i => i != null && i.Id == id);
+                if (it == null) return false;
+                if (InventoryHelper.IsWeaponTpl(it.Tpl)) return true;
+                id = it.ParentId;
+            }
+            return false;
         }
 
         public static void Split(Character.Base ch, JToken a, ItemController.MoveItems result)
@@ -194,7 +231,10 @@ namespace ServerLib.Controllers
             var props = template?["_props"];
             int healed = 0;
             var parts = ch.Health?.BodyPartsHealth;
-            foreach (var p in a["parts"] as JArray ?? new JArray())
+            // food / drink (MaxResource, no MaxHpResource): the client's parts are each body part's missing health
+            // (GClass532.method_18), not a heal; food is handled below
+            bool isFood = (props?["MaxHpResource"]?.Value<double>() ?? 0) <= 0 && (props?["MaxResource"]?.Value<double>() ?? 0) > 0;
+            foreach (var p in isFood ? new JArray() : (a["parts"] as JArray ?? new JArray()))
             {
                 int amount = p["count"]?.Value<int>() ?? 0;
                 if (amount <= 0 || parts == null) continue;
@@ -205,6 +245,26 @@ namespace ServerLib.Controllers
                 healed += (int)Math.Round(part.CurrAndMaxValue.CurrentValue - before);
             }
             double maxHp = props?["MaxHpResource"]?.Value<double>() ?? 0;
+            // Reconstruction fix (user 2026-11-27: food/drink out of raid used the wrong amount): food and drink keep
+            // their units in upd.hpPercent (template MaxResource). The reconstructed client sends the units it uses
+            // ("amount": the Use dialog's choice, Use all = all that is left); hydration / energy grow by that share of
+            // the template's effect. Without an amount (older clients) the whole item is used, as before.
+            double maxRes = props?["MaxResource"]?.Value<double>() ?? 0;
+            if (maxHp <= 0 && maxRes > 0)
+            {
+                int left = item.Upd?.HpPercent ?? (int)maxRes;
+                int wanted = a["amount"]?.Value<int>() ?? 0;
+                int use = wanted > 0 ? Math.Min(wanted, left) : left;
+                double share = use / maxRes;
+                var foodEffects = props?["effects_health"];
+                AddLimited(ch.Health?.HydrationLimitedValue, (foodEffects?["hydration"]?["value"]?.Value<double>() ?? 0) * share);
+                AddLimited(ch.Health?.EnergyLimitedValue, (foodEffects?["energy"]?["value"]?.Value<double>() ?? 0) * share);
+                left -= use;
+                if (left <= 0) Delete(ch, item, result);
+                else { item.Upd ??= new Character.Upd(); item.Upd.HpPercent = left; Changed(result, item); }
+                Debug.PrintDebug($"Used {use} of {item.Tpl} ({left} left)", "INVENTORY");
+                return;
+            }
             if (maxHp > 0)
             {
                 item.Upd ??= new Character.Upd();
@@ -338,24 +398,73 @@ namespace ServerLib.Controllers
     /// health effects).</summary>
     public static class ItemTemplates
     {
-        static JObject? raw;
+        // 0.5.0 (2026-12-01): the whole items.json used to be kept here as a second JObject next to
+        // DatabaseController.DataBase.Items (tens of MB). Now each template's JSON text is kept compact and parsed only
+        // when asked for (few templates are: slot filters, health effects); re-read when the file changes.
+        static readonly object Sync = new();
+        static Dictionary<string, string>? texts;
+        static readonly Dictionary<string, JObject?> parsed = new();
+        static string fileStamp = "";
+        const string Relative = "static/items.json";
 
         public static JObject? Raw(string tpl)
         {
+            if (string.IsNullOrEmpty(tpl)) return null;
             try
             {
-                if (raw == null)
+                lock (Sync)
                 {
-                    var root = JObject.Parse(File.ReadAllText("Files/static/items.json"));
-                    raw = (root["data"] ?? root) as JObject;
+                    // 2026-12-06: Files/ + mods (GameFiles), re-read when any copy changes
+                    var stamp = Modding.GameFiles.Stamp(Relative);
+                    if (texts == null || stamp != fileStamp)
+                    {
+                        texts = ReadTexts();
+                        parsed.Clear();
+                        fileStamp = stamp;
+                    }
+                    if (parsed.TryGetValue(tpl, out var cached)) return cached;
+                    JObject? obj = texts.TryGetValue(tpl, out var text) ? JObject.Parse(text) : null;
+                    parsed[tpl] = obj;
+                    return obj;
                 }
-                return raw?[tpl] as JObject;
             }
             catch (Exception ex)
             {
                 Debug.PrintWarn("items.json unreadable: " + ex.Message, "INVENTORY");
                 return null;
             }
+        }
+
+        /// <summary>template id -> compact JSON text, streamed (the file is never held as one JObject).</summary>
+        static Dictionary<string, string> ReadTexts()
+        {
+            var result = new Dictionary<string, string>();
+            var copies = Modding.GameFiles.Copies(Relative);
+            using TextReader file = copies.Count == 1 ? File.OpenText(copies[0].Path) : new StringReader(Modding.GameFiles.Text(Relative) ?? "{}");
+            using var reader = new Newtonsoft.Json.JsonTextReader(file);
+            int templatesDepth = -1;
+            while (reader.Read())
+            {
+                if (reader.TokenType == Newtonsoft.Json.JsonToken.StartObject && templatesDepth < 0)
+                {
+                    // the root object: templates are either its properties or those of its "data" object
+                    templatesDepth = reader.Depth + 1;
+                    continue;
+                }
+                if (reader.TokenType != Newtonsoft.Json.JsonToken.PropertyName || reader.Depth != templatesDepth) continue;
+                string name = (string)reader.Value!;
+                if (!reader.Read()) break;
+                if (name == "data" && reader.TokenType == Newtonsoft.Json.JsonToken.StartObject && templatesDepth == 1)
+                {
+                    templatesDepth = reader.Depth + 1;
+                    continue;
+                }
+                if (reader.TokenType == Newtonsoft.Json.JsonToken.StartObject)
+                    result[name] = JToken.ReadFrom(reader).ToString(Newtonsoft.Json.Formatting.None);
+                else
+                    reader.Skip();
+            }
+            return result;
         }
 
         /// <summary>The template's slots: name and the templates/categories its first filter accepts.</summary>

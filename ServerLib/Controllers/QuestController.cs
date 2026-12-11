@@ -53,8 +53,8 @@ namespace ServerLib.Controllers
         public static Dictionary<string, JObject> LoadTemplates()
         {
             var result = new Dictionary<string, JObject>();
-            if (!Directory.Exists(QuestFolder)) return result;
-            foreach (var file in Directory.GetFiles(QuestFolder, "*.json").OrderBy(f => f, StringComparer.OrdinalIgnoreCase))
+            // 2026-12-06: Files/quests + mods' quests (GameFiles)
+            foreach (var file in Modding.GameFiles.Files("quests"))
             {
                 try
                 {
@@ -70,7 +70,7 @@ namespace ServerLib.Controllers
             return result;
         }
 
-        static JObject? Template(string qid)
+        internal static JObject? Template(string qid)
         {
             LoadTemplates().TryGetValue(qid ?? "", out var t);
             return t;
@@ -99,11 +99,11 @@ namespace ServerLib.Controllers
                     if (q.status == "Success" || q.status == "Fail") finished.Add(q.qid);
 
             JObject? texts = null;
-            string localePath = $"Files/locales/{Language(sessionId)}/quests.json";
-            if (!File.Exists(localePath)) localePath = "Files/locales/en/quests.json";
-            if (File.Exists(localePath))
+            string localePath = $"locales/{Language(sessionId)}/quests.json";
+            if (!Modding.GameFiles.Exists(localePath)) localePath = "locales/en/quests.json";
+            if (Modding.GameFiles.Exists(localePath))
             {
-                try { texts = JObject.Parse(File.ReadAllText(localePath)); }
+                try { texts = JObject.Parse(Modding.GameFiles.Text(localePath)!); }
                 catch (Exception ex) { Debug.PrintError($"{localePath}: {ex.Message}", "QUESTS"); }
             }
 
@@ -124,6 +124,12 @@ namespace ServerLib.Controllers
         {
             var o = (JObject)template.DeepClone();
             o.Remove("_server");
+            // 0.5.0 (2026-12-03, user: story quests "UI now, quests later"): a story quest is a template with
+            // "story": true and an optional "chapter" (name shown in the tasks screen's STORY tab); otherwise a trader
+            // task. Always sent, so the client's template class reads both.
+            o["story"] = template["story"]?.Type == JTokenType.Boolean && template["story"]!.Value<bool>();
+            o["chapter"] = template["chapter"]?.ToString() ?? "";
+            if (texts?["chapter"] != null) o["chapter"] = texts["chapter"]!.ToString();
             if (texts != null)
             {
                 if (texts["name"] != null) o["name"] = texts["name"]!.ToString();
@@ -152,7 +158,7 @@ namespace ServerLib.Controllers
 
         // ---------------------------------------------------------------- profile helpers
 
-        static Character.Quest GetOrAddQuest(Character.Base ch, string qid)
+        internal static Character.Quest GetOrAddQuest(Character.Base ch, string qid)
         {
             ch.Quests ??= Array.Empty<Character.Quest>();
             var q = ch.Quests.FirstOrDefault(x => x.qid == qid);
@@ -194,7 +200,7 @@ namespace ServerLib.Controllers
         {
             try
             {
-                var root = JObject.Parse(File.ReadAllText("Files/static/globals.json"));
+                var root = JObject.Parse(Modding.GameFiles.Text("static/globals.json") ?? "{}");
                 var table = (root["data"] ?? root)["config"]?["exp"]?["level"]?["exp_table"] as JArray;
                 if (table == null) return 1;
                 long sum = 0;
@@ -208,18 +214,12 @@ namespace ServerLib.Controllers
             catch { return 1; }
         }
 
-        static JArray TraderList()
-        {
-            try
-            {
-                var token = JToken.Parse(File.ReadAllText("Files/static/traderList.json"));
-                return (token is JObject o ? o["data"] : token) as JArray ?? new JArray();
-            }
-            catch { return new JArray(); }
-        }
+        /// <summary>0.5.0 (2026-12-01): the traders that get standings come from the trader files (TraderRegistry; was
+        /// traderList.json, which also held the two hidden everything traders).</summary>
+        static JArray TraderList() => new JArray(TraderRegistry.KnownTraders());
 
         /// <summary>
-        /// Gives the profile a TraderStandings entry per trader (the trader's starting standing from traderList.json).
+        /// Gives the profile a TraderStandings entry per trader (the trader's starting standing from its trader file).
         /// The client only takes standings for traders already in the profile (GClass183.method_27), and quest conditions
         /// and rewards on trader standing/loyalty need the entry. Returns true when something was added.
         /// </summary>
@@ -227,7 +227,9 @@ namespace ServerLib.Controllers
         {
             if (ch == null) return false;
             ch.TraderStandings ??= new Dictionary<string, Character.TraderStanding>();
-            bool changed = false;
+            // 0.5.0: once per account and backend run, quests saved AvailableForStart whose quest prerequisites are not
+            // met go back to Locked (Ragman's Sewing Work got "Introduction done" as a start condition)
+            bool changed = FixQuestAvailabilityOnce(ch);
             foreach (var trader in TraderList().OfType<JObject>())
             {
                 string? id = trader["_id"]?.ToString();
@@ -250,25 +252,57 @@ namespace ServerLib.Controllers
             return changed;
         }
 
-        /// <summary>traderList.json with this profile's standing per trader (the client copies it over its own,
-        /// GClass183.method_27, so without this every trader's standing went back to the file's value).</summary>
+        static readonly HashSet<string> QuestAvailabilityChecked = new();
+
+        /// <summary>
+        /// 0.5.0 (2026-12-01, Ragman's Sewing Work now needs Introduction done): a quest saved as AvailableForStart whose
+        /// AvailableForStart "Quest" conditions (other quests' status) are not met goes back to Locked, so the stored
+        /// profile agrees with the client (GClass666.method_4 drops an AvailableForStart quest whose start conditions
+        /// fail to Locked). Started / AvailableForFinish / Success / Fail are never touched. Runs once per account per
+        /// backend run (profile load); logged. Returns true when something changed.
+        /// </summary>
+        public static bool FixQuestAvailabilityOnce(Character.Base ch)
+        {
+            if (ch?.Quests == null || string.IsNullOrEmpty(ch.Aid)) return false;
+            lock (QuestAvailabilityChecked)
+                if (!QuestAvailabilityChecked.Add(ch.Aid)) return false;
+            if (!ch.Quests.Any(q => q.status == "AvailableForStart")) return false;
+            bool changed = false;
+            var templates = LoadTemplates();
+            foreach (var q in ch.Quests.Where(q => q.status == "AvailableForStart"))
+            {
+                if (!templates.TryGetValue(q.qid ?? "", out var t)) continue;
+                var unmet = Conditions(t, "AvailableForStart").FirstOrDefault(c => c["_parent"]?.ToString() == "Quest" && Test(ch, q, c) == false);
+                if (unmet == null) continue;
+                q.status = "Locked";
+                changed = true;
+                Debug.PrintInfo($"Profile {ch.Aid} ({ch.Info?.Nickname}): quest {t["name"]} ({q.qid}) AvailableForStart -> Locked ({Describe(unmet)} {unmet["_props"]?["status"]} not met)", "QUESTS");
+            }
+            return changed;
+        }
+
+        /// <summary>The listed traders with this profile's standing per trader (the client copies it over its own,
+        /// GClass183.method_27, so without this every trader's standing went back to the file's value).
+        /// 0.5.0 (2026-12-01): made from the trader files (TraderRegistry: "display": true and an ObjectId id, sorted by
+        /// "listOrder"); traderList.json is gone. "display": false traders are still left out (the client has no such
+        /// field and lists every trader it gets; standings, assorts and getTrader/{id} still work for them).</summary>
         public static string TraderListFor(string sessionId)
         {
-            var root = JToken.Parse(File.ReadAllText("Files/static/traderList.json"));
+            var list = new JArray(TraderRegistry.ListedTraders());
+            var root = new JObject { ["err"] = 0, ["errmsg"] = null, ["data"] = list };
             var ch = CharacterController.GetCharacter(sessionId);
-            var list = (root is JObject o ? o["data"] : root) as JArray;
             if (ch != null) EnsureTraderStandings(ch);
-            // "display": false = hidden. The client has no such field and lists every trader it gets, so hidden ones
-            // are left out here (standings, assorts and getTrader/{id} still work for them).
-            if (list != null)
-                foreach (var hidden in list.OfType<JObject>().Where(t => t["display"]?.Type == JTokenType.Boolean && !t["display"]!.Value<bool>()).ToList())
-                    list.Remove(hidden);
+            foreach (var trader in list.OfType<JObject>())
+                trader.Remove("listOrder"); // backend-only field
             if (list != null)
                 foreach (var trader in list.OfType<JObject>())
                 {
                     if (ch != null) ApplyStanding(ch, trader);
                     // restock countdown and running sale (TraderStock)
                     TraderStock.ApplyInfo(trader);
+                    // repair terms: the trader file's section, as numbers (RepairController)
+                    RepairController.ApplyTerms(trader);
+                    RepairController.NormaliseTerms(trader);
                 }
             return root.ToString(Formatting.None);
         }
@@ -382,7 +416,14 @@ namespace ServerLib.Controllers
                 return false;
             }
             foreach (var c in Conditions(template, status))
+            {
+                // 0.5.0 fix (2026-12-01): a condition the profile already lists as completed (raid results record it with
+                // the counters) counts as met; a counter that lost its value made the server refuse a quest the game
+                // showed as finished (user: Executioner pt. 1 refused again and again)
+                string? id = c["_props"]?["id"]?.ToString();
+                if (status == "AvailableForFinish" && id != null && quest?.completedConditions != null && quest.completedConditions.Contains(id)) continue;
                 if (Test(ch, quest, c) == false) { failed = Describe(c); return false; }
+            }
             return true;
         }
 
@@ -405,8 +446,52 @@ namespace ServerLib.Controllers
             var stackBefore = new Dictionary<Character.Item, int?>();
             var settings = JsonSerializer.Create(Character.Converter.Settings);
             bool ok = true;
+            // 2026-12-03: a special character's quest reward perk (golden slot): more money, experience and standing
+            // 2026-12-04: Task Performance raises them too
+            double perk = status == "Success" ? ProfilesController.QuestRewardFactor(ch) * SkillsController.TaskRewardFactor(ch) : 1.0;
+            int Money(string tpl, int total) => perk > 1 && (tpl == InventoryHelper.RoublesTpl || tpl == "5696686a4bdc2da3298b456a" || tpl == "569668774bdc2da2298b4568") ? (int)Math.Round(total * perk) : total;
 
-            foreach (var r in Rewards(template, status).Where(r => r["type"]?.ToString() == "Item"))
+            // 0.5.0 (2026-12-01): Success reward items come as a message from the quest's trader with the items attached
+            // (DialogueController; collected in the chat). Exp and standing below are still applied at once.
+            bool byMail = status == "Success" && (ConfigController.Configs.Server?.QuestRewardsByMail ?? true) && !string.IsNullOrEmpty(ch.Aid);
+            if (byMail)
+            {
+                var mail = new List<Character.Item>();
+                foreach (var r in Rewards(template, status).Where(r => r["type"]?.ToString() == "Item"))
+                {
+                    var items = (r["items"] as JArray)?.ToObject<List<Character.Item>>(settings);
+                    string target = r["target"]?.ToString() ?? "";
+                    int count = Math.Max(1, (int)Math.Round(r["value"]?.Value<double>() ?? 1));
+                    var root = items?.FirstOrDefault(i => i.Id == target) ?? items?.FirstOrDefault(i => string.IsNullOrEmpty(i.ParentId));
+                    if (items == null || root == null) continue;
+                    bool hasChildren = items.Any(i => i.ParentId == root.Id);
+                    int max = InventoryHelper.StackMax(root.Tpl);
+                    if (max > 1 && !hasChildren)
+                    {
+                        int total = Money(root.Tpl, count * Math.Max(1, root.Upd?.StackObjectsCount ?? 1));
+                        while (total > 0)
+                        {
+                            int n = Math.Min(max, total);
+                            mail.Add(new Character.Item { Id = InventoryHelper.NewId(), Tpl = root.Tpl, Upd = new Character.Upd { StackObjectsCount = n } });
+                            total -= n;
+                        }
+                        continue;
+                    }
+                    for (int n = 0; n < count; n++)
+                    {
+                        var tree = InventoryHelper.CloneTree(items, root.Id);
+                        tree[0].ParentId = null!;
+                        mail.AddRange(tree);
+                    }
+                }
+                if (mail.Count > 0)
+                {
+                    string traderId = template["traderId"]?.ToString() ?? DialogueController.SystemId;
+                    DialogueController.SendTraderMail(ch.Aid, traderId, $"Good work on \"{template["name"]}\". Here is your reward.", mail, DialogueController.TypeQuestSuccess, template["_id"]?.ToString());
+                }
+            }
+
+            foreach (var r in Rewards(template, status).Where(r => !byMail && r["type"]?.ToString() == "Item"))
             {
                 var items = (r["items"] as JArray)?.ToObject<List<Character.Item>>(settings);
                 string target = r["target"]?.ToString() ?? "";
@@ -424,7 +509,7 @@ namespace ServerLib.Controllers
                     // remember the stacks it tops up so a failed delivery can be undone
                     foreach (var it in ch.Inventory.Items.Where(i => i != null && i.Tpl == root.Tpl && i.ParentId == ch.Inventory.Stash))
                         if (!stackBefore.ContainsKey(it)) stackBefore[it] = it.Upd?.StackObjectsCount;
-                    int total = count * Math.Max(1, root.Upd?.StackObjectsCount ?? 1);
+                    int total = Money(root.Tpl, count * Math.Max(1, root.Upd?.StackObjectsCount ?? 1));
                     int left = InventoryHelper.AddStackable(ch, root.Tpl, total, changed, added);
                     if (left > 0)
                     {
@@ -458,6 +543,7 @@ namespace ServerLib.Controllers
             {
                 string type = r["type"]?.ToString() ?? "";
                 double value = r["value"]?.Value<double>() ?? 0;
+                if (value > 0) value *= perk;
                 string target = r["target"]?.ToString() ?? "";
                 switch (type)
                 {
@@ -468,7 +554,15 @@ namespace ServerLib.Controllers
                         {
                             ch.Info.Experience += (int)value;
                             ch.Info.Level = LevelFor(ch.Info.Experience);
+                            SkillsController.GrantLevelPoints(ch); // 0.5.0: 2 skill points per 10 levels
                         }
+                        break;
+                    case "Skill":
+                        // 0.5.0 (2026-12-03): target "Points" = skill points; a skill id = progress on it (100 = a level).
+                        // The perk multiplier does not apply to points.
+                        double raw = r["value"]?.Value<double>() ?? 0;
+                        if (target == "Points") SkillsController.AddPoints(ch, (int)Math.Round(raw));
+                        else if (target.Length > 0) SkillsController.AddProgress(ch, target, raw);
                         break;
                     case "TraderStanding":
                         EnsureTraderStandings(ch);
@@ -525,6 +619,7 @@ namespace ServerLib.Controllers
             }
             quest.status = "Started";
             quest.startTime = (int)DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            Utilities.ServerEvents.RaiseQuestStatus(sessionId, quest.qid, "Started"); // 2026-12-06: modding API v2
             quest.completedConditions = new List<string>();
             // progress starts now (the client resets the same counters, GClass668.method_ResetProgress)
             foreach (var list in new[] { "AvailableForStart", "AvailableForFinish", "Fail" })
@@ -568,6 +663,7 @@ namespace ServerLib.Controllers
                 Fail(705, $"Quest {qid}: no room in the stash for the rewards");
                 return;
             }
+            SkillsController.QuestXp(ch); // 2026-12-04: Task Performance experience
             bool handOverCollect = template["_server"]?["handOverItems"]?.Value<bool>() ?? false;
             foreach (var c in Conditions(template, "AvailableForFinish").Where(c => handOverCollect && c["_parent"]?.ToString() == "CollectItem"))
                 {
@@ -584,6 +680,7 @@ namespace ServerLib.Controllers
             quest.status = "Success";
             quest.completedConditions = Conditions(template, "AvailableForFinish").Select(c => c["_props"]?["id"]?.ToString()).Where(s => !string.IsNullOrEmpty(s)).Select(s => s!).ToList();
             Debug.PrintInfo($"Quest {template["name"]} ({qid}) completed", "QUESTS");
+            Utilities.ServerEvents.RaiseQuestStatus(sessionId, qid, "Success"); // 2026-12-06: modding API v2
         }
 
         /// <summary>{"Action": "QuestHandover", "qid": ..., "conditionId": ...}: the HANDOVER button of a HandoverItem
@@ -612,17 +709,32 @@ namespace ServerLib.Controllers
             if (remaining <= 0) { Fail(706, $"Quest {qid}: objective {conditionId} is already handed over"); return; }
             string stash = ch.Inventory?.Stash ?? "";
             var held = ItemsOf(ch, tpl);
-            var take = held.Where(it => IsUnder(ch, it, stash)).Concat(held.Where(it => !IsUnder(ch, it, stash))).Take(remaining).ToList();
-            if (take.Count == 0) { Fail(707, $"Quest {qid}: no {tpl} to hand over"); return; }
-            foreach (var it in take)
+            // 2026-11-29: stacks count by their size (money, ammo): whole stacks are taken while they fit, the last one is
+            // split (its new size goes back in items.change). Before, every stack counted as 1 and was taken whole.
+            int given = 0;
+            foreach (var it in held.Where(it => IsUnder(ch, it, stash)).Concat(held.Where(it => !IsUnder(ch, it, stash))).ToList())
+            {
+                if (given >= remaining) break;
+                int size = Math.Max(1, it.Upd?.StackObjectsCount ?? 1);
+                int want = remaining - given;
+                if (size > want)
+                {
+                    it.Upd!.StackObjectsCount = size - want;
+                    if (!result.items.change.Contains(it)) result.items.change.Add(it);
+                    given += want;
+                    break;
+                }
                 foreach (var part in InventoryHelper.GetTree(ch, it.Id))
                 {
                     ch.Inventory.Items.Remove(part);
                     result.items.change.Remove(part);
                     result.items.del.Add(part);
                 }
-            SetBackendCounter(ch, conditionId, done + take.Count);
-            Debug.PrintInfo($"Quest {template["name"]} ({qid}): handed over {take.Count} x {tpl} ({done + take.Count}/{need})", "QUESTS");
+                given += size;
+            }
+            if (given == 0) { Fail(707, $"Quest {qid}: no {tpl} to hand over"); return; }
+            SetBackendCounter(ch, conditionId, done + given);
+            Debug.PrintInfo($"Quest {template["name"]} ({qid}): handed over {given} x {tpl} ({done + given}/{need})", "QUESTS");
         }
 
         /// <summary>Whether the item lies (directly or nested) under the container with this id.</summary>
@@ -643,6 +755,7 @@ namespace ServerLib.Controllers
             quest.status = "Fail";
             GiveRewards(ch, template, "Fail", true, result ?? new ItemController.MoveItems { items = new() });
             Debug.PrintInfo($"Quest {template["name"]} ({quest.qid}) failed", "QUESTS");
+            Utilities.ServerEvents.RaiseQuestStatus(ch.Aid, quest.qid, "Fail"); // 2026-12-06: modding API v2
         }
 
         /// <summary>

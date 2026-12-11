@@ -32,7 +32,14 @@ namespace ServerLib.Responders
                 // a save while the session is in a started match comes from an online raid (the game sends it at the end)
                 var (match, notInMatch) = MatchController.GetMatch(SessionId);
                 bool online = !notInMatch && match.IsStarted;
+                // 2026-12-10: the game server already reported this player dead in this match (Died): stays a death
+                if (TakeDied(SessionId, online ? match.MatchId : null) && exitStatus != "Killed")
+                {
+                    Debug.PrintWarn($"Raid result {exitStatus} after a reported death; saved as Killed", "GameProfile.SAVE");
+                    exitStatus = "Killed";
+                }
                 Utilities.Debug.PrintDebug("User exitStatus: " + exitStatus + (online ? " (online raid)" : ""));
+                Utilities.ServerEvents.RaiseRaidEnding(SessionId, exitStatus ?? "", online); // 2026-12-06: modding API v2
                 if (online && !cfg.SaveOnlineRaids)
                 {
                     Utilities.Debug.PrintInfo("Online raid result not saved (matchmaking.saveOnlineRaids is off)", "GameProfile.SAVE");
@@ -47,19 +54,44 @@ namespace ServerLib.Responders
                         Revive(profile, "raid result " + exitStatus);
                     // Started / Success / Fail stay the backend's; quests the client reports failed get their penalties
                     QuestController.MergeOnSave(character, profile);
+                    // 0.5.0 (2026-12-03): the skill point balance, level grants and preset stay the backend's
+                    SkillsController.MergeOnSave(character, profile);
+                    // 2026-12-04: Clean Operations experience for coming back with every piece of gear
+                    SkillsController.CleanExtract(character, profile, exitStatus);
                     // the client adds the raid's experience (GClass658.imethod_1); the stored level follows it, and
                     // loyalty levels follow the new player level
                     if (profile.Info != null)
                     {
                         int before = character?.Info?.Experience ?? profile.Info.Experience;
+                        // 0.5.0 (2026-12-01) clans: XP shares added on the server since the client last loaded the
+                        // profile are not in what the client sends; they are added back here
+                        int pending = ClanController.PendingXp(SessionId);
+                        int clientBase = before - pending;
+                        if (pending > 0 && profile.Info.Experience >= clientBase)
+                            profile.Info.Experience += pending;
                         // a raid never takes experience; a NaN multiplier on the client arrives as int.MinValue
                         if (profile.Info.Experience < before || profile.Info.Experience < 0)
                         {
                             Debug.PrintWarn($"Raid result sent experience {profile.Info.Experience}; kept {Math.Max(0, before)}", "GameProfile.SAVE");
                             profile.Info.Experience = Math.Max(0, before);
                         }
+                        // 2026-12-03: a special character's experience perk (golden slot) on what the raid gave
+                        double expFactor = ProfilesController.ExperienceFactor(character);
+                        if (expFactor > 1 && profile.Info.Experience > before)
+                        {
+                            int bonus = (int)Math.Round((profile.Info.Experience - before) * (expFactor - 1));
+                            profile.Info.Experience += bonus;
+                            Debug.PrintInfo($"experience perk +{bonus}", "GameProfile.SAVE");
+                        }
                         profile.Info.Level = QuestController.LevelFor(profile.Info.Experience);
-                        Debug.PrintInfo($"Raid result ({exitStatus}): experience {before} -> {profile.Info.Experience}, level {profile.Info.Level}", "GameProfile.SAVE");
+                        SkillsController.GrantLevelPoints(profile); // 0.5.0: 2 skill points per 10 levels
+                        Debug.PrintInfo($"Raid result ({exitStatus}): experience {before} -> {profile.Info.Experience}, level {profile.Info.Level}" + (pending > 0 ? $" (clan share {pending} kept)" : ""), "GameProfile.SAVE");
+                        int gained = profile.Info.Experience - before;
+                        if (gained > 0)
+                        {
+                            try { ClanController.OnRaidExperience(SessionId, gained); }
+                            catch (Exception e) { Debug.PrintError("clan XP: " + e.Message, "CLANS"); }
+                        }
                     }
                     QuestController.EnsureTraderStandings(profile);
                     TraderProgress.UpdateAll(profile);
@@ -67,6 +99,8 @@ namespace ServerLib.Responders
                     InventoryHelper.RepairGridOverlaps(profile, "raid result " + exitStatus);
                     if (!CharacterController.ReplaceCharacter(SessionId, profile))
                         Debug.PrintError("Profile could not be saved", "GameProfile.SAVE");
+                    else
+                        Utilities.ServerEvents.RaiseRaidEnded(SessionId, exitStatus ?? "", online); // 2026-12-06: modding API v2
                 }
             }
             catch (Exception ex)
@@ -80,6 +114,54 @@ namespace ServerLib.Responders
 
             return GetBody("null");
         }
+        /// <summary>session id -> the match the game server reported the death in</summary>
+        static readonly Dictionary<string, string> diedInRaid = new Dictionary<string, string>();
+
+        /// <summary>Clears the mark; true when it was for this match (a mark from an older match never counts).</summary>
+        static bool TakeDied(string sessionId, string? matchId)
+        {
+            lock (diedInRaid)
+            {
+                if (!diedInRaid.TryGetValue(sessionId, out var died)) return false;
+                diedInRaid.Remove(sessionId);
+                return matchId != null && died == matchId;
+            }
+        }
+
+        /// <summary>
+        /// 2026-12-10: a game server reports a player's death the moment it happens (/server/match/died). The stored
+        /// profile loses its gear right away, so quitting the game on the death screen (before the client's own raid
+        /// result arrives) keeps nothing. The client's later save still brings the raid's experience and statistics;
+        /// it is forced to a death. Returns false when nothing was changed.
+        /// </summary>
+        public static bool Died(string sessionId, string matchId)
+        {
+            var cfg = ConfigController.Configs.Server?.Matchmaking ?? new ServerLib.Json.MatchmakingConfig();
+            if (!cfg.SaveOnlineRaids || !cfg.LoseGearOnDeath) return false;
+            var character = CharacterController.GetCharacter(sessionId);
+            if (character == null) return false;
+            try
+            {
+                var token = Newtonsoft.Json.Linq.JObject.Parse(JsonConvert.SerializeObject(character, Character.Converter.Settings));
+                LoseGear(token);
+                var profile = Character.Base.FromJson(token.ToString());
+                Revive(profile, "died in an online raid");
+                if (!CharacterController.ReplaceCharacter(sessionId, profile))
+                {
+                    Debug.PrintError("Death could not be saved", "GameProfile.DIED");
+                    return false;
+                }
+                lock (diedInRaid) diedInRaid[sessionId] = matchId;
+                Debug.PrintInfo($"Profile {character.Id} died in raid: gear removed", "GameProfile.DIED");
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Debug.PrintError(ex.ToString(), "GameProfile.DIED");
+                return false;
+            }
+        }
+
         /// <summary>
         /// Death: everything under the equipment is lost except the secure container (with its contents), the
         /// pockets item itself (its contents are lost) and the scabbard; body-part health is restored to its maximum.
@@ -178,6 +260,9 @@ namespace ServerLib.Responders
                 stored.Info.Level = QuestController.LevelFor(0);
                 repaired = true;
             }
+            // 2026-12-03: special characters' perks (stash rows, energy / hydration maximum; ProfilesController)
+            if (stored != null && ProfilesController.Sync(SessionId, stored))
+                repaired = true;
             if (repaired && !CharacterController.ReplaceCharacter(SessionId, stored!))
                 Debug.PrintError("Repaired profile could not be saved", "GameProfile.LIST");
             return GetBody(CharacterController.GetCompleteCharacter(SessionId));
@@ -207,8 +292,11 @@ namespace ServerLib.Responders
             Debug.PrintInfo($"Profile {profile.Id} revived ({reason})", "GameProfile");
         }
 
-        public static string ProfileSelect(string SessionId, string? hostHeader = null)
+        public static string ProfileSelect(string SessionId, string? hostHeader = null, string? token = null)
         {
+            // 2026-12-02: the channel is the login token when the client has one (the poll resolves it without the
+            // account-id checks, which refused polls -> the client asked for new links every frame)
+            string channel = string.IsNullOrEmpty(token) || SessionController.Resolve(token) != SessionId ? SessionId : token!;
             // Reconstruction fix: the game long-polls http://<server>/push/notifier/get/..., and "server" was server.json's
             // ip:port (127.0.0.1 or 0.0.0.0 for anyone on another PC). The address the game used to reach us works for it.
             string notifierServer = !string.IsNullOrWhiteSpace(hostHeader) && !hostHeader.Contains('/') ? hostHeader.Trim() : ServerLibClass.ip_port;
@@ -218,7 +306,7 @@ namespace ServerLib.Responders
                 notifier = new()
                 {
                     { "server", notifierServer },
-                    { "channel_id", SessionId }
+                    { "channel_id", channel }
                 }
             };
             return GetBody(JsonConvert.SerializeObject(response));

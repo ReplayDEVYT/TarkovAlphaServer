@@ -1,0 +1,2732 @@
+{
+ "location": "Woods",
+ "rules": {
+  "source": "preset",
+  "pointChance": 0.55,
+  "rarityWeights": {
+   "Common": 1.0,
+   "Rare": 0.35,
+   "Superrare": 0.08
+  },
+  "excludeTemplates": [],
+  "excludeCategories": [
+   "Weapon",
+   "Stash",
+   "Pockets",
+   "Inventory",
+   "LootContainer",
+   "StationaryContainer",
+   "LockableContainer",
+   "MobContainer",
+   "SimpleContainer"
+  ],
+  "containers": {
+   "578f8778245977358849a9b5": {
+    "name": "Jacket",
+    "categories": [
+     "Key",
+     "Money",
+     "Food",
+     "Drink",
+     "Medical",
+     "Drugs",
+     "BarterItem"
+    ],
+    "min": 0,
+    "max": 2
+   },
+   "578f8782245977354405a1e3": {
+    "name": "Safe",
+    "categories": [
+     "Money",
+     "Jewelry",
+     "Electronics",
+     "Key"
+    ],
+    "min": 1,
+    "max": 4
+   },
+   "578f879c24597735401e6bc6": {
+    "name": "CashRegister",
+    "categories": [
+     "Money"
+    ],
+    "min": 1,
+    "max": 2
+   },
+   "578f87a3245977356274f2cb": {
+    "name": "SportBag",
+    "categories": [
+     "Food",
+     "Drink",
+     "Meds",
+     "Ammo",
+     "BarterItem"
+    ],
+    "min": 1,
+    "max": 3
+   },
+   "578f87ad245977356274f2cc": {
+    "name": "WeaponCrate",
+    "categories": [
+     "Ammo",
+     "Magazine",
+     "Mod",
+     "ThrowWeap"
+    ],
+    "min": 1,
+    "max": 5
+   },
+   "578f87b7245977356274f2cd": {
+    "name": "Drawer",
+    "categories": [
+     "BarterItem",
+     "Meds",
+     "Key",
+     "Money",
+     "Electronics"
+    ],
+    "min": 0,
+    "max": 3
+   },
+   "566966cd4bdc2d0c4c8b4578": {
+    "name": "StupidBox",
+    "categories": [
+     "Item"
+    ],
+    "min": 2,
+    "max": 6
+   }
+  },
+  "defaultContainer": {
+   "categories": [
+    "BarterItem",
+    "Food",
+    "Drink",
+    "Meds"
+   ],
+   "min": 0,
+   "max": 2
+  },
+  "stacks": {
+   "Money": [
+    500,
+    15000
+   ],
+   "Ammo": [
+    10,
+    40
+   ]
+  }
+ },
+ "containers": [
+  {
+   "id": "Lootable_00004",
+   "template": "578f87a3245977356274f2cb"
+  },
+  {
+   "id": "Lootable_00014",
+   "template": "578f87ad245977356274f2cc"
+  },
+  {
+   "id": "Lootable_00037",
+   "template": "578f87a3245977356274f2cb"
+  },
+  {
+   "id": "Lootable_00027",
+   "template": "578f87ad245977356274f2cc"
+  },
+  {
+   "id": "Lootable_00026",
+   "template": "578f87a3245977356274f2cb"
+  },
+  {
+   "id": "Lootable_00003",
+   "template": "578f87b7245977356274f2cd"
+  },
+  {
+   "id": "Lootable_00000",
+   "template": "578f87b7245977356274f2cd"
+  },
+  {
+   "id": "Lootable_00034",
+   "template": "578f8782245977354405a1e3"
+  },
+  {
+   "id": "Lootable_00018",
+   "template": "578f8778245977358849a9b5"
+  },
+  {
+   "id": "Lootable_00009",
+   "template": "578f87b7245977356274f2cd"
+  },
+  {
+   "id": "Lootable_00019",
+   "template": "578f87ad245977356274f2cc"
+  },
+  {
+   "id": "Lootable_00021",
+   "template": "578f8778245977358849a9b5"
+  },
+  {
+   "id": "Lootable_00025",
+   "template": "578f87ad245977356274f2cc"
+  },
+  {
+   "id": "Lootable_00033",
+   "template": "578f8778245977358849a9b5"
+  },
+  {
+   "id": "Lootable_00013",
+   "template": "578f87ad245977356274f2cc"
+  },
+  {
+   "id": "Lootable_00020",
+   "template": "578f87ad245977356274f2cc"
+  },
+  {
+   "id": "Lootable_00028",
+   "template": "578f87a3245977356274f2cb"
+  },
+  {
+   "id": "Lootable_00029",
+   "template": "578f8778245977358849a9b5"
+  },
+  {
+   "id": "Lootable_00036",
+   "template": "578f87ad245977356274f2cc"
+  },
+  {
+   "id": "Lootable_00035",
+   "template": "578f8778245977358849a9b5"
+  },
+  {
+   "id": "Lootable_00024",
+   "template": "578f87ad245977356274f2cc"
+  },
+  {
+   "id": "Lootable_00030",
+   "template": "578f87ad245977356274f2cc"
+  },
+  {
+   "id": "Lootable_00010",
+   "template": "578f87b7245977356274f2cd"
+  },
+  {
+   "id": "Lootable_00023",
+   "template": "578f8778245977358849a9b5"
+  },
+  {
+   "id": "Lootable_00007",
+   "template": "578f87a3245977356274f2cb"
+  },
+  {
+   "id": "Lootable_00008",
+   "template": "578f87b7245977356274f2cd"
+  },
+  {
+   "id": "Lootable_00006",
+   "template": "578f87a3245977356274f2cb"
+  },
+  {
+   "id": "Lootable_00032",
+   "template": "578f8778245977358849a9b5"
+  },
+  {
+   "id": "Lootable_00015",
+   "template": "578f8778245977358849a9b5"
+  },
+  {
+   "id": "Lootable_00002",
+   "template": "578f87b7245977356274f2cd"
+  },
+  {
+   "id": "Lootable_00022",
+   "template": "578f87a3245977356274f2cb"
+  },
+  {
+   "id": "Lootable_00031",
+   "template": "578f8778245977358849a9b5"
+  },
+  {
+   "id": "Lootable_00005",
+   "template": "578f87a3245977356274f2cb"
+  },
+  {
+   "id": "Lootable_00011",
+   "template": "578f87b7245977356274f2cd"
+  },
+  {
+   "id": "Lootable_00017",
+   "template": "578f87a3245977356274f2cb"
+  },
+  {
+   "id": "Lootable_00016",
+   "template": "578f87ad245977356274f2cc"
+  },
+  {
+   "id": "Lootable_00012",
+   "template": "578f87ad245977356274f2cc"
+  },
+  {
+   "id": "Lootable_00001",
+   "template": "578f87b7245977356274f2cd"
+  }
+ ],
+ "points": [
+  {
+   "id": "preset 0 (LootAmmoBoxes)",
+   "position": [
+    -203.59,
+    30.73,
+    -210.265
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5cb4bdc2deb348b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 1 (LootAmmoBoxes (11))",
+   "position": [
+    -390.336,
+    3.77,
+    15.621
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5cb4bdc2deb348b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 2 (LootAmmoBoxes (12))",
+   "position": [
+    239.2,
+    -1.592,
+    -71.496
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5cb4bdc2deb348b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 3 (LootAmmoBoxes (15))",
+   "position": [
+    -324.839,
+    14.586,
+    22.419
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5cb4bdc2deb348b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 4 (LootAmmoBoxes (16))",
+   "position": [
+    -325.324,
+    14.586,
+    22.546
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5cb4bdc2deb348b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 5 (LootAmmoBoxes (5))",
+   "position": [
+    -201.657,
+    30.927,
+    -211.896
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5cb4bdc2deb348b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 6 (LootAmmoBoxes (8))",
+   "position": [
+    -389.217,
+    3.77,
+    12.619
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5cb4bdc2deb348b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 7 (LootAmmoBoxes (9))",
+   "position": [
+    -388.09,
+    3.77,
+    12.748
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5cb4bdc2deb348b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 8 (LootAmmoBoxesAR (4))",
+   "position": [
+    246.706,
+    -8.109,
+    130.255
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5cb4bdc2deb348b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 9 (LootAmmoBoxesAR (6))",
+   "position": [
+    246.231,
+    -8.109,
+    129.396
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5cb4bdc2deb348b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 10 (LootCamping)",
+   "position": [
+    130.311,
+    -3.123,
+    101.031
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5447e1d04bdc2dff2f8b4567",
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568",
+    "5448eb774bdc2d0a728b4567"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 11 (LootCamping (10))",
+   "position": [
+    -219.583,
+    24.634,
+    -115.12
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448eb774bdc2d0a728b4567",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 12 (LootCamping (11))",
+   "position": [
+    -220.273,
+    24.634,
+    -116.97
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448eb774bdc2d0a728b4567"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 13 (LootCamping (12))",
+   "position": [
+    -220.773,
+    24.914,
+    -115.72
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "57864a3d24597754843f8721"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 14 (LootCamping (13))",
+   "position": [
+    -217.717,
+    24.914,
+    -117.484
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568",
+    "5448eb774bdc2d0a728b4567",
+    "5448f39d4bdc2d0a728b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 15 (LootCamping (15))",
+   "position": [
+    -217.395,
+    24.914,
+    -117.288
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 16 (LootCamping (4))",
+   "position": [
+    133.234,
+    -3.344,
+    99.976
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5447e1d04bdc2dff2f8b4567",
+    "5448e8d04bdc2ddf718b4569",
+    "5448eb774bdc2d0a728b4567",
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 17 (LootCamping (5))",
+   "position": [
+    133.043,
+    -3.344,
+    100.447
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5447e1d04bdc2dff2f8b4567",
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 18 (LootCamping (6))",
+   "position": [
+    133.582,
+    -3.344,
+    99.562
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448f39d4bdc2d0a728b4568",
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 19 (LootCamping (7))",
+   "position": [
+    133.819,
+    -3.344,
+    98.953
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568",
+    "5448f3ac4bdc2dce718b4569",
+    "57864a3d24597754843f8721",
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 20 (LootFood (17))",
+   "position": [
+    -4.82,
+    -1.031,
+    -75.649
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 21 (LootFood (19))",
+   "position": [
+    -1.545,
+    -0.475,
+    -75.521
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 22 (LootFood (21))",
+   "position": [
+    -1.832,
+    -0.475,
+    -81.717
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 23 (LootFood (25))",
+   "position": [
+    242.507,
+    -7.466,
+    121.886
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568",
+    "550aa4cd4bdc2dd8348b456c",
+    "55818ae44bdc2dde698b456c",
+    "55818b084bdc2d5b648b4571",
+    "55818b164bdc2ddc698b456c"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 24 (LootFood (27))",
+   "position": [
+    -25.971,
+    -2.658,
+    47.508
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 25 (LootFood (29))",
+   "position": [
+    -26.413,
+    -2.187,
+    47.688
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 26 (LootFood (3))",
+   "position": [
+    -96.857,
+    -15.321,
+    219.51
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 27 (LootFood (4))",
+   "position": [
+    -96.58,
+    -15.321,
+    219.245
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 28 (LootFood (5))",
+   "position": [
+    -96.999,
+    -15.321,
+    220.257
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 29 (LootFood (6))",
+   "position": [
+    -96.291,
+    -15.321,
+    220.014
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 30 (LootFood (7))",
+   "position": [
+    -96.208,
+    -15.321,
+    219.432
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 31 (LootFood (9))",
+   "position": [
+    -1.851,
+    -0.426,
+    -70.348
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 32 (LootGarbage)",
+   "position": [
+    -407.303,
+    -0.673,
+    311.367
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864bb7245977548b3b66c2"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 33 (LootGarbage (10))",
+   "position": [
+    -246.423,
+    1.772,
+    388.796
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864bb7245977548b3b66c2"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 34 (LootGarbage (13))",
+   "position": [
+    5.855,
+    -3.22,
+    46.458
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 35 (LootGarbage (14))",
+   "position": [
+    5.817,
+    -3.22,
+    46.792
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 36 (LootGarbage (18))",
+   "position": [
+    3.74,
+    -3.1,
+    49.39
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864bb7245977548b3b66c2"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 37 (LootGarbage (19))",
+   "position": [
+    4.37,
+    -3.1,
+    49.24
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864bb7245977548b3b66c2"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 38 (LootGarbage (20))",
+   "position": [
+    412.376,
+    -12.903,
+    241.321
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864bb7245977548b3b66c2"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 39 (LootGarbage (21))",
+   "position": [
+    411.004,
+    -12.903,
+    241.802
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 40 (LootGarbage (23))",
+   "position": [
+    410.732,
+    -12.903,
+    242.331
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864bb7245977548b3b66c2"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 41 (LootGarbage (25))",
+   "position": [
+    413.661,
+    -13.278,
+    241.068
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864bb7245977548b3b66c2"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 42 (LootGarbage (3))",
+   "position": [
+    -407.264,
+    -0.673,
+    311.886
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 43 (LootGarbage (4))",
+   "position": [
+    -407.724,
+    -0.673,
+    311.357
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864bb7245977548b3b66c2"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 44 (LootGarbage (6))",
+   "position": [
+    -416.68,
+    -0.673,
+    309.922
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864bb7245977548b3b66c2"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 45 (LootGarbage (7))",
+   "position": [
+    -417.826,
+    -0.673,
+    309.171
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864bb7245977548b3b66c2"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 46 (LootMeds)",
+   "position": [
+    -25.771,
+    -2.624,
+    44.319
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f39d4bdc2d0a728b4568",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 47 (LootMeds (10))",
+   "position": [
+    443.638,
+    -13.02,
+    61.807
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 48 (LootMeds (11))",
+   "position": [
+    443.725,
+    -13.02,
+    61.447
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 49 (LootMeds (12))",
+   "position": [
+    443.765,
+    -13.505,
+    61.453
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f39d4bdc2d0a728b4568",
+    "5448f3a14bdc2d27728b4569",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 50 (LootMeds (13))",
+   "position": [
+    443.903,
+    -14.014,
+    61.796
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f39d4bdc2d0a728b4568",
+    "5448f3a64bdc2d60728b456a",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 51 (LootMeds (14))",
+   "position": [
+    443.828,
+    -14.014,
+    61.461
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3a14bdc2d27728b4569",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 52 (LootMeds (3))",
+   "position": [
+    237.139,
+    -1.295,
+    -61.49
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f39d4bdc2d0a728b4568",
+    "5448f3a14bdc2d27728b4569",
+    "5448f3a64bdc2d60728b456a",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 53 (LootMeds (4))",
+   "position": [
+    237.063,
+    -1.295,
+    -61.021
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f39d4bdc2d0a728b4568",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 54 (LootMeds (7))",
+   "position": [
+    443.862,
+    -13.076,
+    68.311
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f39d4bdc2d0a728b4568",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 55 (LootMeds (9))",
+   "position": [
+    443.926,
+    -13.567,
+    61.828
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f39d4bdc2d0a728b4568",
+    "5448f3a14bdc2d27728b4569",
+    "5448f3a64bdc2d60728b456a",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 56 (LootMedsGlassesKnifeTool (1))",
+   "position": [
+    -26.916,
+    -2.806,
+    45.271
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f39d4bdc2d0a728b4568",
+    "5448f3a14bdc2d27728b4569",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 57 (LootMedsGlassesKnifeTool (11))",
+   "position": [
+    70.127,
+    -1.484,
+    -37.702
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f39d4bdc2d0a728b4568",
+    "5448f3a14bdc2d27728b4569",
+    "5448f3ac4bdc2dce718b4569",
+    "57864bb7245977548b3b66c2",
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 58 (LootMedsGlassesKnifeTool (2))",
+   "position": [
+    80.467,
+    -1.09,
+    -38.183
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e5724bdc2ddf718b4568",
+    "5448f39d4bdc2d0a728b4568",
+    "5448f3a14bdc2d27728b4569",
+    "5448f3ac4bdc2dce718b4569",
+    "57864bb7245977548b3b66c2"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 59 (LootMedsGlassesKnifeTool (3))",
+   "position": [
+    80.899,
+    -1.09,
+    -38.114
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3a14bdc2d27728b4569",
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 60 (LootMedsGlassesKnifeTool (4))",
+   "position": [
+    81.733,
+    -1.09,
+    -38.223
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e5724bdc2ddf718b4568",
+    "5448f3ac4bdc2dce718b4569",
+    "57864bb7245977548b3b66c2"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 61 (LootMedsGlassesKnifeTool (5))",
+   "position": [
+    81.733,
+    -0.512,
+    -38.223
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3ac4bdc2dce718b4569",
+    "57864bb7245977548b3b66c2"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 62 (LootMedsGlassesKnifeTool (7))",
+   "position": [
+    70.149,
+    -0.547,
+    -37.702
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 63 (LootTool)",
+   "position": [
+    67.739,
+    -0.619,
+    -38.338
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "57864bb7245977548b3b66c2",
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 64 (LootTool 1)",
+   "position": [
+    68.025,
+    -0.619,
+    -38.17
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "57864bb7245977548b3b66c2",
+    "57864c322459775490116fbf"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 65 (LootTool 2)",
+   "position": [
+    68.413,
+    -0.619,
+    -38.284
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "57864c322459775490116fbf",
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 66 (LootTool 3 (1))",
+   "position": [
+    71.218,
+    -1.029,
+    -37.704
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "57864bb7245977548b3b66c2"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 67 (LootTool 3 (4))",
+   "position": [
+    -3.994,
+    -0.725,
+    -64.131
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "57864bb7245977548b3b66c2",
+    "57864c322459775490116fbf",
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 68 (LootWeaponMod)",
+   "position": [
+    242.594,
+    -7.561,
+    122.41
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "550aa4cd4bdc2dd8348b456c",
+    "55818ad54bdc2ddc698b4569",
+    "55818ae44bdc2dde698b456c",
+    "55818b164bdc2ddc698b456c"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 69 (LootWeaponMod (3))",
+   "position": [
+    243.112,
+    -7.561,
+    121.75
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "550aa4dd4bdc2dc9348b4569",
+    "55818ae44bdc2dde698b456c",
+    "55818af64bdc2d5b648b4570"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 70 (LootWeaponMod (4))",
+   "position": [
+    242.408,
+    -1.247,
+    -69.487
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "55818ae44bdc2dde698b456c",
+    "55818b164bdc2ddc698b456c"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 71 (LootAmmoBoxes (17))",
+   "position": [
+    -325.012,
+    15.398,
+    23.283
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5cb4bdc2deb348b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 72 (LootAmmoBoxes (2))",
+   "position": [
+    -204.146,
+    30.73,
+    -210.71
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5cb4bdc2deb348b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 73 (LootAmmoBoxes (7))",
+   "position": [
+    -388.612,
+    3.77,
+    11.47
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5cb4bdc2deb348b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 74 (LootAmmoBoxesAR (5))",
+   "position": [
+    246.825,
+    -8.109,
+    129.61
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5cb4bdc2deb348b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 75 (LootAmmoBoxesAR (7))",
+   "position": [
+    444.54,
+    -14.15,
+    62.421
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5cb4bdc2deb348b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 76 (LootAmmoBoxesAR (8))",
+   "position": [
+    445.095,
+    -14.15,
+    62.486
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5cb4bdc2deb348b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 77 (LootCamping (16))",
+   "position": [
+    -218.001,
+    24.647,
+    -114.094
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448eb774bdc2d0a728b4567",
+    "5448f39d4bdc2d0a728b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 78 (LootCamping (2))",
+   "position": [
+    134.257,
+    -3.344,
+    102.085
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 79 (LootCamping (8))",
+   "position": [
+    -218.16,
+    24.83,
+    -113.12
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 80 (LootCamping (9))",
+   "position": [
+    -219.953,
+    24.634,
+    -115.7
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d64bdc2dce718b4568",
+    "5448f39d4bdc2d0a728b4568",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 81 (LootFood)",
+   "position": [
+    -137.649,
+    -0.963,
+    414.743
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 82 (LootFood (14))",
+   "position": [
+    -4.779,
+    -0.426,
+    -75.721
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 83 (LootFood (24))",
+   "position": [
+    -1.047,
+    0.165,
+    -81.517
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 84 (LootFood (26))",
+   "position": [
+    242.831,
+    -7.466,
+    121.911
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 85 (LootFood (30))",
+   "position": [
+    -23.68,
+    -2.047,
+    44.459
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 86 (LootFood (8))",
+   "position": [
+    -96.797,
+    -15.321,
+    218.796
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 87 (LootGarbage (1))",
+   "position": [
+    -403.942,
+    -0.673,
+    311.821
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 88 (LootGarbage (2))",
+   "position": [
+    -404.229,
+    -0.673,
+    312.087
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864bb7245977548b3b66c2"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 89 (LootGarbage (24))",
+   "position": [
+    414.096,
+    -13.278,
+    242.232
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 90 (LootGarbage (26))",
+   "position": [
+    412.552,
+    -12.969,
+    240.966
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 91 (LootGarbage (5))",
+   "position": [
+    -414.984,
+    -0.789,
+    309.63
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864bb7245977548b3b66c2"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 92 (LootMeds (1))",
+   "position": [
+    -25.194,
+    -3.406,
+    43.998
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f39d4bdc2d0a728b4568",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 93 (LootMeds (6))",
+   "position": [
+    242.274,
+    -1.295,
+    -69.196
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3a14bdc2d27728b4569",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 94 (LootMedsGlassesKnifeTool (10))",
+   "position": [
+    70.127,
+    -1.036,
+    -37.702
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e5724bdc2ddf718b4568",
+    "5448f39d4bdc2d0a728b4568",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 95 (LootMedsGlassesKnifeTool (6))",
+   "position": [
+    80.805,
+    -0.512,
+    -38.098
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3a14bdc2d27728b4569",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 96 (LootTool 3 (2))",
+   "position": [
+    71.612,
+    -1.029,
+    -37.712
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "57864bb7245977548b3b66c2",
+    "57864c322459775490116fbf"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 97 (LootTool 3 (6))",
+   "position": [
+    -4.129,
+    -0.725,
+    -63.652
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "57864bb7245977548b3b66c2",
+    "57864c322459775490116fbf"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 98 (LootWeaponMod (2))",
+   "position": [
+    242.915,
+    -7.561,
+    122.225
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "550aa4cd4bdc2dd8348b456c",
+    "550aa4dd4bdc2dc9348b4569",
+    "55818add4bdc2d5b648b456f",
+    "55818ae44bdc2dde698b456c"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 99 (LootAmmoBoxes (4))",
+   "position": [
+    -203.32,
+    30.927,
+    -210.208
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5cb4bdc2deb348b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 100 (LootCamping (3))",
+   "position": [
+    134.558,
+    -3.344,
+    101.931
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568",
+    "5448f39d4bdc2d0a728b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 101 (LootFood (11))",
+   "position": [
+    -1.442,
+    -0.426,
+    -70.262
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 102 (LootGarbage (12))",
+   "position": [
+    -246.721,
+    1.772,
+    389.005
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 103 (LootGarbage (16))",
+   "position": [
+    5.712,
+    -3.22,
+    45.304
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 104 (LootGarbage (17))",
+   "position": [
+    5.037,
+    -3.22,
+    44.641
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864bb7245977548b3b66c2"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 105 (LootMeds (2))",
+   "position": [
+    237.325,
+    -1.626,
+    -62.144
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 106 (LootMedsGlassesKnifeTool)",
+   "position": [
+    -26.633,
+    -2.806,
+    45.151
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3a14bdc2d27728b4569",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 107 (LootTool 3 (5))",
+   "position": [
+    -3.788,
+    -0.725,
+    -63.78
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "57864c322459775490116fbf"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 108 (LootAmmoBoxes (10))",
+   "position": [
+    -390.533,
+    3.77,
+    13.167
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5cb4bdc2deb348b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 109 (LootAmmoBoxes (3))",
+   "position": [
+    -204.371,
+    30.73,
+    -210.511
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5cb4bdc2deb348b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 110 (LootMedsGlassesKnifeTool (8))",
+   "position": [
+    70.128,
+    -0.09,
+    -37.714
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f39d4bdc2d0a728b4568",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 111 (LootTool 3)",
+   "position": [
+    67.903,
+    -1.244,
+    -38.424
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "57864bb7245977548b3b66c2",
+    "57864c322459775490116fbf"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 112 (LootFood (1))",
+   "position": [
+    -136.894,
+    -0.963,
+    415.089
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 113 (LootFood (23))",
+   "position": [
+    -1.827,
+    -0.475,
+    -81.4
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 114 (LootTool 3 (3))",
+   "position": [
+    71.612,
+    -0.557,
+    -37.712
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "57864bb7245977548b3b66c2"
+   ],
+   "exclude": []
+  }
+ ],
+ "exits": [
+  {
+   "name": "exit (1)",
+   "center": [
+    447.03,
+    -14.376,
+    55.14
+   ],
+   "size": [
+    8.461,
+    8.268,
+    5.375
+   ],
+   "rotation": [
+    -0.492118,
+    0.50776,
+    0.50776,
+    0.492118
+   ]
+  },
+  {
+   "name": "exit",
+   "center": [
+    351.1,
+    -9.13,
+    339.1
+   ],
+   "size": [
+    49.333,
+    108.741,
+    17.19
+   ],
+   "rotation": [
+    -0.492118,
+    0.50776,
+    0.50776,
+    0.492118
+   ]
+  }
+ ]
+}

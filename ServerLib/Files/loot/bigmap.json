@@ -11,7 +11,6 @@
   "excludeTemplates": [],
   "excludeCategories": [
    "Weapon",
-   "AmmoBox",
    "Stash",
    "Pockets",
    "Inventory",
@@ -606,7 +605,6352 @@
    "template": "578f8778245977358849a9b5"
   }
  ],
- "points": [],
+ "points": [
+  {
+   "id": "preset 0 (Cigarettes (1))",
+   "position": [
+    176.224,
+    0.516,
+    124.424
+   ],
+   "rotation": [
+    312.7,
+    281.077,
+    304.64
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 1 (Loot 03)",
+   "position": [
+    579.21,
+    0.327,
+    -3.034
+   ],
+   "rotation": [
+    351.999,
+    344.392,
+    165.822
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 2 (Loot 07)",
+   "position": [
+    464.97,
+    3.618,
+    -61.88
+   ],
+   "rotation": [
+    328.292,
+    183.785,
+    294.165
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864a66245977548f04a81f",
+    "57864c322459775490116fbf"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 3 (Loot 09)",
+   "position": [
+    19.786,
+    0.321,
+    -24.735
+   ],
+   "rotation": [
+    77.955,
+    189.641,
+    96.643
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "57864c322459775490116fbf"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 4 (Loot 10)",
+   "position": [
+    -202.61,
+    1.37,
+    -142.08
+   ],
+   "rotation": [
+    71.829,
+    88.571,
+    322.901
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 5 (Loot 100)",
+   "position": [
+    11.21,
+    -0.006,
+    38.699
+   ],
+   "rotation": [
+    339.222,
+    277.26,
+    61.853
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 6 (Loot 104)",
+   "position": [
+    417.557,
+    1.43,
+    37.034
+   ],
+   "rotation": [
+    68.453,
+    79.647,
+    165.318
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5cb4bdc2deb348b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 7 (Loot 106)",
+   "position": [
+    11.994,
+    -0.463,
+    48.948
+   ],
+   "rotation": [
+    28.297,
+    273.921,
+    268.41
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 8 (Loot 107)",
+   "position": [
+    12.732,
+    -0.076,
+    51.576
+   ],
+   "rotation": [
+    3.602,
+    69.656,
+    279.717
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448f3ac4bdc2dce718b4569",
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 9 (Loot 11)",
+   "position": [
+    399.656,
+    1.613,
+    -85.244
+   ],
+   "rotation": [
+    68.978,
+    323.194,
+    264.68
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 10 (Loot 110)",
+   "position": [
+    400.313,
+    1.787,
+    34.163
+   ],
+   "rotation": [
+    44.63,
+    0.375,
+    77.01
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864a3d24597754843f8721",
+    "57864c322459775490116fbf",
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 11 (Loot 119)",
+   "position": [
+    229.614,
+    0.118,
+    154.202
+   ],
+   "rotation": [
+    343.414,
+    232.475,
+    25.665
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 12 (Loot 12 (1))",
+   "position": [
+    384.658,
+    2.065,
+    -110.153
+   ],
+   "rotation": [
+    62.626,
+    108.641,
+    75.981
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be6564bdc2df4348b4568",
+    "5645bcb74bdc2ded0b8b4578"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 13 (Loot 12 (3))",
+   "position": [
+    385.506,
+    2.007,
+    -110.438
+   ],
+   "rotation": [
+    62.626,
+    108.641,
+    75.981
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5795f317245977243854e041"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 14 (Loot 12 (4))",
+   "position": [
+    381.464,
+    1.851,
+    -109.577
+   ],
+   "rotation": [
+    62.626,
+    108.641,
+    75.981
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864c322459775490116fbf"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 15 (Loot 12 (6))",
+   "position": [
+    381.554,
+    2.434,
+    -109.765
+   ],
+   "rotation": [
+    62.626,
+    108.641,
+    75.981
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864bb7245977548b3b66c2"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 16 (Loot 12 (8))",
+   "position": [
+    381.979,
+    1.975,
+    -109.881
+   ],
+   "rotation": [
+    62.626,
+    108.641,
+    75.981
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 17 (Loot 121)",
+   "position": [
+    227.1,
+    0.733,
+    163.277
+   ],
+   "rotation": [
+    34.844,
+    355.633,
+    252.958
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 18 (Loot 122)",
+   "position": [
+    173.973,
+    -0.358,
+    123.613
+   ],
+   "rotation": [
+    349.036,
+    88.743,
+    340.119
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 19 (Loot 125)",
+   "position": [
+    206.511,
+    0.087,
+    175.188
+   ],
+   "rotation": [
+    295.387,
+    291.942,
+    13.964
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 20 (Loot 126)",
+   "position": [
+    176.663,
+    0.321,
+    130.301
+   ],
+   "rotation": [
+    312.587,
+    59.307,
+    124.165
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 21 (Loot 128)",
+   "position": [
+    180.372,
+    0.85,
+    153.366
+   ],
+   "rotation": [
+    294.742,
+    117.79,
+    128.559
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 22 (Loot 131 (2))",
+   "position": [
+    176.918,
+    3.113,
+    185.072
+   ],
+   "rotation": [
+    9.155,
+    255.88,
+    334.526
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448bc234bdc2d3c308b4569",
+    "55818a104bdc2db9688b4569",
+    "55818b224bdc2dde698b456f"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 23 (Loot 131 (3))",
+   "position": [
+    174.542,
+    3.637,
+    185.321
+   ],
+   "rotation": [
+    56.554,
+    18.021,
+    88.542
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5cb4bdc2deb348b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 24 (Loot 131 (4))",
+   "position": [
+    172.638,
+    3.884,
+    186.21
+   ],
+   "rotation": [
+    55.027,
+    85.06,
+    122.784
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5cb4bdc2deb348b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 25 (Loot 131 (5))",
+   "position": [
+    172.402,
+    3.884,
+    186.423
+   ],
+   "rotation": [
+    22.333,
+    86.4,
+    157.81
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5cb4bdc2deb348b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 26 (Loot 131 (6))",
+   "position": [
+    172.734,
+    3.635,
+    185.388
+   ],
+   "rotation": [
+    26.382,
+    346.615,
+    18.253
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448bc234bdc2d3c308b4569",
+    "55818a104bdc2db9688b4569",
+    "55818a304bdc2db5418b457d",
+    "55818a594bdc2db9688b456a"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 27 (Loot 131 (7))",
+   "position": [
+    172.396,
+    3.635,
+    184.975
+   ],
+   "rotation": [
+    351.652,
+    289.948,
+    272.298
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448bc234bdc2d3c308b4569",
+    "550aa4cd4bdc2dd8348b456c",
+    "55818a104bdc2db9688b4569",
+    "55818afb4bdc2dde698b456d"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 28 (Loot 132)",
+   "position": [
+    181.75,
+    0.228,
+    152.659
+   ],
+   "rotation": [
+    335.683,
+    227.738,
+    218.997
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5645bbf24bdc2d17108b4574"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 29 (Loot 135)",
+   "position": [
+    168.696,
+    0.936,
+    156.919
+   ],
+   "rotation": [
+    300.068,
+    335.002,
+    246.757
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3ac4bdc2dce718b4569",
+    "57864c322459775490116fbf",
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 30 (Loot 135 (1))",
+   "position": [
+    184.173,
+    6.351,
+    183.38
+   ],
+   "rotation": [
+    85.939,
+    252.073,
+    29.605
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5447b5cf4bdc2d65278b4567",
+    "5485a8684bdc2da71d8b4567",
+    "57864a66245977548f04a81f"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 31 (Loot 135 (3))",
+   "position": [
+    183.617,
+    6.081,
+    184.648
+   ],
+   "rotation": [
+    18.621,
+    324.252,
+    269.607
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 32 (Loot 135 (6))",
+   "position": [
+    182.887,
+    6.081,
+    182.833
+   ],
+   "rotation": [
+    352.829,
+    283.206,
+    231.826
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 33 (Loot 136)",
+   "position": [
+    238.076,
+    3.665,
+    160.655
+   ],
+   "rotation": [
+    45.429,
+    331.724,
+    327.395
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 34 (Loot 137)",
+   "position": [
+    179.961,
+    0.536,
+    171.008
+   ],
+   "rotation": [
+    70.782,
+    299.197,
+    176.536
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864a66245977548f04a81f",
+    "57864c322459775490116fbf"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 35 (Loot 137 (1))",
+   "position": [
+    185.016,
+    3.524,
+    171.98
+   ],
+   "rotation": [
+    1.908,
+    141.398,
+    246.681
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 36 (Loot 137 (11))",
+   "position": [
+    222.807,
+    3.146,
+    129.232
+   ],
+   "rotation": [
+    343.084,
+    244.632,
+    269.719
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 37 (Loot 137 (12))",
+   "position": [
+    193.727,
+    3.215,
+    170.694
+   ],
+   "rotation": [
+    325.928,
+    173.163,
+    220.292
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 38 (Loot 137 (2))",
+   "position": [
+    185.016,
+    3.884,
+    172.116
+   ],
+   "rotation": [
+    24.494,
+    273.609,
+    168.776
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3a14bdc2d27728b4569",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 39 (Loot 137 (4))",
+   "position": [
+    236.067,
+    0.203,
+    151.558
+   ],
+   "rotation": [
+    302.08,
+    103.097,
+    94.175
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5cb4bdc2deb348b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 40 (Loot 137 (5))",
+   "position": [
+    227.805,
+    3.914,
+    164.992
+   ],
+   "rotation": [
+    78.914,
+    204.326,
+    286.048
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3a14bdc2d27728b4569",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 41 (Loot 137 (9))",
+   "position": [
+    194.569,
+    3.886,
+    170.432
+   ],
+   "rotation": [
+    47.207,
+    79.172,
+    265.852
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 42 (Loot 138)",
+   "position": [
+    189.767,
+    2.98,
+    172.162
+   ],
+   "rotation": [
+    303.117,
+    253.311,
+    279.486
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 43 (Loot 138 (3))",
+   "position": [
+    190.758,
+    3.085,
+    169.739
+   ],
+   "rotation": [
+    290.451,
+    235.109,
+    225.316
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448bc234bdc2d3c308b4569",
+    "55818a594bdc2db9688b456a",
+    "55818b224bdc2dde698b456f"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 44 (Loot 14)",
+   "position": [
+    20.568,
+    -0.08,
+    -27.43
+   ],
+   "rotation": [
+    336.662,
+    136.239,
+    180.595
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864c322459775490116fbf",
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 45 (Loot 140)",
+   "position": [
+    182.87,
+    0.536,
+    170.585
+   ],
+   "rotation": [
+    345.916,
+    105.49,
+    103.963
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 46 (Loot 140 (1))",
+   "position": [
+    182.932,
+    6.89,
+    175.053
+   ],
+   "rotation": [
+    340.114,
+    270.526,
+    67.62
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 47 (Loot 140 (2))",
+   "position": [
+    182.305,
+    6.931,
+    175.268
+   ],
+   "rotation": [
+    6.139,
+    271.949,
+    357.075
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5cb4bdc2deb348b4568",
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 48 (Loot 144)",
+   "position": [
+    179.994,
+    1.038,
+    181.541
+   ],
+   "rotation": [
+    0.352,
+    239.077,
+    109.681
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 49 (Loot 147)",
+   "position": [
+    175.174,
+    0.531,
+    179.272
+   ],
+   "rotation": [
+    24.456,
+    27.377,
+    268.89
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5cb4bdc2deb348b4568",
+    "5448bc234bdc2d3c308b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 50 (Loot 156)",
+   "position": [
+    462.856,
+    3.312,
+    -64.58
+   ],
+   "rotation": [
+    356.235,
+    88.154,
+    317.639
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568",
+    "5448f3a14bdc2d27728b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 51 (Loot 157)",
+   "position": [
+    189.298,
+    0.909,
+    172.32
+   ],
+   "rotation": [
+    32.191,
+    344.18,
+    118.675
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 52 (Loot 158)",
+   "position": [
+    235.223,
+    3.35,
+    153.501
+   ],
+   "rotation": [
+    338.841,
+    153.168,
+    128.445
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f39d4bdc2d0a728b4568",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 53 (Loot 158 (1))",
+   "position": [
+    201.811,
+    0.222,
+    169.716
+   ],
+   "rotation": [
+    311.5,
+    117.266,
+    316.277
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "57864a3d24597754843f8721",
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 54 (Loot 158 (13))",
+   "position": [
+    173.082,
+    3.721,
+    182.702
+   ],
+   "rotation": [
+    67.706,
+    116.745,
+    253.365
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 55 (Loot 158 (14))",
+   "position": [
+    564.425,
+    2.057,
+    -90.089
+   ],
+   "rotation": [
+    19.302,
+    177.667,
+    201.358
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3a14bdc2d27728b4569",
+    "5448f3ac4bdc2dce718b4569",
+    "57864c322459775490116fbf"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 56 (Loot 158 (18))",
+   "position": [
+    565.415,
+    2.59,
+    -90.188
+   ],
+   "rotation": [
+    19.302,
+    177.667,
+    201.358
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448bc234bdc2d3c308b4569",
+    "55818a304bdc2db5418b457d",
+    "55818b224bdc2dde698b456f"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 57 (Loot 158 (19))",
+   "position": [
+    170.745,
+    3.631,
+    170.675
+   ],
+   "rotation": [
+    344.098,
+    130.996,
+    254.928
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f39d4bdc2d0a728b4568",
+    "5448f3a14bdc2d27728b4569",
+    "5448f3a64bdc2d60728b456a"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 58 (Loot 158 (22))",
+   "position": [
+    563.872,
+    2.59,
+    -89.991
+   ],
+   "rotation": [
+    19.302,
+    177.667,
+    201.358
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448bc234bdc2d3c308b4569",
+    "55818a104bdc2db9688b4569",
+    "55818a304bdc2db5418b457d",
+    "55818a594bdc2db9688b456a"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 59 (Loot 158 (23))",
+   "position": [
+    224.17,
+    3.558,
+    152.106
+   ],
+   "rotation": [
+    12.509,
+    74.039,
+    37.681
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 60 (Loot 158 (29))",
+   "position": [
+    180.865,
+    7.758,
+    157.706
+   ],
+   "rotation": [
+    74.703,
+    244.052,
+    168.129
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f39d4bdc2d0a728b4568",
+    "5448f3a64bdc2d60728b456a",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 61 (Loot 158 (3))",
+   "position": [
+    192.826,
+    3.591,
+    183.216
+   ],
+   "rotation": [
+    62.795,
+    244.162,
+    25.013
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f39d4bdc2d0a728b4568",
+    "5448f3a14bdc2d27728b4569",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 62 (Loot 158 (30))",
+   "position": [
+    177.097,
+    6.83,
+    153.428
+   ],
+   "rotation": [
+    323.548,
+    131.277,
+    89.493
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 63 (Loot 158 (31))",
+   "position": [
+    177.3,
+    6.83,
+    153.736
+   ],
+   "rotation": [
+    317.727,
+    307.067,
+    101.14
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 64 (Loot 158 (34))",
+   "position": [
+    569.108,
+    1.575,
+    -89.043
+   ],
+   "rotation": [
+    19.302,
+    177.667,
+    201.358
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569",
+    "555ef6e44bdc2de9068b457e",
+    "55818a104bdc2db9688b4569",
+    "55818a684bdc2ddd698b456d",
+    "55818b224bdc2dde698b456f"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 65 (Loot 158 (36))",
+   "position": [
+    174.776,
+    6.897,
+    182.906
+   ],
+   "rotation": [
+    285.224,
+    255.649,
+    328.6
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569",
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568",
+    "5448f3a14bdc2d27728b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 66 (Loot 158 (4))",
+   "position": [
+    187.483,
+    3.591,
+    181.627
+   ],
+   "rotation": [
+    46.013,
+    95.111,
+    190.847
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 67 (Loot 158 (6))",
+   "position": [
+    189.696,
+    3.844,
+    183.657
+   ],
+   "rotation": [
+    329.151,
+    273.911,
+    220.409
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 68 (Loot 158 (9))",
+   "position": [
+    185.104,
+    3.225,
+    175.548
+   ],
+   "rotation": [
+    354.151,
+    88.535,
+    80.35
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 69 (Loot 159)",
+   "position": [
+    173.513,
+    0.868,
+    174.435
+   ],
+   "rotation": [
+    40.756,
+    346.772,
+    20.51
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 70 (Loot 16)",
+   "position": [
+    -218.896,
+    2.343,
+    -126.469
+   ],
+   "rotation": [
+    341.462,
+    170.017,
+    171.0
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 71 (Loot 160)",
+   "position": [
+    172.94,
+    0.868,
+    174.089
+   ],
+   "rotation": [
+    299.077,
+    3.513,
+    286.276
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 72 (Loot 165)",
+   "position": [
+    409.018,
+    1.912,
+    20.955
+   ],
+   "rotation": [
+    79.587,
+    273.925,
+    42.189
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864c322459775490116fbf",
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 73 (Loot 166)",
+   "position": [
+    411.754,
+    2.672,
+    20.202
+   ],
+   "rotation": [
+    80.589,
+    164.204,
+    273.254
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 74 (Loot 177)",
+   "position": [
+    417.887,
+    1.566,
+    30.359
+   ],
+   "rotation": [
+    319.16,
+    17.671,
+    83.699
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 75 (Loot 179)",
+   "position": [
+    417.59,
+    2.236,
+    32.877
+   ],
+   "rotation": [
+    341.137,
+    319.509,
+    91.518
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 76 (Loot 183)",
+   "position": [
+    411.832,
+    1.86,
+    36.568
+   ],
+   "rotation": [
+    9.343,
+    143.005,
+    334.652
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3a14bdc2d27728b4569",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 77 (Loot 187)",
+   "position": [
+    418.25,
+    2.191,
+    39.489
+   ],
+   "rotation": [
+    9.51,
+    268.177,
+    309.168
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5cb4bdc2deb348b4568",
+    "5447b5cf4bdc2d65278b4567",
+    "5448eb774bdc2d0a728b4567",
+    "5448f3a64bdc2d60728b456a"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 78 (Loot 188)",
+   "position": [
+    411.27,
+    1.947,
+    24.001
+   ],
+   "rotation": [
+    311.797,
+    290.225,
+    325.86
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 79 (Loot 189)",
+   "position": [
+    411.557,
+    1.626,
+    28.801
+   ],
+   "rotation": [
+    281.562,
+    349.169,
+    12.364
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 80 (Loot 19 (2))",
+   "position": [
+    342.495,
+    2.157,
+    -143.428
+   ],
+   "rotation": [
+    295.745,
+    37.822,
+    338.8
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568",
+    "5448f39d4bdc2d0a728b4568",
+    "5448f3a14bdc2d27728b4569",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 81 (Loot 19 (4))",
+   "position": [
+    342.195,
+    2.157,
+    -143.094
+   ],
+   "rotation": [
+    295.745,
+    37.822,
+    338.8
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448bc234bdc2d3c308b4569",
+    "550aa4bf4bdc2dd6348b456b",
+    "55818a304bdc2db5418b457d",
+    "55818a684bdc2ddd698b456d"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 82 (Loot 19 (6))",
+   "position": [
+    318.823,
+    2.388,
+    -183.254
+   ],
+   "rotation": [
+    295.745,
+    37.822,
+    338.8
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "550aa4bf4bdc2dd6348b456b",
+    "55818a104bdc2db9688b4569",
+    "55818a594bdc2db9688b456a"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 83 (Loot 19 (7))",
+   "position": [
+    316.964,
+    2.388,
+    -182.758
+   ],
+   "rotation": [
+    295.745,
+    37.822,
+    338.8
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448bc234bdc2d3c308b4569",
+    "55818a104bdc2db9688b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 84 (Loot 190)",
+   "position": [
+    388.124,
+    1.795,
+    10.713
+   ],
+   "rotation": [
+    19.808,
+    29.254,
+    93.91
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5447b5f14bdc2d61278b4567"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 85 (Loot 194)",
+   "position": [
+    434.13,
+    2.589,
+    -3.24
+   ],
+   "rotation": [
+    310.163,
+    294.626,
+    223.24
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448bc234bdc2d3c308b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 86 (Loot 197)",
+   "position": [
+    408.504,
+    1.159,
+    49.866
+   ],
+   "rotation": [
+    35.169,
+    262.442,
+    0.55
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f39d4bdc2d0a728b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 87 (Loot 202)",
+   "position": [
+    360.716,
+    2.059,
+    -10.999
+   ],
+   "rotation": [
+    348.379,
+    312.082,
+    172.888
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448bc234bdc2d3c308b4569",
+    "5448f3a14bdc2d27728b4569",
+    "5448f3a64bdc2d60728b456a"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 88 (Loot 204 (4))",
+   "position": [
+    343.491,
+    1.905,
+    -8.677
+   ],
+   "rotation": [
+    16.965,
+    59.335,
+    331.796
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 89 (Loot 208 (1))",
+   "position": [
+    -92.534,
+    1.275,
+    4.119
+   ],
+   "rotation": [
+    49.857,
+    54.208,
+    306.703
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 90 (Loot 208 (11))",
+   "position": [
+    480.947,
+    3.049,
+    -79.344
+   ],
+   "rotation": [
+    5.384,
+    260.983,
+    159.332
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f39d4bdc2d0a728b4568",
+    "5448f3a14bdc2d27728b4569",
+    "5448f3a64bdc2d60728b456a",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 91 (Loot 208 (12))",
+   "position": [
+    559.525,
+    2.076,
+    -84.949
+   ],
+   "rotation": [
+    288.882,
+    247.094,
+    284.015
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f39d4bdc2d0a728b4568",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 92 (Loot 208 (15))",
+   "position": [
+    171.669,
+    6.637,
+    179.771
+   ],
+   "rotation": [
+    52.165,
+    260.927,
+    98.868
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 93 (Loot 208 (18))",
+   "position": [
+    172.489,
+    6.516,
+    179.489
+   ],
+   "rotation": [
+    336.699,
+    279.816,
+    293.976
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 94 (Loot 208 (19))",
+   "position": [
+    174.937,
+    6.626,
+    179.459
+   ],
+   "rotation": [
+    7.907,
+    271.574,
+    253.182
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 95 (Loot 208 (23))",
+   "position": [
+    558.827,
+    2.615,
+    -89.286
+   ],
+   "rotation": [
+    288.882,
+    247.094,
+    284.015
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "57864bb7245977548b3b66c2"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 96 (Loot 208 (25))",
+   "position": [
+    558.404,
+    2.615,
+    -89.225
+   ],
+   "rotation": [
+    288.882,
+    247.094,
+    284.015
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "57864bb7245977548b3b66c2"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 97 (Loot 208 (3))",
+   "position": [
+    -7.19,
+    0.394,
+    -46.167
+   ],
+   "rotation": [
+    19.579,
+    320.389,
+    41.229
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 98 (Loot 208 (7))",
+   "position": [
+    479.297,
+    3.852,
+    -45.044
+   ],
+   "rotation": [
+    84.236,
+    293.248,
+    37.264
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3a14bdc2d27728b4569",
+    "5448f3a64bdc2d60728b456a"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 99 (Loot 21)",
+   "position": [
+    463.977,
+    3.763,
+    -63.069
+   ],
+   "rotation": [
+    20.552,
+    299.662,
+    186.903
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 100 (Loot 22)",
+   "position": [
+    17.873,
+    0.165,
+    -25.724
+   ],
+   "rotation": [
+    57.952,
+    156.292,
+    245.763
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5cb4bdc2deb348b4568",
+    "5448eb774bdc2d0a728b4567"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 101 (Loot 24)",
+   "position": [
+    566.015,
+    2.65,
+    -53.685
+   ],
+   "rotation": [
+    15.531,
+    101.749,
+    323.449
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 102 (Loot 25)",
+   "position": [
+    -202.397,
+    7.403,
+    -102.95
+   ],
+   "rotation": [
+    52.866,
+    174.932,
+    272.854
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 103 (Loot 26)",
+   "position": [
+    -202.236,
+    7.403,
+    -100.476
+   ],
+   "rotation": [
+    35.056,
+    270.549,
+    166.678
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569",
+    "57864a66245977548f04a81f"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 104 (Loot 27)",
+   "position": [
+    -201.397,
+    8.132,
+    -109.409
+   ],
+   "rotation": [
+    319.743,
+    85.041,
+    211.22
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448f3a14bdc2d27728b4569",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 105 (Loot 29)",
+   "position": [
+    361.89,
+    2.246,
+    -9.665
+   ],
+   "rotation": [
+    296.507,
+    82.628,
+    54.355
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864a66245977548f04a81f",
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 106 (Loot 30)",
+   "position": [
+    -201.184,
+    7.76,
+    -98.237
+   ],
+   "rotation": [
+    32.13,
+    69.862,
+    290.436
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 107 (Loot 32)",
+   "position": [
+    -201.574,
+    7.685,
+    -108.013
+   ],
+   "rotation": [
+    72.841,
+    16.452,
+    94.097
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568",
+    "5448f3a14bdc2d27728b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 108 (Loot 33)",
+   "position": [
+    -204.594,
+    7.797,
+    -104.493
+   ],
+   "rotation": [
+    279.102,
+    71.902,
+    189.372
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 109 (Loot 34)",
+   "position": [
+    -203.505,
+    7.986,
+    -104.537
+   ],
+   "rotation": [
+    306.245,
+    53.396,
+    57.012
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "57864a66245977548f04a81f",
+    "57864c322459775490116fbf"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 110 (Loot 36 (1))",
+   "position": [
+    519.486,
+    1.706,
+    -108.439
+   ],
+   "rotation": [
+    25.517,
+    134.092,
+    260.256
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "5448f3a14bdc2d27728b4569",
+    "5448f3a64bdc2d60728b456a",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 111 (Loot 36 (4))",
+   "position": [
+    487.338,
+    6.21,
+    -139.433
+   ],
+   "rotation": [
+    25.517,
+    134.092,
+    260.256
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 112 (Loot 38)",
+   "position": [
+    -202.437,
+    1.458,
+    -33.796
+   ],
+   "rotation": [
+    332.647,
+    130.249,
+    293.643
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "57864bb7245977548b3b66c2"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 113 (Loot 39)",
+   "position": [
+    222.653,
+    -0.202,
+    61.211
+   ],
+   "rotation": [
+    42.879,
+    173.015,
+    131.157
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "5448f3a14bdc2d27728b4569",
+    "57864a3d24597754843f8721",
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 114 (Loot 45)",
+   "position": [
+    -205.23,
+    1.347,
+    -146
+   ],
+   "rotation": [
+    338.136,
+    35.242,
+    155.16
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "57864bb7245977548b3b66c2",
+    "57864c322459775490116fbf"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 115 (Loot 46)",
+   "position": [
+    225.222,
+    -0.375,
+    58.463
+   ],
+   "rotation": [
+    11.73,
+    294.717,
+    191.964
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f39d4bdc2d0a728b4568",
+    "5448f3a14bdc2d27728b4569",
+    "5448f3a64bdc2d60728b456a",
+    "57864bb7245977548b3b66c2",
+    "57864c322459775490116fbf"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 116 (Loot 48)",
+   "position": [
+    -275.088,
+    1.825,
+    -155.939
+   ],
+   "rotation": [
+    331.506,
+    335.162,
+    316.89
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864c322459775490116fbf"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 117 (Loot 48 (1))",
+   "position": [
+    -275.321,
+    1.88,
+    -154.606
+   ],
+   "rotation": [
+    5.043,
+    246.562,
+    345.828
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 118 (Loot 49)",
+   "position": [
+    564.826,
+    1.83,
+    -51.358
+   ],
+   "rotation": [
+    28.977,
+    86.755,
+    201.944
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 119 (Loot 49 (1))",
+   "position": [
+    563.456,
+    2.528,
+    -49.408
+   ],
+   "rotation": [
+    28.977,
+    86.755,
+    201.944
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 120 (Loot 49 (2))",
+   "position": [
+    563.942,
+    2.528,
+    -49.351
+   ],
+   "rotation": [
+    28.977,
+    86.755,
+    201.944
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5cb4bdc2deb348b4568",
+    "5448eb774bdc2d0a728b4567"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 121 (Loot 49 (4))",
+   "position": [
+    573.405,
+    1.644,
+    -52.692
+   ],
+   "rotation": [
+    28.977,
+    86.755,
+    201.944
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448bc234bdc2d3c308b4569",
+    "55818a104bdc2db9688b4569",
+    "55818a304bdc2db5418b457d",
+    "55818a594bdc2db9688b456a"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 122 (Loot 49 (5))",
+   "position": [
+    572.908,
+    1.644,
+    -52.758
+   ],
+   "rotation": [
+    28.977,
+    86.755,
+    201.944
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448bc234bdc2d3c308b4569",
+    "55818a104bdc2db9688b4569",
+    "55818a304bdc2db5418b457d"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 123 (Loot 50)",
+   "position": [
+    -315.572,
+    1.869,
+    -163.529
+   ],
+   "rotation": [
+    359.603,
+    332.833,
+    79.209
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 124 (Loot 52)",
+   "position": [
+    318.868,
+    -0.486,
+    12.94
+   ],
+   "rotation": [
+    313.633,
+    83.309,
+    54.16
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864c322459775490116fbf"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 125 (Loot 55)",
+   "position": [
+    -291.881,
+    2.094,
+    -140.159
+   ],
+   "rotation": [
+    359.024,
+    317.603,
+    86.429
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 126 (Loot 55 (1))",
+   "position": [
+    -294.571,
+    1.607,
+    -143.27
+   ],
+   "rotation": [
+    272.891,
+    309.084,
+    157.923
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3a64bdc2d60728b456a"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 127 (Loot 55 (2))",
+   "position": [
+    218.485,
+    -0.227,
+    59.367
+   ],
+   "rotation": [
+    40.39,
+    90.004,
+    149.194
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f39d4bdc2d0a728b4568",
+    "5448f3a64bdc2d60728b456a"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 128 (Loot 56)",
+   "position": [
+    225.984,
+    3.89,
+    147.454
+   ],
+   "rotation": [
+    324.34,
+    244.865,
+    19.142
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 129 (Loot 58)",
+   "position": [
+    213.188,
+    -0.089,
+    177.532
+   ],
+   "rotation": [
+    320.961,
+    89.415,
+    258.296
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 130 (Loot 59)",
+   "position": [
+    -293.6,
+    1.607,
+    -171.419
+   ],
+   "rotation": [
+    288.09,
+    196.36,
+    66.033
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 131 (Loot 60)",
+   "position": [
+    -292.622,
+    2.152,
+    -171.475
+   ],
+   "rotation": [
+    70.175,
+    126.62,
+    270.368
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864a66245977548f04a81f",
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 132 (Loot 62)",
+   "position": [
+    -291.615,
+    1.111,
+    -171.92
+   ],
+   "rotation": [
+    332.494,
+    334.167,
+    180.006
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864bb7245977548b3b66c2"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 133 (Loot 65)",
+   "position": [
+    393.96,
+    1.177,
+    21
+   ],
+   "rotation": [
+    2.35,
+    154.678,
+    280.537
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "57864a66245977548f04a81f",
+    "57864c322459775490116fbf"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 134 (Loot 67)",
+   "position": [
+    -299.81,
+    1.642,
+    -111.797
+   ],
+   "rotation": [
+    324.854,
+    242.952,
+    88.173
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "57864c322459775490116fbf",
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 135 (Loot 68)",
+   "position": [
+    -300.101,
+    1.642,
+    -109.767
+   ],
+   "rotation": [
+    73.971,
+    260.144,
+    146.741
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 136 (Loot 69)",
+   "position": [
+    -303.449,
+    2.179,
+    -108.984
+   ],
+   "rotation": [
+    12.853,
+    321.203,
+    39.194
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864a66245977548f04a81f",
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 137 (Loot 70)",
+   "position": [
+    235.31,
+    3.65,
+    152.908
+   ],
+   "rotation": [
+    349.099,
+    261.11,
+    25.296
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568",
+    "57864a66245977548f04a81f",
+    "57864bb7245977548b3b66c2"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 138 (Loot 71)",
+   "position": [
+    -303.198,
+    1.816,
+    -109.025
+   ],
+   "rotation": [
+    42.825,
+    270.182,
+    276.438
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 139 (Loot 72)",
+   "position": [
+    233.267,
+    3.914,
+    130.798
+   ],
+   "rotation": [
+    19.518,
+    283.549,
+    131.1
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864a66245977548f04a81f"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 140 (Loot 73)",
+   "position": [
+    26.19,
+    -0.226,
+    117.368
+   ],
+   "rotation": [
+    71.141,
+    39.291,
+    174.053
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448bc234bdc2d3c308b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 141 (Loot 75)",
+   "position": [
+    487.796,
+    5.967,
+    -139.76
+   ],
+   "rotation": [
+    74.932,
+    140.394,
+    221.779
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448bc234bdc2d3c308b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 142 (Loot 76)",
+   "position": [
+    188.086,
+    0.248,
+    131.709
+   ],
+   "rotation": [
+    359.424,
+    275.925,
+    51.732
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f39d4bdc2d0a728b4568",
+    "5448f3a64bdc2d60728b456a"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 143 (Loot 79)",
+   "position": [
+    -202.343,
+    7.507,
+    -108.203
+   ],
+   "rotation": [
+    314.09,
+    298.104,
+    126.361
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864a66245977548f04a81f",
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 144 (Loot 81)",
+   "position": [
+    318.358,
+    2.402,
+    -182.352
+   ],
+   "rotation": [
+    68.328,
+    111.159,
+    224.96
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5cb4bdc2deb348b4568",
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 145 (Loot 82)",
+   "position": [
+    -154.675,
+    2.771,
+    -8.231
+   ],
+   "rotation": [
+    330.506,
+    224.531,
+    275.776
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 146 (Loot 84)",
+   "position": [
+    556.708,
+    2.594,
+    -108.777
+   ],
+   "rotation": [
+    353.636,
+    285.39,
+    48.223
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569",
+    "5448f3a64bdc2d60728b456a",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 147 (Loot 84 (1))",
+   "position": [
+    556.708,
+    1.588,
+    -108.777
+   ],
+   "rotation": [
+    353.636,
+    285.39,
+    48.223
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5e94bdc2df1348b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 148 (Loot 85)",
+   "position": [
+    -106.754,
+    0.743,
+    12.741
+   ],
+   "rotation": [
+    0.345,
+    176.169,
+    309.944
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3a14bdc2d27728b4569",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 149 (Loot 86)",
+   "position": [
+    -103.886,
+    1.089,
+    11.639
+   ],
+   "rotation": [
+    53.626,
+    76.043,
+    279.561
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 150 (Loot 87)",
+   "position": [
+    -103.769,
+    1.089,
+    11.019
+   ],
+   "rotation": [
+    53.069,
+    97.884,
+    58.415
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 151 (Loot 88)",
+   "position": [
+    235.714,
+    3.931,
+    133.357
+   ],
+   "rotation": [
+    56.567,
+    35.47,
+    284.843
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 152 (Loot 91)",
+   "position": [
+    -67.027,
+    1.089,
+    1.607
+   ],
+   "rotation": [
+    42.477,
+    75.135,
+    314.019
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864a3d24597754843f8721"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 153 (Loot 92)",
+   "position": [
+    235.586,
+    0.61,
+    151.738
+   ],
+   "rotation": [
+    317.728,
+    20.436,
+    53.991
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 154 (Loot 97)",
+   "position": [
+    235.857,
+    0.661,
+    136.963
+   ],
+   "rotation": [
+    318.693,
+    161.654,
+    130.724
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 155 (Loot food)",
+   "position": [
+    110.457,
+    -2.53,
+    166.268
+   ],
+   "rotation": [
+    350.443,
+    118.392,
+    69.469
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 156 (Loot food (1))",
+   "position": [
+    110.608,
+    -2.53,
+    166.947
+   ],
+   "rotation": [
+    287.465,
+    172.783,
+    339.661
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 157 (Loot meds (1))",
+   "position": [
+    110.246,
+    -2.689,
+    163.657
+   ],
+   "rotation": [
+    41.313,
+    266.214,
+    155.612
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3a64bdc2d60728b456a",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 158 (Under the table)",
+   "position": [
+    219.359,
+    0.056,
+    59.711
+   ],
+   "rotation": [
+    32.975,
+    179.504,
+    111.023
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448bc234bdc2d3c308b4569",
+    "55818b224bdc2dde698b456f"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 159 (Loot 04)",
+   "position": [
+    462.907,
+    2.889,
+    -64.573
+   ],
+   "rotation": [
+    293.843,
+    141.123,
+    332.342
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 160 (Loot 05)",
+   "position": [
+    462.971,
+    3.347,
+    -64.224
+   ],
+   "rotation": [
+    30.807,
+    277.866,
+    79.701
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 161 (Loot 08)",
+   "position": [
+    201.3,
+    1.338,
+    10.264
+   ],
+   "rotation": [
+    17.387,
+    202.194,
+    250.089
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 162 (Loot 102)",
+   "position": [
+    12.494,
+    -0.662,
+    39.702
+   ],
+   "rotation": [
+    32.623,
+    152.095,
+    2.803
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 163 (Loot 109)",
+   "position": [
+    464.054,
+    3.293,
+    -63.062
+   ],
+   "rotation": [
+    26.105,
+    294.402,
+    244.705
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 164 (Loot 112)",
+   "position": [
+    156.189,
+    0.287,
+    38.77
+   ],
+   "rotation": [
+    40.056,
+    158.583,
+    79.16
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 165 (Loot 113)",
+   "position": [
+    564.007,
+    1.586,
+    -54.433
+   ],
+   "rotation": [
+    18.439,
+    32.637,
+    96.269
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3a64bdc2d60728b456a",
+    "55818af64bdc2d5b648b4570",
+    "55818b164bdc2ddc698b456c"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 166 (Loot 12)",
+   "position": [
+    387.2,
+    1.58,
+    -82.85
+   ],
+   "rotation": [
+    62.626,
+    108.641,
+    75.981
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864a3d24597754843f8721"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 167 (Loot 12 (2))",
+   "position": [
+    384.77,
+    2.584,
+    -110.205
+   ],
+   "rotation": [
+    62.626,
+    108.641,
+    75.981
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be6564bdc2df4348b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 168 (Loot 127)",
+   "position": [
+    224.503,
+    0.915,
+    144.637
+   ],
+   "rotation": [
+    1.726,
+    77.834,
+    281.56
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 169 (Loot 129)",
+   "position": [
+    170.589,
+    6.769,
+    157.889
+   ],
+   "rotation": [
+    285.777,
+    310.45,
+    299.339
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "5448f3a14bdc2d27728b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 170 (Loot 130)",
+   "position": [
+    171.123,
+    6.881,
+    173.903
+   ],
+   "rotation": [
+    44.581,
+    304.037,
+    56.245
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 171 (Loot 131)",
+   "position": [
+    175.402,
+    3.637,
+    185.614
+   ],
+   "rotation": [
+    282.546,
+    290.236,
+    116.225
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 172 (Loot 133)",
+   "position": [
+    179.201,
+    0.99,
+    151.543
+   ],
+   "rotation": [
+    58.572,
+    22.042,
+    322.479
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 173 (Loot 137 (10))",
+   "position": [
+    194.451,
+    3.886,
+    171.635
+   ],
+   "rotation": [
+    28.734,
+    83.938,
+    169.132
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 174 (Loot 137 (3))",
+   "position": [
+    185.016,
+    4.193,
+    171.944
+   ],
+   "rotation": [
+    7.958,
+    139.159,
+    154.476
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f39d4bdc2d0a728b4568",
+    "5448f3a14bdc2d27728b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 175 (Loot 137 (8))",
+   "position": [
+    194.093,
+    3.886,
+    170.446
+   ],
+   "rotation": [
+    35.594,
+    267.349,
+    279.955
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 176 (Loot 138 (1))",
+   "position": [
+    190.805,
+    3.085,
+    169.411
+   ],
+   "rotation": [
+    285.217,
+    32.31,
+    62.235
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5447b5f14bdc2d61278b4567"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 177 (Loot 138 (2))",
+   "position": [
+    190.375,
+    3.085,
+    169.532
+   ],
+   "rotation": [
+    330.798,
+    83.145,
+    87.457
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448bc234bdc2d3c308b4569",
+    "55818a104bdc2db9688b4569",
+    "55818a304bdc2db5418b457d",
+    "55818a594bdc2db9688b456a",
+    "55818a684bdc2ddd698b456d"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 178 (Loot 139)",
+   "position": [
+    228.712,
+    0.536,
+    150.546
+   ],
+   "rotation": [
+    302.18,
+    243.594,
+    25.652
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 179 (Loot 140 (8))",
+   "position": [
+    181.766,
+    6.541,
+    173.429
+   ],
+   "rotation": [
+    8.572,
+    102.886,
+    224.696
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5447b5cf4bdc2d65278b4567"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 180 (Loot 15)",
+   "position": [
+    219.376,
+    0.613,
+    59.888
+   ],
+   "rotation": [
+    320.989,
+    189.839,
+    313.409
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 181 (Loot 152)",
+   "position": [
+    224.287,
+    0.031,
+    133.508
+   ],
+   "rotation": [
+    351.483,
+    255.598,
+    206.512
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 182 (Loot 155)",
+   "position": [
+    203.024,
+    0.234,
+    169.814
+   ],
+   "rotation": [
+    352.752,
+    49.164,
+    269.229
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3a14bdc2d27728b4569",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 183 (Loot 158 (17))",
+   "position": [
+    564.96,
+    2.057,
+    -90.129
+   ],
+   "rotation": [
+    19.302,
+    177.667,
+    201.358
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 184 (Loot 158 (2))",
+   "position": [
+    564.425,
+    2.579,
+    -90.089
+   ],
+   "rotation": [
+    19.302,
+    177.667,
+    201.358
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f39d4bdc2d0a728b4568",
+    "5448f3a14bdc2d27728b4569",
+    "5448f3a64bdc2d60728b456a"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 185 (Loot 158 (27))",
+   "position": [
+    169.092,
+    6.693,
+    158.146
+   ],
+   "rotation": [
+    346.121,
+    298.685,
+    41.072
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 186 (Loot 158 (32))",
+   "position": [
+    180.061,
+    6.83,
+    150.208
+   ],
+   "rotation": [
+    330.645,
+    163.921,
+    247.203
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 187 (Loot 168)",
+   "position": [
+    417.064,
+    2.036,
+    40.06
+   ],
+   "rotation": [
+    340.986,
+    132.986,
+    282.8
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 188 (Loot 17)",
+   "position": [
+    -200.47,
+    2.205,
+    -97.264
+   ],
+   "rotation": [
+    46.465,
+    61.812,
+    118.559
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864c322459775490116fbf"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 189 (Loot 170)",
+   "position": [
+    417.183,
+    1.752,
+    40.395
+   ],
+   "rotation": [
+    341.605,
+    7.37,
+    234.298
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569",
+    "5448f3a14bdc2d27728b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 190 (Loot 174)",
+   "position": [
+    417.426,
+    1.566,
+    39.913
+   ],
+   "rotation": [
+    19.508,
+    21.177,
+    97.435
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 191 (Loot 175)",
+   "position": [
+    417.549,
+    1.566,
+    26.93
+   ],
+   "rotation": [
+    338.895,
+    140.564,
+    1.479
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 192 (Loot 18)",
+   "position": [
+    -200.47,
+    2.205,
+    -96.265
+   ],
+   "rotation": [
+    1.044,
+    255.875,
+    235.189
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864bb7245977548b3b66c2"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 193 (Loot 181)",
+   "position": [
+    413.083,
+    2.494,
+    31.84
+   ],
+   "rotation": [
+    42.924,
+    46.615,
+    207.83
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "57864a66245977548f04a81f",
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 194 (Loot 182)",
+   "position": [
+    415.822,
+    1.594,
+    27.856
+   ],
+   "rotation": [
+    75.59,
+    144.957,
+    101.119
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 195 (Loot 184)",
+   "position": [
+    411.082,
+    1.86,
+    38.553
+   ],
+   "rotation": [
+    311.373,
+    223.09,
+    224.371
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3a14bdc2d27728b4569",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 196 (Loot 186)",
+   "position": [
+    413.141,
+    2.054,
+    40.966
+   ],
+   "rotation": [
+    273.688,
+    273.318,
+    71.494
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864a66245977548f04a81f"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 197 (Loot 19)",
+   "position": [
+    342.14,
+    2.157,
+    -143.423
+   ],
+   "rotation": [
+    295.745,
+    37.822,
+    338.8
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 198 (Loot 19 (3))",
+   "position": [
+    342.77,
+    2.157,
+    -143.719
+   ],
+   "rotation": [
+    295.745,
+    37.822,
+    338.8
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "55818a594bdc2db9688b456a"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 199 (Loot 191)",
+   "position": [
+    387.803,
+    1.73,
+    10.359
+   ],
+   "rotation": [
+    87.925,
+    111.121,
+    30.039
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5cb4bdc2deb348b4568",
+    "5448bc234bdc2d3c308b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 200 (Loot 198)",
+   "position": [
+    405.862,
+    1.212,
+    47.254
+   ],
+   "rotation": [
+    40.342,
+    72.013,
+    244.747
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 201 (Loot 20)",
+   "position": [
+    560.898,
+    2.056,
+    -83.317
+   ],
+   "rotation": [
+    302.225,
+    97.991,
+    290.577
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 202 (Loot 203)",
+   "position": [
+    360.176,
+    1.514,
+    -14.396
+   ],
+   "rotation": [
+    288.808,
+    104.425,
+    264.952
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be6564bdc2df4348b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 203 (Loot 204 (5))",
+   "position": [
+    351.144,
+    1.905,
+    -9.846
+   ],
+   "rotation": [
+    16.965,
+    59.335,
+    331.796
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 204 (Loot 208)",
+   "position": [
+    -78.33,
+    0.743,
+    13.583
+   ],
+   "rotation": [
+    298.949,
+    318.195,
+    31.013
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 205 (Loot 208 (10))",
+   "position": [
+    481.759,
+    3.049,
+    -78.903
+   ],
+   "rotation": [
+    1.029,
+    255.337,
+    154.91
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3a14bdc2d27728b4569",
+    "5448f3a64bdc2d60728b456a",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 206 (Loot 208 (14))",
+   "position": [
+    564.294,
+    2.458,
+    -82.973
+   ],
+   "rotation": [
+    308.756,
+    263.746,
+    41.529
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5cb4bdc2deb348b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 207 (Loot 208 (17))",
+   "position": [
+    171.853,
+    6.82,
+    179.952
+   ],
+   "rotation": [
+    32.027,
+    59.051,
+    166.785
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 208 (Loot 208 (20))",
+   "position": [
+    558.491,
+    2.063,
+    -89.194
+   ],
+   "rotation": [
+    288.882,
+    247.094,
+    284.015
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3a14bdc2d27728b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 209 (Loot 208 (22))",
+   "position": [
+    558.827,
+    2.063,
+    -89.286
+   ],
+   "rotation": [
+    288.882,
+    247.094,
+    284.015
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be6564bdc2df4348b4568",
+    "5448f39d4bdc2d0a728b4568",
+    "5448f3a14bdc2d27728b4569",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 210 (Loot 208 (5))",
+   "position": [
+    -91.651,
+    1.275,
+    3.834
+   ],
+   "rotation": [
+    337.686,
+    230.028,
+    96.045
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 211 (Loot 208 (8))",
+   "position": [
+    480.566,
+    3.54,
+    -78.205
+   ],
+   "rotation": [
+    337.342,
+    31.151,
+    86.334
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3a64bdc2d60728b456a",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 212 (Loot 28)",
+   "position": [
+    -202.575,
+    7.843,
+    -104.594
+   ],
+   "rotation": [
+    359.852,
+    170.016,
+    71.999
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 213 (Loot 43)",
+   "position": [
+    463.604,
+    3.323,
+    -62.985
+   ],
+   "rotation": [
+    294.264,
+    204.213,
+    38.416
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864bb7245977548b3b66c2",
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 214 (Loot 49 (3))",
+   "position": [
+    573.465,
+    2.091,
+    -52.712
+   ],
+   "rotation": [
+    28.977,
+    86.755,
+    201.944
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "55818a304bdc2db5418b457d",
+    "55818a594bdc2db9688b456a",
+    "55818b224bdc2dde698b456f"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 215 (Loot 51)",
+   "position": [
+    -315.737,
+    1.758,
+    -164.118
+   ],
+   "rotation": [
+    17.538,
+    63.066,
+    153.014
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3a14bdc2d27728b4569",
+    "5448f3a64bdc2d60728b456a"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 216 (Loot 53)",
+   "position": [
+    562.491,
+    2.439,
+    -56.381
+   ],
+   "rotation": [
+    351.348,
+    93.046,
+    96.536
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "55818a684bdc2ddd698b456d",
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 217 (Loot 57)",
+   "position": [
+    225.107,
+    3.133,
+    132.587
+   ],
+   "rotation": [
+    65.549,
+    21.206,
+    273.478
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "5448f3ac4bdc2dce718b4569",
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 218 (Loot 61)",
+   "position": [
+    -291.479,
+    2.152,
+    -171.475
+   ],
+   "rotation": [
+    296.568,
+    316.8,
+    283.941
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864bb7245977548b3b66c2"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 219 (Loot 63)",
+   "position": [
+    -292.109,
+    1.607,
+    -171.475
+   ],
+   "rotation": [
+    51.577,
+    46.691,
+    232.11
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 220 (Loot 64)",
+   "position": [
+    -310.89,
+    1.177,
+    -134.444
+   ],
+   "rotation": [
+    333.748,
+    168.232,
+    17.633
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 221 (Loot 66)",
+   "position": [
+    -311.36,
+    1.177,
+    -134.736
+   ],
+   "rotation": [
+    307.648,
+    226.827,
+    198.727
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 222 (Loot 74)",
+   "position": [
+    318.206,
+    2.197,
+    -185.844
+   ],
+   "rotation": [
+    2.914,
+    64.273,
+    342.935
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448bc234bdc2d3c308b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 223 (Loot 77)",
+   "position": [
+    318.473,
+    1.97,
+    -165.875
+   ],
+   "rotation": [
+    58.431,
+    190.86,
+    88.884
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be6564bdc2df4348b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 224 (Loot 89)",
+   "position": [
+    398.871,
+    1.727,
+    -85.095
+   ],
+   "rotation": [
+    301.111,
+    193.117,
+    26.664
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568",
+    "5448f3a14bdc2d27728b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 225 (Loot 90)",
+   "position": [
+    225.249,
+    0.655,
+    136.969
+   ],
+   "rotation": [
+    69.953,
+    342.306,
+    78.853
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 226 (Loot 93)",
+   "position": [
+    563.157,
+    2.512,
+    -53.947
+   ],
+   "rotation": [
+    7.466,
+    46.496,
+    326.897
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 227 (Loot 98)",
+   "position": [
+    229.178,
+    0.354,
+    163.216
+   ],
+   "rotation": [
+    1.783,
+    326.914,
+    182.402
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 228 (Loot 99)",
+   "position": [
+    11.548,
+    -0.006,
+    40.072
+   ],
+   "rotation": [
+    39.479,
+    139.878,
+    298.996
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 229 (Loot money)",
+   "position": [
+    -201.095,
+    7.455,
+    -101.204
+   ],
+   "rotation": [
+    321.155,
+    294.481,
+    60.23
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 230 (Loot money (1))",
+   "position": [
+    -201.722,
+    7.455,
+    -101.403
+   ],
+   "rotation": [
+    358.337,
+    132.904,
+    116.918
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 231 (Under the pipe)",
+   "position": [
+    281.4,
+    -1.43,
+    31.1
+   ],
+   "rotation": [
+    55.836,
+    269.195,
+    152.057
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be6564bdc2df4348b4568",
+    "5448e8d04bdc2ddf718b4569",
+    "55818a104bdc2db9688b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 232 (Loot 01)",
+   "position": [
+    569.072,
+    2.065,
+    -88.996
+   ],
+   "rotation": [
+    17.19,
+    276.329,
+    110.554
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3a64bdc2d60728b456a",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 233 (Loot 02)",
+   "position": [
+    460.666,
+    3.268,
+    -73.016
+   ],
+   "rotation": [
+    309.562,
+    265.827,
+    247.826
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 234 (Loot 103)",
+   "position": [
+    418.704,
+    2.296,
+    39.023
+   ],
+   "rotation": [
+    312.899,
+    80.727,
+    196.546
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5cb4bdc2deb348b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 235 (Loot 105)",
+   "position": [
+    224.1,
+    0.965,
+    151.081
+   ],
+   "rotation": [
+    306.116,
+    294.126,
+    350.646
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 236 (Loot 108)",
+   "position": [
+    227.748,
+    0.96,
+    159.876
+   ],
+   "rotation": [
+    73.041,
+    156.958,
+    209.378
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 237 (Loot 116)",
+   "position": [
+    225.037,
+    3.232,
+    139.503
+   ],
+   "rotation": [
+    275.255,
+    6.838,
+    347.543
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3a14bdc2d27728b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 238 (Loot 12 (9))",
+   "position": [
+    382.135,
+    2.492,
+    -109.88
+   ],
+   "rotation": [
+    62.626,
+    108.641,
+    75.981
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 239 (Loot 120)",
+   "position": [
+    226.309,
+    0.74,
+    149.457
+   ],
+   "rotation": [
+    38.372,
+    310.092,
+    319.149
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 240 (Loot 123)",
+   "position": [
+    174.089,
+    -0.358,
+    128.675
+   ],
+   "rotation": [
+    17.477,
+    147.439,
+    75.695
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 241 (Loot 134)",
+   "position": [
+    222.419,
+    3.912,
+    140.791
+   ],
+   "rotation": [
+    337.258,
+    263.196,
+    317.112
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864a3d24597754843f8721"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 242 (Loot 135 (4))",
+   "position": [
+    183.15,
+    6.081,
+    182.521
+   ],
+   "rotation": [
+    84.878,
+    346.509,
+    145.296
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 243 (Loot 135 (5))",
+   "position": [
+    182.555,
+    6.081,
+    182.809
+   ],
+   "rotation": [
+    307.587,
+    236.957,
+    353.289
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 244 (Loot 141)",
+   "position": [
+    489.093,
+    1.413,
+    4.66
+   ],
+   "rotation": [
+    291.106,
+    285.674,
+    243.219
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864bb7245977548b3b66c2",
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 245 (Loot 142)",
+   "position": [
+    567.322,
+    1.66,
+    -55.055
+   ],
+   "rotation": [
+    334.347,
+    330.56,
+    327.087
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "57864a66245977548f04a81f",
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 246 (Loot 145)",
+   "position": [
+    180.172,
+    1.038,
+    182.54
+   ],
+   "rotation": [
+    352.783,
+    266.014,
+    115.827
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 247 (Loot 154)",
+   "position": [
+    236.464,
+    3.246,
+    156.692
+   ],
+   "rotation": [
+    336.571,
+    28.375,
+    22.606
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448bc234bdc2d3c308b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 248 (Loot 158 (21))",
+   "position": [
+    564.917,
+    2.59,
+    -90.101
+   ],
+   "rotation": [
+    19.302,
+    177.667,
+    201.358
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448bc234bdc2d3c308b4569",
+    "555ef6e44bdc2de9068b457e",
+    "55818a304bdc2db5418b457d"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 249 (Loot 158 (24))",
+   "position": [
+    224.01,
+    3.558,
+    152.376
+   ],
+   "rotation": [
+    355.089,
+    227.063,
+    25.729
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 250 (Loot 158 (33))",
+   "position": [
+    565.434,
+    2.081,
+    -90.22
+   ],
+   "rotation": [
+    19.302,
+    177.667,
+    201.358
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "55818a104bdc2db9688b4569",
+    "55818a304bdc2db5418b457d"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 251 (Loot 158 (7))",
+   "position": [
+    382.916,
+    1.989,
+    -109.958
+   ],
+   "rotation": [
+    41.746,
+    108.541,
+    33.644
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448bc234bdc2d3c308b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 252 (Loot 158 (8))",
+   "position": [
+    186.449,
+    3.991,
+    178.025
+   ],
+   "rotation": [
+    295.436,
+    271.068,
+    123.845
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448bc234bdc2d3c308b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 253 (Loot 161)",
+   "position": [
+    247.582,
+    0.34,
+    55.094
+   ],
+   "rotation": [
+    39.351,
+    95.002,
+    172.973
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864c322459775490116fbf"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 254 (Loot 163)",
+   "position": [
+    268.44,
+    -0.148,
+    19.56
+   ],
+   "rotation": [
+    34.359,
+    177.272,
+    182.779
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "57864a3d24597754843f8721"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 255 (Loot 164)",
+   "position": [
+    408.776,
+    1.971,
+    21.163
+   ],
+   "rotation": [
+    71.915,
+    207.714,
+    287.143
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3a64bdc2d60728b456a",
+    "57864a66245977548f04a81f"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 256 (Loot 19 (5))",
+   "position": [
+    318.679,
+    2.388,
+    -183.602
+   ],
+   "rotation": [
+    295.745,
+    37.822,
+    338.8
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "55818a304bdc2db5418b457d",
+    "55818a684bdc2ddd698b456d"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 257 (Loot 193)",
+   "position": [
+    435.43,
+    1.12,
+    -2.1
+   ],
+   "rotation": [
+    279.939,
+    82.947,
+    180.866
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448bc234bdc2d3c308b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 258 (Loot 195)",
+   "position": [
+    408.444,
+    1.804,
+    49.062
+   ],
+   "rotation": [
+    62.865,
+    244.149,
+    47.82
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 259 (Loot 196)",
+   "position": [
+    407.891,
+    1.72,
+    49.332
+   ],
+   "rotation": [
+    300.0,
+    226.826,
+    36.99
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 260 (Loot 204)",
+   "position": [
+    347.538,
+    1.696,
+    -9.248
+   ],
+   "rotation": [
+    16.965,
+    59.335,
+    331.796
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "57864a66245977548f04a81f"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 261 (Loot 206)",
+   "position": [
+    16.28,
+    -0.03,
+    -3.48
+   ],
+   "rotation": [
+    320.783,
+    248.978,
+    39.213
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448bc234bdc2d3c308b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 262 (Loot 208 (4))",
+   "position": [
+    -6.751,
+    0.394,
+    -46.342
+   ],
+   "rotation": [
+    314.898,
+    271.152,
+    335.553
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 263 (Loot 208 (9))",
+   "position": [
+    481.088,
+    3.54,
+    -77.862
+   ],
+   "rotation": [
+    64.515,
+    199.728,
+    294.316
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f39d4bdc2d0a728b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 264 (Loot 23)",
+   "position": [
+    202.292,
+    1.489,
+    11.09
+   ],
+   "rotation": [
+    343.348,
+    204.584,
+    277.319
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 265 (Loot 31)",
+   "position": [
+    -201.236,
+    7.409,
+    -101.606
+   ],
+   "rotation": [
+    52.337,
+    292.785,
+    179.734
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 266 (Loot 36)",
+   "position": [
+    519.523,
+    1.706,
+    -108.833
+   ],
+   "rotation": [
+    25.517,
+    134.092,
+    260.256
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "5448f3a14bdc2d27728b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 267 (Loot 36 (5))",
+   "position": [
+    488.929,
+    6.21,
+    -139.129
+   ],
+   "rotation": [
+    25.517,
+    134.092,
+    260.256
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567",
+    "5448f3a14bdc2d27728b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 268 (Loot 40)",
+   "position": [
+    563.141,
+    2.376,
+    -109.995
+   ],
+   "rotation": [
+    10.834,
+    278.03,
+    353.772
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 269 (Loot 44)",
+   "position": [
+    223.57,
+    3.943,
+    146.887
+   ],
+   "rotation": [
+    24.416,
+    85.782,
+    219.986
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 270 (Loot 54)",
+   "position": [
+    404.323,
+    2.194,
+    -86.057
+   ],
+   "rotation": [
+    29.894,
+    35.995,
+    29.846
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3a14bdc2d27728b4569",
+    "5448f3a64bdc2d60728b456a"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 271 (Loot 56 (1))",
+   "position": [
+    -267.983,
+    1.607,
+    -177.558
+   ],
+   "rotation": [
+    300.68,
+    206.402,
+    249.351
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "57864bb7245977548b3b66c2"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 272 (Loot 83)",
+   "position": [
+    235.318,
+    3.249,
+    159.41
+   ],
+   "rotation": [
+    45.177,
+    136.437,
+    95.805
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 273 (Loot 94)",
+   "position": [
+    318.756,
+    2.405,
+    -183.921
+   ],
+   "rotation": [
+    71.672,
+    194.282,
+    359.361
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 274 (Loot 95)",
+   "position": [
+    224.92,
+    3.847,
+    143.361
+   ],
+   "rotation": [
+    14.659,
+    38.618,
+    30.201
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 275 (Loot key)",
+   "position": [
+    182.316,
+    0.825,
+    156.619
+   ],
+   "rotation": [
+    349.315,
+    70.317,
+    66.647
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5e94bdc2df1348b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 276 (Loot meds)",
+   "position": [
+    110.721,
+    -2.689,
+    163.842
+   ],
+   "rotation": [
+    33.073,
+    92.396,
+    157.163
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3a64bdc2d60728b456a",
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 277 (Loot 101)",
+   "position": [
+    11.872,
+    -0.662,
+    38.569
+   ],
+   "rotation": [
+    305.414,
+    69.233,
+    6.752
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 278 (Loot 13)",
+   "position": [
+    556.678,
+    2.119,
+    -108.646
+   ],
+   "rotation": [
+    326.05,
+    104.136,
+    56.975
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 279 (Loot 140 (3))",
+   "position": [
+    183.457,
+    6.924,
+    174.992
+   ],
+   "rotation": [
+    342.319,
+    100.139,
+    114.683
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 280 (Loot 153)",
+   "position": [
+    236.943,
+    3.273,
+    156.582
+   ],
+   "rotation": [
+    299.148,
+    65.837,
+    231.964
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 281 (Loot 178)",
+   "position": [
+    418.144,
+    1.899,
+    32.824
+   ],
+   "rotation": [
+    327.18,
+    18.531,
+    83.677
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 282 (Loot 35)",
+   "position": [
+    -204.139,
+    7.79,
+    -109.441
+   ],
+   "rotation": [
+    339.043,
+    73.279,
+    134.123
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 283 (Loot 37)",
+   "position": [
+    -202.787,
+    1.424,
+    -33.12
+   ],
+   "rotation": [
+    336.653,
+    171.392,
+    28.669
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "57864c322459775490116fbf"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 284 (Loot 40 (1))",
+   "position": [
+    564.569,
+    2.376,
+    -110.121
+   ],
+   "rotation": [
+    10.834,
+    278.03,
+    353.772
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448eb774bdc2d0a728b4567"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 285 (Loot 42)",
+   "position": [
+    251.026,
+    1.042,
+    49.487
+   ],
+   "rotation": [
+    6.642,
+    231.872,
+    234.148
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 286 (Loot 78)",
+   "position": [
+    -203.192,
+    7.507,
+    -105.578
+   ],
+   "rotation": [
+    303.819,
+    277.607,
+    277.715
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 287 (Cigarettes)",
+   "position": [
+    -184.72,
+    2.756,
+    -184.975
+   ],
+   "rotation": [
+    312.7,
+    281.077,
+    304.64
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 288 (Loot 111)",
+   "position": [
+    153.355,
+    0.815,
+    38.073
+   ],
+   "rotation": [
+    329.966,
+    105.501,
+    39.309
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 289 (Loot 117)",
+   "position": [
+    228.594,
+    3.919,
+    165.976
+   ],
+   "rotation": [
+    8.253,
+    243.432,
+    100.944
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 290 (Loot 131 (1))",
+   "position": [
+    223.621,
+    0.917,
+    140.582
+   ],
+   "rotation": [
+    338.37,
+    338.5,
+    92.775
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448bc234bdc2d3c308b4569",
+    "55818a594bdc2db9688b456a"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 291 (Loot 137 (6))",
+   "position": [
+    193.144,
+    3.064,
+    172.983
+   ],
+   "rotation": [
+    340.83,
+    327.42,
+    83.185
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 292 (Loot 143)",
+   "position": [
+    176.019,
+    0.902,
+    185.746
+   ],
+   "rotation": [
+    293.951,
+    90.925,
+    80.517
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f39d4bdc2d0a728b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 293 (Loot 158 (10))",
+   "position": [
+    181.523,
+    3.531,
+    184.304
+   ],
+   "rotation": [
+    25.751,
+    240.678,
+    79.991
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569",
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 294 (Loot 158 (12))",
+   "position": [
+    172.295,
+    3.721,
+    182.429
+   ],
+   "rotation": [
+    20.308,
+    269.537,
+    124.984
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 295 (Loot 158 (16))",
+   "position": [
+    563.906,
+    2.057,
+    -89.996
+   ],
+   "rotation": [
+    19.302,
+    177.667,
+    201.358
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "57864a3d24597754843f8721",
+    "57864c322459775490116fbf"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 296 (Loot 162)",
+   "position": [
+    268.203,
+    -0.111,
+    20.076
+   ],
+   "rotation": [
+    296.606,
+    155.097,
+    283.768
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448bc234bdc2d3c308b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 297 (Loot 167)",
+   "position": [
+    417.707,
+    1.774,
+    36.79
+   ],
+   "rotation": [
+    326.94,
+    308.513,
+    312.336
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 298 (Loot 41)",
+   "position": [
+    203.585,
+    1.451,
+    10.294
+   ],
+   "rotation": [
+    294.494,
+    82.324,
+    157.902
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569",
+    "5448e8d04bdc2ddf718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 299 (Loot 96)",
+   "position": [
+    223.212,
+    3.589,
+    135.421
+   ],
+   "rotation": [
+    291.385,
+    239.579,
+    350.034
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d04bdc2ddf718b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 300 (Loot 135 (7))",
+   "position": [
+    182.3,
+    6.081,
+    184.798
+   ],
+   "rotation": [
+    65.379,
+    324.146,
+    31.451
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 301 (Loot 158 (11))",
+   "position": [
+    225.007,
+    0.205,
+    136.348
+   ],
+   "rotation": [
+    285.447,
+    233.12,
+    61.235
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448e8d64bdc2dce718b4568"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 302 (Loot 158 (26))",
+   "position": [
+    168.875,
+    6.693,
+    157.603
+   ],
+   "rotation": [
+    300.18,
+    282.249,
+    0.82
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "543be5dd4bdc2deb348b4569"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 303 (Loot 204 (1))",
+   "position": [
+    347.161,
+    1.696,
+    -9.07
+   ],
+   "rotation": [
+    16.965,
+    59.335,
+    331.796
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "57864a66245977548f04a81f"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 304 (Loot 47)",
+   "position": [
+    -291.863,
+    1.639,
+    -140.149
+   ],
+   "rotation": [
+    280.848,
+    125.241,
+    302.38
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "57864ee62459775490116fc1"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "preset 305 (Loot meds (2))",
+   "position": [
+    111.111,
+    -2.689,
+    163.373
+   ],
+   "rotation": [
+    315.313,
+    101.27,
+    335.017
+   ],
+   "isStatic": false,
+   "isContainer": false,
+   "rarity": 0,
+   "include": [
+    "5448f3ac4bdc2dce718b4569"
+   ],
+   "exclude": []
+  }
+ ],
  "exits": [
   {
    "name": "exit",

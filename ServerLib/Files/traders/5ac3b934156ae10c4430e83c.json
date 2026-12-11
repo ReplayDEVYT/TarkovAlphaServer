@@ -1,64 +1,83 @@
 {
-	"_id": "5ac3b934156ae10c4430e83c",
-	"working": true,
-	"name": "Аршавир Саркисович",
-	"surname": "Абрамян",
-	"nickname": "Барахольщик",
-	"location": "",
-	"avatar": "/data/images/traders/ragman.png",
-	"balance_rub": 80000000,
-	"balance_dol": 0,
-	"balance_eur": 0,
-	"display": true,
-	"discount": 0,
-	"discount_end": 0,
-	"buyer_up": true,
-	"currency": "RUB",
-	"supply_next_time": 1551040000,
-	"repair": {
-		"availability": false,
-		"quality": "1",
-		"excluded_id_list": [],
-		"excluded_category": [],
-		"currency": "5449016a4bdc2d6f028b456f",
-		"currency_coefficient": 1,
-		"price_rate": 175
-	},
-	"insurance": {
-		"availability": false,
-		"min_payment": 0,
-		"min_return_hour": 24,
-		"max_return_hour": 36,
-		"max_storage_time": 72,
-		"excluded_category": []
-	},
-	"gridHeight": 200,
-	"loyalty": {
-		"currentLevel": 1337,
-		"currentStanding": 0,
-		"currentSalesSum": 8063,
-		"loyaltyLevels": {
-			"0": {
-				"minLevel": 1,
-				"minSalesSum": 0,
-				"minStanding": 0
-			},
-			"1": {
-				"minLevel": 15,
-				"minSalesSum": 1000000,
-				"minStanding": 0
-			},
-			"2": {
-				"minLevel": 30,
-				"minSalesSum": 1600000,
-				"minStanding": 0.3
-			},
-			"3": {
-				"minLevel": 40,
-				"minSalesSum": 2500000,
-				"minStanding": 0.6
+	"err": 0,
+	"errmsg": null,
+	"data": {
+		"_id": "5ac3b934156ae10c4430e83c",
+		"listOrder": 20,
+		"working": true,
+		"name": "5ac3b934156ae10c4430e83c",
+		"surname": "5ac3b934156ae10c4430e83c",
+		"nickname": "5ac3b934156ae10c4430e83c",
+		"location": "5ac3b934156ae10c4430e83c",
+		"avatar": "files/trader/avatar/ragman.png",
+		"balance_rub": 150000,
+		"balance_dol": 1000,
+		"balance_eur": 500,
+		"display": true,
+		"discount": 0,
+		"discount_end": 0,
+		"buyer_up": true,
+		"currency": "RUB",
+		"supply_next_time": 1551040000,
+		"repair": {
+			"availability": true,
+			"quality": "0.5",
+			"excluded_id_list": [],
+			"excluded_category": [],
+			"currency": "5449016a4bdc2d6f028b456f",
+			"currency_coefficient": 0.37,
+			"price_rate": 400
+		},
+		"insurance": {
+			"availability": false,
+			"min_payment": 0,
+			"min_return_hour": 24,
+			"max_return_hour": 36,
+			"max_storage_time": 72,
+			"excluded_category": []
+		},
+		"standing": {
+			"level": 1,
+			"standing": 0,
+			"sales_sum": 0,
+			"next_level": {
+				"min_level": 10,
+				"min_sales_sum": 350000,
+				"min_standing": 0
 			}
-		}
-	},
-	"sell_category": []
+		},
+		"gridHeight": 200,
+		"loyalty": {
+			"currentLevel": 1,
+			"currentStanding": 0,
+			"currentSalesSum": 0,
+			"loyaltyLevels": {
+				"0": {
+					"minLevel": 1,
+					"minSalesSum": 0,
+					"minStanding": 0
+				},
+				"1": {
+					"minLevel": 10,
+					"minSalesSum": 350000,
+					"minStanding": 0.10000000149011612
+				},
+				"2": {
+					"minLevel": 20,
+					"minSalesSum": 1200000,
+					"minStanding": 0.30000001192092896
+				},
+				"3": {
+					"minLevel": 40,
+					"minSalesSum": 2500000,
+					"minStanding": 0
+				}
+			}
+		},
+		"sell_category": [
+			"543be5f84bdc2dd4348b456a",
+			"5448e5284bdc2dcb718b4567",
+			"5448e53e4bdc2d60728b4567"
+		]
+	}
 }

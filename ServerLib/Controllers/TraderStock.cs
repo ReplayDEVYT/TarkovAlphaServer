@@ -61,8 +61,29 @@ namespace ServerLib.Controllers
             catch (Exception ex) { Debug.PrintWarn("TraderStock.json not written: " + ex.Message, "TRADING"); }
         }
 
+        static readonly object Gate = new();
+
+        /// <summary>Runs the restock check of every trader seen so far (each was looked up by the trader list), so
+        /// restocks happen, and trader_supply goes out, without anyone opening the trader. Called by every notifier poll.</summary>
+        public static void CheckAll()
+        {
+            List<string> ids;
+            lock (Gate) ids = State.Keys.ToList();
+            foreach (var id in ids) For(id);
+        }
+
         static TraderState For(string traderId)
         {
+            bool restocked = false;
+            TraderState result;
+            lock (Gate) result = ForLocked(traderId, out restocked);
+            if (restocked) NotifierController.TraderRestocked(traderId);
+            return result;
+        }
+
+        static TraderState ForLocked(string traderId, out bool restocked)
+        {
+            restocked = false;
             long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
             if (!State.TryGetValue(traderId, out var s))
             {
@@ -78,13 +99,14 @@ namespace ServerLib.Controllers
             if (s.RestockAt > 0 && now >= s.RestockAt)
             {
                 s.Sold.Clear();
+                restocked = true;
                 s.RestockAt = RestockMinutes > 0 ? now + RestockMinutes * 60L : 0;
                 RollSale(traderId, s, now);
                 Debug.PrintInfo($"Trader {traderId} restocked" + (s.SalePercent > 0 ? $", sale -{s.SalePercent}% until the next restock" : "") +
                     (s.RestockAt > 0 ? $"; next restock in {RestockMinutes} min" : ""), "TRADING");
                 Save();
             }
-            if (s.SalePercent > 0 && now >= s.SaleUntil)
+            if (s.SalePercent > 0 && (now >= s.SaleUntil || NoSale(traderId)))
             {
                 s.SalePercent = 0;
                 s.SaleUntil = 0;
@@ -93,13 +115,16 @@ namespace ServerLib.Controllers
             return s;
         }
 
+        /// <summary>trading.noSaleTraders: never on sale (a running one ends at the next look-up).</summary>
+        static bool NoSale(string traderId) => Cfg.NoSaleTraders != null && Cfg.NoSaleTraders.Contains(traderId);
+
         /// <summary>At each restock: with trading.saleChance a sale of saleMinPercent..saleMaxPercent until the next one.</summary>
         static void RollSale(string traderId, TraderState s, long now)
         {
             var cfg = Cfg;
             s.SalePercent = 0;
             s.SaleUntil = 0;
-            if (!cfg.Sales || s.RestockAt <= 0 || random.NextDouble() >= cfg.SaleChance) return;
+            if (!cfg.Sales || s.RestockAt <= 0 || NoSale(traderId) || random.NextDouble() >= cfg.SaleChance) return;
             int min = Math.Clamp(Math.Min(cfg.SaleMinPercent, cfg.SaleMaxPercent), 1, 95);
             int max = Math.Clamp(Math.Max(cfg.SaleMinPercent, cfg.SaleMaxPercent), 1, 95);
             s.SalePercent = random.Next(min, max + 1);

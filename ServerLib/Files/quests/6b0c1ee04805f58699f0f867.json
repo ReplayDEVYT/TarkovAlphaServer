@@ -1,0 +1,55 @@
+{
+	"_id": "6b0c1ee04805f58699f0f867",
+	"traderId": "5ac3b934156ae10c4430e83c",
+	"name": "Introduction",
+	"description": "What's up, big man? I see you're new here. Well, come in, come in! I don't bite. You need a way out of the city, yeah? Hm.. yeah, bro.. I can't help with that. I can get you set up for now though, get you some gear and resources to set up a little place. Your men hooked me up with some resources to give out to you guys if needed, so I got some good military stuff for you too. Now, let's cut to the chase. I obviously don't know anything about you, bro! If you wanna do some jobs for me, I want you to show that you can handle Tarkov. Just get out there and come back a few times.",
+	"image": "/files/quest/icon/5ae4a7d986f7743fee0a75b2.png",
+	"type": "Completion",
+	"isKey": true,
+	"rewards": {
+		"Started": [],
+		"Success": [
+			{
+				"type": "Experience",
+				"target": "",
+				"value": 1615
+			},
+			{
+				"type": "TraderStanding",
+				"target": "5ac3b934156ae10c4430e83c",
+				"value": 0.039999999105930328
+			}
+		],
+		"Fail": []
+	},
+	"conditions": {
+		"AvailableForStart": [],
+		"AvailableForFinish": [
+			{
+				"_parent": "CounterCreator",
+				"_props": {
+					"id": "6b0c1fec4805f58699f0f869",
+					"description": "Survive 3 raids",
+					"value": 3,
+					"type": "Exploration",
+					"counter": {
+						"id": "6b0c1fec4805f58699f0f86a",
+						"conditions": [
+							{
+								"_parent": "ExitStatus",
+								"_props": {
+									"id": "6b0c1fec4805f58699f0f86b",
+									"status": "Survived"
+								}
+							}
+						]
+					}
+				}
+			}
+		],
+		"Fail": []
+	},
+	"_server": {
+		"handOverItems": false
+	}
+}

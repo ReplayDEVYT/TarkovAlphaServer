@@ -28,8 +28,8 @@ namespace ServerLib.Controllers
             try
             {
                 if (string.IsNullOrEmpty(traderId) || traderId.Contains('/') || traderId.Contains('\\') || traderId.Contains("..")) return result;
-                string path = $"Files/traders/{traderId}.json";
-                if (!File.Exists(path)) return result;
+                string? path = Modding.GameFiles.PathOf($"traders/{traderId}.json"); // 2026-12-06: or a mod's
+                if (path == null) return result;
                 var root = JObject.Parse(File.ReadAllText(path));
                 var levels = (root["data"] ?? root)["loyalty"]?["loyaltyLevels"] as JObject;
                 if (levels == null) return result;

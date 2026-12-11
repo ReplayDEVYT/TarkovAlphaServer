@@ -1,0 +1,15 @@
+{
+  "_comment": "Skills no skill point can be spent on (ESkillId names). They still level up by use. Mods can add names here.",
+  "noPoints": [
+    "BearAssaultoperations",
+    "BearAuthority",
+    "BearAksystems",
+    "BearHeavycaliber",
+    "BearRawpower",
+    "UsecArsystems",
+    "UsecDeepweaponmodding",
+    "UsecLongrangeoptics",
+    "UsecNegotiations",
+    "UsecTactics"
+  ]
+}

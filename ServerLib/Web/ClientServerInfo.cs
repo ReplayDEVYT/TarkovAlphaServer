@@ -29,7 +29,13 @@ namespace ServerLib.Web
             public int matchesWaiting;
             public int matchesStarted;
             public int activeMinutes;
+            // 0.5.0 (2026-12-03) server browser info page: description, registered accounts, uptime
+            public string description = "";
+            public int accounts;
+            public int uptimeMinutes;
         }
+
+        static readonly DateTime Started = DateTime.UtcNow;
 
         /// <summary>Called for every request (HTTPServer.OnReceivedRequest): remembers the session's account.</summary>
         public static void Touch(Dictionary<string, string> headers)
@@ -68,7 +74,10 @@ namespace ServerLib.Web
                 version = ConfigController.Configs.Server?.Version ?? "",
                 players = ActivePlayers(),
                 activeMinutes = (int)ActiveWindow.TotalMinutes,
+                description = ConfigController.Configs.Server?.Description ?? "",
+                uptimeMinutes = (int)(DateTime.UtcNow - Started).TotalMinutes,
             };
+            try { info.accounts = AccountController.AllAccounts().Count(); } catch { }
             try
             {
                 foreach (var match in MatchController.Snapshot())

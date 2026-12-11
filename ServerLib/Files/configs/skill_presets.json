@@ -1,0 +1,68 @@
+[
+  {
+    "id": "survivor",
+    "name": "SURVIVOR",
+    "nameRu": "ВЫЖИВШИЙ",
+    "description": "Lasts longer out there: more stamina, a tougher body, slower hunger and thirst.",
+    "descriptionRu": "Дольше держится в рейде: больше выносливости, крепче тело, медленнее голод и жажда.",
+    "icon": "Endurance",
+    "image": "6a60d7874b0691f8c10498ba",
+    "skills": { "Endurance": 3, "Vitality": 2, "Health": 2, "Metabolism": 2, "StressResistance": 1 },
+    "points": 0
+  },
+  {
+    "id": "marksman",
+    "name": "MARKSMAN",
+    "nameRu": "СТРЕЛОК",
+    "description": "Handles weapons well: steadier recoil, faster aiming and drawing, fewer jams.",
+    "descriptionRu": "Хорошо обращается с оружием: меньше отдача, быстрее прицеливание и смена оружия, меньше осечек.",
+    "icon": "RecoilControl",
+    "image": "6a60d78b0ee20df6890d0258",
+    "skills": { "RecoilControl": 3, "AimMaster": 2, "DrawMaster": 2, "TroubleShooting": 2, "Perception": 1 },
+    "points": 0
+  },
+  {
+    "id": "scavenger",
+    "name": "SCAVENGER",
+    "nameRu": "СТАРАТЕЛЬ",
+    "description": "Finds more and carries more: faster searching, sharper senses, a stronger back.",
+    "descriptionRu": "Находит и уносит больше: быстрее обыск, острее чувства, сильнее спина.",
+    "icon": "Attention",
+    "image": "6a60d4232fa684a5ee01c7c1",
+    "skills": { "Attention": 3, "Search": 2, "Perception": 2, "Strength": 2, "Memory": 1 },
+    "points": 0
+  },
+  {
+    "id": "athlete",
+    "name": "ATHLETE",
+    "nameRu": "АТЛЕТ",
+    "description": "Built for hard work: carries heavy loads, runs and jumps further, throws grenades far.",
+    "descriptionRu": "Создан для тяжёлой работы: носит больше, дальше бегает и прыгает, далеко бросает гранаты.",
+    "icon": "Strength",
+    "image": "6a60d7630ee20df6890d0257",
+    "skills": { "Strength": 4, "Endurance": 3, "Health": 2, "Throwing": 1 },
+    "points": 0
+  },
+  {
+    "id": "scout",
+    "name": "SCOUT",
+    "nameRu": "РАЗВЕДЧИК",
+    "description": "Moves unseen and unheard: quieter steps, sharper ears, better at crawling into position.",
+    "descriptionRu": "Двигается незаметно: тише шаги, острее слух, лучше ползает на позицию.",
+    "icon": "CovertMovement",
+    "image": "6a60d783f23eae53e50f34a5",
+    "skills": { "CovertMovement": 3, "Perception": 3, "ProneMovement": 2, "Endurance": 2 },
+    "points": 0
+  },
+  {
+    "id": "freelancer",
+    "name": "FREELANCER",
+    "nameRu": "ВОЛЬНЫЙ",
+    "description": "No set path: starts with skill points to spend on any skills you like.",
+    "descriptionRu": "Без готового пути: начинает с очками навыков, которые можно вложить в любые навыки.",
+    "icon": "Intellect",
+    "image": "6a60d48b17dbbfbaa50a1486",
+    "skills": {},
+    "points": 8
+  }
+]

@@ -82,7 +82,7 @@
 						"time_max": 40,
 						"slots_min": 3,
 						"slots_max": 3,
-						"SpawnPoints": "Scav_OBSH_2",
+						"SpawnPoints": "ZoneDormitory",
 						"BotSide": "Savage"
 					},
 					{
@@ -90,7 +90,7 @@
 						"time_max": 40,
 						"slots_min": 3,
 						"slots_max": 3,
-						"SpawnPoints": "Scav_OBSH_0",
+						"SpawnPoints": "ZoneDormitory",
 						"BotSide": "Usec"
 					},
 					{
@@ -98,7 +98,7 @@
 						"time_max": 40,
 						"slots_min": 3,
 						"slots_max": 3,
-						"SpawnPoints": "Scav_ZAV_04",
+						"SpawnPoints": "ZoneFactory",
 						"BotSide": "Savage"
 					},
 					{
@@ -106,7 +106,7 @@
 						"time_max": 40,
 						"slots_min": 3,
 						"slots_max": 3,
-						"SpawnPoints": "Scav_OBSH_1",
+						"SpawnPoints": "ZoneDormitory",
 						"BotSide": "Savage"
 					},
 					{
@@ -114,7 +114,7 @@
 						"time_max": 40,
 						"slots_min": 3,
 						"slots_max": 3,
-						"SpawnPoints": "Scav_ZAV_01",
+						"SpawnPoints": "ZoneFactory",
 						"BotSide": "Savage"
 					},
 					{
@@ -130,7 +130,7 @@
 						"time_max": 200,
 						"slots_min": 3,
 						"slots_max": 3,
-						"SpawnPoints": "Scav_ZAV_06",
+						"SpawnPoints": "ZoneFactory",
 						"BotSide": "Savage"
 					},
 					{
@@ -146,7 +146,7 @@
 						"time_max": 420,
 						"slots_min": 3,
 						"slots_max": 3,
-						"SpawnPoints": "Scav_OBSH_02",
+						"SpawnPoints": "ZoneDormitory",
 						"BotSide": "Savage"
 					},
 					{
@@ -154,7 +154,7 @@
 						"time_max": 980,
 						"slots_min": 3,
 						"slots_max": 3,
-						"SpawnPoints": "Scav_OBSH_01",
+						"SpawnPoints": "ZoneDormitory",
 						"BotSide": "Savage"
 					}
 				],
@@ -742,6 +742,95 @@
 							"z": 2.14
 						}
 					}
+				],
+				"exits": [
+					{
+						"Name": "ZB-1011",
+						"Object": "exit",
+						"ExfiltrationType": "Individual",
+						"ExfiltrationTime": 8.0,
+						"PlayersCount": 0,
+						"Chance": 100.0,
+						"MinTime": 0.0,
+						"MaxTime": 0.0,
+						"EntryPoints": "",
+						"EventAvailable": false,
+						"Requirements": [],
+						"Center": [
+							621.437,
+							-2.65,
+							-127.701
+						],
+						"Size": [
+							6.216,
+							2.197,
+							4.357
+						],
+						"Rotation": [
+							-0.468291,
+							0.529815,
+							0.529815,
+							0.468291
+						]
+					},
+					{
+						"Name": "ZB-1012",
+						"Object": "exit",
+						"ExfiltrationType": "Individual",
+						"ExfiltrationTime": 8.0,
+						"PlayersCount": 0,
+						"Chance": 50.0,
+						"MinTime": 0.0,
+						"MaxTime": 0.0,
+						"EntryPoints": "",
+						"EventAvailable": false,
+						"Requirements": [],
+						"Center": [
+							459.428,
+							-2.317,
+							-111.043
+						],
+						"Size": [
+							6.216,
+							2.197,
+							4.357
+						],
+						"Rotation": [
+							-0.468291,
+							0.529815,
+							0.529815,
+							0.468291
+						]
+					},
+					{
+						"Name": "Old Gas Station",
+						"Object": "exit",
+						"ExfiltrationType": "Individual",
+						"ExfiltrationTime": 8.0,
+						"PlayersCount": 0,
+						"Chance": 50.0,
+						"MinTime": 0.0,
+						"MaxTime": 0.0,
+						"EntryPoints": "",
+						"EventAvailable": false,
+						"Requirements": [],
+						"Center": [
+							309.5,
+							-2.182,
+							-174.32
+						],
+						"Size": [
+							6.216,
+							2.197,
+							4.357
+						],
+						"Rotation": [
+							-0.552537,
+							0.441252,
+							0.441252,
+							0.552536
+						]
+					}
 				]
 			},
 			"factory": {
@@ -774,20 +863,60 @@
 				"filter_ex": [],
 				"waves": [
 					{
-						"time_min": 60,
-						"time_max": 70,
-						"slots_min": 12,
-						"slots_max":  20,
-						"SpawnPoints": "Scavspawn (11)",
+						"time_min": 20,
+						"time_max": 60,
+						"slots_min": 3,
+						"slots_max": 4,
+						"SpawnPoints": "BotZone",
 						"BotSide": "Savage"
 					},
 					{
-						"time_min": 60,
-						"time_max": 70,
-						"slots_min": 12,
-						"slots_max":  20,
-						"SpawnPoints": "ScavPMCspawn",
+						"time_min": 120,
+						"time_max": 200,
+						"slots_min": 2,
+						"slots_max": 3,
+						"SpawnPoints": "BotZone",
 						"BotSide": "Bear"
+					},
+					{
+						"time_min": 240,
+						"time_max": 320,
+						"slots_min": 3,
+						"slots_max": 4,
+						"SpawnPoints": "BotZone",
+						"BotSide": "Savage"
+					},
+					{
+						"time_min": 420,
+						"time_max": 500,
+						"slots_min": 2,
+						"slots_max": 3,
+						"SpawnPoints": "BotZone",
+						"BotSide": "Savage"
+					},
+					{
+						"time_min": 600,
+						"time_max": 680,
+						"slots_min": 2,
+						"slots_max": 3,
+						"SpawnPoints": "BotZone",
+						"BotSide": "Bear"
+					},
+					{
+						"time_min": 900,
+						"time_max": 980,
+						"slots_min": 3,
+						"slots_max": 3,
+						"SpawnPoints": "BotZone",
+						"BotSide": "Savage"
+					},
+					{
+						"time_min": 1300,
+						"time_max": 1400,
+						"slots_min": 2,
+						"slots_max": 3,
+						"SpawnPoints": "BotZone",
+						"BotSide": "Savage"
 					}
 				],
 				"limits": [],
@@ -1044,10 +1173,128 @@
 							"z": 1.53
 						}
 					}
+				],
+				"exits": [
+					{
+						"Name": "Cellars",
+						"Object": "exit (3)",
+						"ExfiltrationType": "Individual",
+						"ExfiltrationTime": 10.0,
+						"PlayersCount": 0,
+						"Chance": 100.0,
+						"MinTime": 0.0,
+						"MaxTime": 0.0,
+						"EntryPoints": "",
+						"EventAvailable": false,
+						"Requirements": [],
+						"Center": [
+							77.529,
+							-4.657,
+							-28.891
+						],
+						"Size": [
+							6.216,
+							1.0,
+							4.357
+						],
+						"Rotation": [
+							0.0,
+							-0.725673,
+							0.0,
+							0.68804
+						]
+					},
+					{
+						"Name": "Gate 3",
+						"Object": "exit (1)",
+						"ExfiltrationType": "Individual",
+						"ExfiltrationTime": 10.0,
+						"PlayersCount": 0,
+						"Chance": 100.0,
+						"MinTime": 0.0,
+						"MaxTime": 0.0,
+						"EntryPoints": "",
+						"EventAvailable": false,
+						"Requirements": [],
+						"Center": [
+							58.709,
+							0.84,
+							64.112
+						],
+						"Size": [
+							6.216,
+							1.0,
+							4.357
+						],
+						"Rotation": [
+							0.0,
+							0.0,
+							0.0,
+							1.0
+						]
+					},
+					{
+						"Name": "Gate 2",
+						"Object": "exit",
+						"ExfiltrationType": "Individual",
+						"ExfiltrationTime": 10.0,
+						"PlayersCount": 0,
+						"Chance": 100.0,
+						"MinTime": 0.0,
+						"MaxTime": 0.0,
+						"EntryPoints": "",
+						"EventAvailable": false,
+						"Requirements": [],
+						"Center": [
+							44.891,
+							0.594,
+							-53.48
+						],
+						"Size": [
+							6.216,
+							1.0,
+							4.357
+						],
+						"Rotation": [
+							0.0,
+							0.0,
+							0.0,
+							1.0
+						]
+					},
+					{
+						"Name": "Gate 0",
+						"Object": "exit (2)",
+						"ExfiltrationType": "Individual",
+						"ExfiltrationTime": 10.0,
+						"PlayersCount": 0,
+						"Chance": 100.0,
+						"MinTime": 0.0,
+						"MaxTime": 0.0,
+						"EntryPoints": "",
+						"EventAvailable": false,
+						"Requirements": [],
+						"Center": [
+							-63.74,
+							1.749,
+							55.902
+						],
+						"Size": [
+							6.216,
+							1.0,
+							4.357
+						],
+						"Rotation": [
+							0.0,
+							-0.725673,
+							0.0,
+							0.68804
+						]
+					}
 				]
 			},
 			"55f2d3fd4bdc2d5f408b4567": {
-				"Enabled": true,
+				"Enabled": false,
 				"Locked": false,
 				"Name": "hvh map",
 				"Description": "epic style",
@@ -1079,7 +1326,749 @@
 				"IsSecret": false,
 				"_id": "55f2d3fd4bdc2d5f408b4567",
 				"_Id": "56c591b3d2720be0288b456d",
-				"Id": "hvh"
+				"Id": "hvh",
+				"waves": [
+					{
+						"time_min": 5,
+						"time_max": 20,
+						"slots_min": 2,
+						"slots_max": 3,
+						"SpawnPoints": "ZoneTown",
+						"BotSide": "Savage"
+					},
+					{
+						"time_min": 60,
+						"time_max": 90,
+						"slots_min": 2,
+						"slots_max": 2,
+						"SpawnPoints": "ZoneTown",
+						"BotSide": "Usec"
+					},
+					{
+						"time_min": 150,
+						"time_max": 200,
+						"slots_min": 2,
+						"slots_max": 3,
+						"SpawnPoints": "ZoneTown",
+						"BotSide": "Savage"
+					},
+					{
+						"time_min": 240,
+						"time_max": 300,
+						"slots_min": 2,
+						"slots_max": 2,
+						"SpawnPoints": "ZonePoligon",
+						"BotSide": "Savage"
+					},
+					{
+						"time_min": 300,
+						"time_max": 360,
+						"slots_min": 2,
+						"slots_max": 3,
+						"SpawnPoints": "ZoneTown",
+						"BotSide": "Bear"
+					},
+					{
+						"time_min": 450,
+						"time_max": 520,
+						"slots_min": 2,
+						"slots_max": 3,
+						"SpawnPoints": "ZoneTown",
+						"BotSide": "Savage"
+					},
+					{
+						"time_min": 600,
+						"time_max": 660,
+						"slots_min": 2,
+						"slots_max": 2,
+						"SpawnPoints": "ZoneTown",
+						"BotSide": "Usec"
+					},
+					{
+						"time_min": 800,
+						"time_max": 860,
+						"slots_min": 2,
+						"slots_max": 3,
+						"SpawnPoints": "ZoneTown",
+						"BotSide": "Savage"
+					},
+					{
+						"time_min": 1000,
+						"time_max": 1060,
+						"slots_min": 2,
+						"slots_max": 2,
+						"SpawnPoints": "ZoneTown",
+						"BotSide": "Bear"
+					}
+				]
+			},
+			"woods": {
+				"IsSecret": false,
+				"IconX": 252,
+				"IconY": 463,
+				"_Id": "5704e3c2d2720bac5b8b4567",
+				"_id": "woods",
+				"Id": "Woods",
+				"Enabled": true,
+				"Locked": false,
+				"Name": "Woods",
+				"Scene": {
+					"path": "maps/woods_preset.bundle",
+					"rcid": "woods.scenespreset.asset"
+				},
+				"Description": "The Priozersk Natural Reserve was recently included into the list of state-protected wildlife reserves of the North-Western Federal District.",
+				"Area": 0,
+				"RequiredPlayerLevel": 0,
+				"session_duration_minutes": 0,
+				"surv_gather_minutes": 10,
+				"sav_gather_minutes": 0,
+				"exit_count": 1,
+				"exit_access_time": 10,
+				"exit_time": 90,
+				"escape_time_limit": 120,
+				"Preview": {
+					"path": "",
+					"rcid": ""
+				},
+				"filter_ex": [],
+				"waves": [
+					{
+						"time_min": 0,
+						"time_max": 40,
+						"slots_min": 3,
+						"slots_max": 3,
+						"SpawnPoints": "ZoneCenter",
+						"BotSide": "Savage"
+					},
+					{
+						"time_min": 0,
+						"time_max": 40,
+						"slots_min": 2,
+						"slots_max": 3,
+						"SpawnPoints": "ZoneEast",
+						"BotSide": "Savage"
+					},
+					{
+						"time_min": 30,
+						"time_max": 90,
+						"slots_min": 2,
+						"slots_max": 3,
+						"SpawnPoints": "ZoneNorth",
+						"BotSide": "Savage"
+					},
+					{
+						"time_min": 60,
+						"time_max": 120,
+						"slots_min": 2,
+						"slots_max": 2,
+						"SpawnPoints": "ZoneEast",
+						"BotSide": "Usec"
+					},
+					{
+						"time_min": 180,
+						"time_max": 260,
+						"slots_min": 2,
+						"slots_max": 3,
+						"SpawnPoints": "ZoneCenter",
+						"BotSide": "Savage"
+					},
+					{
+						"time_min": 240,
+						"time_max": 320,
+						"slots_min": 2,
+						"slots_max": 3,
+						"SpawnPoints": "ZoneNorth",
+						"BotSide": "Bear"
+					},
+					{
+						"time_min": 300,
+						"time_max": 380,
+						"slots_min": 2,
+						"slots_max": 3,
+						"SpawnPoints": "ZoneWest",
+						"BotSide": "Savage"
+					},
+					{
+						"time_min": 480,
+						"time_max": 560,
+						"slots_min": 2,
+						"slots_max": 3,
+						"SpawnPoints": "ZoneEast",
+						"BotSide": "Savage"
+					},
+					{
+						"time_min": 600,
+						"time_max": 700,
+						"slots_min": 2,
+						"slots_max": 2,
+						"SpawnPoints": "ZoneCenter",
+						"BotSide": "Usec"
+					},
+					{
+						"time_min": 720,
+						"time_max": 800,
+						"slots_min": 2,
+						"slots_max": 3,
+						"SpawnPoints": "ZoneCenter",
+						"BotSide": "Savage"
+					},
+					{
+						"time_min": 900,
+						"time_max": 1000,
+						"slots_min": 2,
+						"slots_max": 3,
+						"SpawnPoints": "ZoneWest",
+						"BotSide": "Bear"
+					},
+					{
+						"time_min": 1000,
+						"time_max": 1100,
+						"slots_min": 2,
+						"slots_max": 3,
+						"SpawnPoints": "ZoneNorth",
+						"BotSide": "Savage"
+					},
+					{
+						"time_min": 1400,
+						"time_max": 1500,
+						"slots_min": 2,
+						"slots_max": 3,
+						"SpawnPoints": "ZoneEast",
+						"BotSide": "Savage"
+					}
+				],
+				"limits": [],
+				"points": null,
+				"doors": {},
+				"containers": null,
+				"Banners": [],
+				"MinPlayers": 6,
+				"MaxPlayers": 9,
+				"AveragePlayerLevel": 10,
+				"AveragePlayTime": 100,
+				"Rules": "Normal",
+				"SpawnAreas": [
+					{
+						"Id": "PMC Spawn",
+						"Sides": [
+							"Usec",
+							"Bear"
+						],
+						"Position": {
+							"x": -539.87,
+							"y": -0.096,
+							"z": 294.67
+						},
+						"Center": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"Size": {
+							"x": 1.48,
+							"y": 2.04,
+							"z": 1.53
+						}
+					},
+					{
+						"Id": "PMC Spawn (2)",
+						"Sides": [
+							"Usec",
+							"Bear"
+						],
+						"Position": {
+							"x": -493.56,
+							"y": 21.843,
+							"z": -48.08899
+						},
+						"Center": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"Size": {
+							"x": 1.48,
+							"y": 2.04,
+							"z": 1.53
+						}
+					},
+					{
+						"Id": "PMC Spawn (3)",
+						"Sides": [
+							"Usec",
+							"Bear"
+						],
+						"Position": {
+							"x": -375.02002,
+							"y": 14.97,
+							"z": -111.340027
+						},
+						"Center": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"Size": {
+							"x": 1.48,
+							"y": 2.04,
+							"z": 1.53
+						}
+					},
+					{
+						"Id": "PMC Spawn (4)",
+						"Sides": [
+							"Usec",
+							"Bear"
+						],
+						"Position": {
+							"x": -323.862976,
+							"y": 22.756,
+							"z": -163.078
+						},
+						"Center": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"Size": {
+							"x": 1.48,
+							"y": 2.04,
+							"z": 1.53
+						}
+					},
+					{
+						"Id": "PMC Spawn (5)",
+						"Sides": [
+							"Usec",
+							"Bear"
+						],
+						"Position": {
+							"x": -521.155,
+							"y": 8.249,
+							"z": 154.297
+						},
+						"Center": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"Size": {
+							"x": 1.48,
+							"y": 2.04,
+							"z": 1.53
+						}
+					},
+					{
+						"Id": "PMC Spawn (8)",
+						"Sides": [
+							"Usec",
+							"Bear"
+						],
+						"Position": {
+							"x": -530.2,
+							"y": 15.393,
+							"z": 9.491028
+						},
+						"Center": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"Size": {
+							"x": 1.48,
+							"y": 2.04,
+							"z": 1.53
+						}
+					},
+					{
+						"Id": "PMC Spawn (9)",
+						"Sides": [
+							"Usec",
+							"Bear"
+						],
+						"Position": {
+							"x": -522.77,
+							"y": -0.657,
+							"z": 218.57
+						},
+						"Center": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"Size": {
+							"x": 1.48,
+							"y": 2.04,
+							"z": 1.53
+						}
+					},
+					{
+						"Id": "Scav Spawn",
+						"Sides": [
+							"Savage"
+						],
+						"Position": {
+							"x": 76.25,
+							"y": -2.49,
+							"z": -11.6500244
+						},
+						"Center": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"Size": {
+							"x": 1.48,
+							"y": 2.04,
+							"z": 1.53
+						}
+					}
+				],
+				"exits": [
+					{
+						"Name": "ZB-014",
+						"Object": "exit (1)",
+						"ExfiltrationType": "Individual",
+						"ExfiltrationTime": 8.0,
+						"PlayersCount": 0,
+						"Chance": 66.0,
+						"MinTime": 0.0,
+						"MaxTime": 0.0,
+						"EntryPoints": "",
+						"EventAvailable": false,
+						"Requirements": [],
+						"Center": [
+							447.03,
+							-14.376,
+							55.14
+						],
+						"Size": [
+							8.461,
+							8.268,
+							5.375
+						],
+						"Rotation": [
+							-0.492118,
+							0.50776,
+							0.50776,
+							0.492118
+						]
+					},
+					{
+						"Name": "Outskirts",
+						"Object": "exit",
+						"ExfiltrationType": "Individual",
+						"ExfiltrationTime": 8.0,
+						"PlayersCount": 0,
+						"Chance": 100.0,
+						"MinTime": 0.0,
+						"MaxTime": 0.0,
+						"EntryPoints": "",
+						"EventAvailable": false,
+						"Requirements": [],
+						"Center": [
+							351.1,
+							-9.13,
+							339.1
+						],
+						"Size": [
+							49.333,
+							108.741,
+							17.19
+						],
+						"Rotation": [
+							-0.492118,
+							0.50776,
+							0.50776,
+							0.492118
+						]
+					}
+				]
+			},
+			"tutorial": {
+				"IsSecret": false,
+				"IconX": 318,
+				"IconY": 359,
+				"_Id": "tutorial",
+				"_id": "tutorial",
+				"Id": "factory4_tutorial",
+				"Enabled": false,
+				"Locked": false,
+				"Name": "Tutorial",
+				"Scene": {
+					"path": "maps/tutorial_preset.bundle",
+					"rcid": "tutorial.scenespreset.asset"
+				},
+				"Description": "The first steps: a guided raid in the factory.",
+				"Area": 0.9,
+				"RequiredPlayerLevel": 0,
+				"session_duration_minutes": 45,
+				"surv_gather_minutes": 10,
+				"sav_gather_minutes": 10,
+				"exit_count": 3,
+				"exit_access_time": 60,
+				"exit_time": 1,
+				"Preview": {
+					"path": "",
+					"rcid": ""
+				},
+				"filter_ex": [],
+				"waves": [],
+				"limits": [],
+				"points": null,
+				"doors": {},
+				"containers": null,
+				"Banners": [],
+				"MinPlayers": 1,
+				"MaxPlayers": 1,
+				"AveragePlayerLevel": 12,
+				"AveragePlayTime": 60,
+				"Rules": "AvoidAllPmc",
+				"SpawnAreas": [
+					{
+						"Id": "ScavPMCspawn",
+						"Sides": [
+							"Usec",
+							"Bear",
+							"Savage"
+						],
+						"Position": {
+							"x": -42.797,
+							"y": 2.36,
+							"z": 41.269
+						},
+						"Center": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"Size": {
+							"x": 1.48,
+							"y": 2.04,
+							"z": 1.53
+						}
+					},
+					{
+						"Id": "ScavPMCspawn (1)",
+						"Sides": [
+							"Usec",
+							"Bear",
+							"Savage"
+						],
+						"Position": {
+							"x": -17.286,
+							"y": -1.462,
+							"z": 38.702
+						},
+						"Center": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"Size": {
+							"x": 1.48,
+							"y": 2.04,
+							"z": 1.53
+						}
+					},
+					{
+						"Id": "ScavPMCspawn (2)",
+						"Sides": [
+							"Usec",
+							"Bear",
+							"Savage"
+						],
+						"Position": {
+							"x": 39.164,
+							"y": -1.565,
+							"z": -32.459
+						},
+						"Center": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"Size": {
+							"x": 1.48,
+							"y": 2.04,
+							"z": 1.53
+						}
+					},
+					{
+						"Id": "ScavPMCspawn (3)",
+						"Sides": [
+							"Usec",
+							"Bear",
+							"Savage"
+						],
+						"Position": {
+							"x": 60.98,
+							"y": 1.42,
+							"z": -38.76
+						},
+						"Center": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"Size": {
+							"x": 1.48,
+							"y": 2.04,
+							"z": 1.53
+						}
+					},
+					{
+						"Id": "ScavPMCspawn (6)",
+						"Sides": [
+							"Usec",
+							"Bear",
+							"Savage"
+						],
+						"Position": {
+							"x": 19.872,
+							"y": -1.558,
+							"z": -1.301
+						},
+						"Center": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"Size": {
+							"x": 1.48,
+							"y": 2.04,
+							"z": 1.53
+						}
+					},
+					{
+						"Id": "ScavPMCspawn (8)",
+						"Sides": [
+							"Usec",
+							"Bear",
+							"Savage"
+						],
+						"Position": {
+							"x": -23.77,
+							"y": 2.36,
+							"z": 66.04
+						},
+						"Center": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"Size": {
+							"x": 1.48,
+							"y": 2.04,
+							"z": 1.53
+						}
+					},
+					{
+						"Id": "Scavspawn (10)",
+						"Sides": [
+							"Savage"
+						],
+						"Position": {
+							"x": 58.77,
+							"y": 1.609,
+							"z": -32.36
+						},
+						"Center": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"Size": {
+							"x": 1.48,
+							"y": 2.04,
+							"z": 1.53
+						}
+					},
+					{
+						"Id": "Scavspawn (11)",
+						"Sides": [
+							"Savage"
+						],
+						"Position": {
+							"x": 44.99,
+							"y": 1.75,
+							"z": -37.57
+						},
+						"Center": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"Size": {
+							"x": 1.48,
+							"y": 2.04,
+							"z": 1.53
+						}
+					},
+					{
+						"Id": "Scavspawn (5)",
+						"Sides": [
+							"Savage"
+						],
+						"Position": {
+							"x": -6.783,
+							"y": -1.489,
+							"z": 28.517
+						},
+						"Center": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"Size": {
+							"x": 1.48,
+							"y": 2.04,
+							"z": 1.53
+						}
+					},
+					{
+						"Id": "Scavspawn (7)",
+						"Sides": [
+							"Savage"
+						],
+						"Position": {
+							"x": -45.046,
+							"y": 2.36,
+							"z": 55.05
+						},
+						"Center": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"Size": {
+							"x": 1.48,
+							"y": 2.04,
+							"z": 1.53
+						}
+					},
+					{
+						"Id": "Scavspawn (9)",
+						"Sides": [
+							"Savage"
+						],
+						"Position": {
+							"x": 62.762,
+							"y": 1.609,
+							"z": -32.238
+						},
+						"Center": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"Size": {
+							"x": 1.48,
+							"y": 2.04,
+							"z": 1.53
+						}
+					}
+				]
 			}
 		},
 		"paths": [

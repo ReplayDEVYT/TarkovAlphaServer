@@ -33,7 +33,8 @@ namespace ServerLib.Controllers
         /// <summary>Seconds a player wants their new matches to wait for others (session id -> seconds). In memory only.</summary>
         public static Dictionary<string, int> WaitSeconds = new();
 
-        /// <summary>Group name a player queues with (session id -> name; /client/match/group/{name}). Same name = same match, spawn together.</summary>
+        /// <summary>Group a player queues with (session id -> group id). Same group = same match, spawn together. The typed
+        /// group name that filled it was removed (2026-11-18); nothing sets it until 1191's parties are added.</summary>
         public static Dictionary<string, string> Groups = new();
 
         /// <summary>Address a hosting player gave for others to connect to (session id -> address; /client/match/host/ip/{ip}).</summary>
@@ -41,6 +42,30 @@ namespace ServerLib.Controllers
 
         /// <summary>Players who turned "Allow late joining" off (/client/match/latejoin/0). In memory only.</summary>
         public static HashSet<string> NoLateJoin = new();
+
+        /// <summary>Reconstruction fix (2026-11-30): players who ticked "Only join matches with the same options as above"
+        /// (/client/match/sameoptions/1). They only join matches with their bots setting, and the matches they create
+        /// take only players with that setting. In memory only.</summary>
+        public static HashSet<string> SameOptionsOnly = new();
+
+        /// <summary>Where each player wants the bots of his raids (/client/match/bots/{mode}): "server" (the game server
+        /// runs them, default), "host" (a player's game runs them) or "off". In memory only. A match runs its creator's
+        /// setting; see MatchData.Bots for who may join it.</summary>
+        public static Dictionary<string, string> BotsModes = new();
+
+        public static string BotsModeOf(string SessionId)
+        {
+            lock (Lock)
+                return BotsModes.TryGetValue(SessionId, out var mode) ? mode : "server";
+        }
+
+        public static void SetBotsMode(string SessionId, string mode)
+        {
+            mode = (mode ?? "server").Trim().ToLowerInvariant();
+            if (mode != "host" && mode != "off") mode = "server";
+            lock (Lock)
+                BotsModes[SessionId] = mode;
+        }
 
         public enum EHostType { Dedicated, Player }
 
@@ -67,9 +92,26 @@ namespace ServerLib.Controllers
             public int StartDelaySeconds;
             /// <summary>The creator turned "Allow late joining" off: nobody joins once the raid started.</summary>
             public bool NoLateJoin;
+            /// <summary>The creator's bots setting ("server", "host", "off"). 2026-11-30: players with another setting may
+            /// join too and play with this one, unless they or the creator chose "same options only" (SameOptionsOnly).</summary>
+            public string Bots = "server";
+            /// <summary>Reconstruction fix (2026-11-30): the creator asked to share the match only with players of the same
+            /// bots setting ("Only join matches with the same options as above").</summary>
+            public bool SameOptionsOnly;
             /// <summary>Sessions that left this match after it started (died, extracted, quit). They cannot join it
             /// again: the game server still has their player (body, items), so a second copy desyncs everyone.</summary>
             public HashSet<string> Departed = new();
+            /// <summary>Group members (session ids) the match waits for before starting, until HoldUntil (unix s).</summary>
+            public HashSet<string> WaitFor = new();
+            public long HoldUntil;
+            /// <summary>0.5.0 (2026-12-01): secret of this match's game server (X-Match-Secret header on /server/... calls;
+            /// a backend-launched game server gets it as -matchSecret=). Never sent to players except the hosting one.</summary>
+            public string Secret = Utilities.PasswordHash.RandomHex(32);
+            /// <summary>0.5.0: join ticket per player (session id -> ticket), handed out with the match address
+            /// (/client/profile/status "ticket") and checked by the game server (/server/match/ticket/...).</summary>
+            public Dictionary<string, string> Tickets = new();
+            /// <summary>0.5.0: kicks/bans for the game server, taken by /server/match/actions/{matchId}.</summary>
+            public List<Newtonsoft.Json.Linq.JObject> Actions = new();
             public struct UserStruct
             {
                 public string sessionId;
@@ -155,6 +197,8 @@ namespace ServerLib.Controllers
                     continue;
                 }
                 if (m.IsStarted) continue;
+                // a group's match waits (up to GroupHoldSeconds) until every member has queued
+                if (m.WaitFor.Count > 0 && now < m.HoldUntil && !m.WaitFor.All(s => Contains(m, s))) continue;
                 int delay = m.StartDelaySeconds > 0 ? m.StartDelaySeconds : cfg.StartDelaySeconds;
                 bool waited = now - m.CreatedAt >= delay || m.Users.Count >= cfg.MaxPlayers;
                 bool enough = m.Users.Count >= Math.Max(1, cfg.MinPlayers);
@@ -170,6 +214,7 @@ namespace ServerLib.Controllers
             m.IsStarted = true;
             m.StartedAt = TimeHelper.UnixTimeNow_Int();
             Debug.PrintInfo($"Match [{m.MatchId}] started on {m.Location}: {m.Users.Count} player(s) -> {m.Ip}:{m.Port} ({m.HostType})", "MatchController");
+            Utilities.ServerEvents.RaiseMatchStarted(m.MatchId, m.Location ?? ""); // 2026-12-06: modding API v2
         }
 
         /// <summary>Removes the session from its match; the match is deleted once empty or when its host leaves.</summary>
@@ -204,6 +249,7 @@ namespace ServerLib.Controllers
                 if (!Matches.Remove(MatchId)) return false;
                 GameServerLauncher.Stop(MatchId);
                 Debug.PrintInfo($"Match [{MatchId}] ended.", "MatchController");
+                Utilities.ServerEvents.RaiseMatchEnded(MatchId); // 2026-12-06: modding API v2
                 return true;
             }
         }
@@ -264,20 +310,45 @@ namespace ServerLib.Controllers
             }
         }
 
-        /// <summary>Group the session queues with (null/empty = none).</summary>
-        public static void SetGroup(string SessionId, string? group)
+        /// <summary>Reconstruction fix (2026-11-30): "Only join matches with the same options as above" (/client/match/sameoptions/{1|0}):
+        /// on = this player only joins matches with his bots setting, and his own matches take only such players.</summary>
+        public static void SetSameOptionsOnly(string SessionId, bool on)
         {
             lock (Lock)
             {
-                if (string.IsNullOrWhiteSpace(group)) Groups.Remove(SessionId);
-                else Groups[SessionId] = group.Trim();
+                if (on) SameOptionsOnly.Add(SessionId);
+                else SameOptionsOnly.Remove(SessionId);
             }
         }
 
-        /// <summary>A started match still taking players (matchmaking.lateJoin*): fewer than maxPlayers * lateJoinPlayerFraction, recently started, server up.</summary>
+        /// <summary>The group id the session queues with for the next JoinMatch (null = none). Set by Web/ClientMatch.Join.</summary>
+        public static void SetPartyGroup(string SessionId, string? groupId)
+        {
+            lock (Lock)
+            {
+                if (string.IsNullOrEmpty(groupId)) Groups.Remove(SessionId);
+                else Groups[SessionId] = groupId;
+            }
+        }
+
+        const long GroupHoldSeconds = 60;
+
+        /// <summary>The leader's match does not start before these sessions joined it (at most GroupHoldSeconds).</summary>
+        public static void HoldFor(MatchData m, IEnumerable<string> sessionIds)
+        {
+            lock (Lock)
+            {
+                foreach (var s in sessionIds) m.WaitFor.Add(s);
+                m.HoldUntil = TimeHelper.UnixTimeNow_Int() + GroupHoldSeconds;
+            }
+        }
+
+        /// <summary>A started match still taking players: started less than matchmaking.lateJoinMinutes ago, late joining
+        /// allowed by its creator, server up. 2026-11-30: the player count no longer matters here (lateJoinPlayerFraction
+        /// is unused); SameRaid still keeps a match at maxPlayers.</summary>
         static bool LateJoinable(MatchData m, MatchmakingConfig cfg, long now) =>
             m.IsStarted && !m.NoLateJoin && (!m.ServerLaunched || m.ServerReady) && cfg.LateJoinMinutes > 0
-            && now - m.StartedAt < cfg.LateJoinMinutes * 60L && m.Users.Count < cfg.MaxPlayers * cfg.LateJoinPlayerFraction;
+            && now - m.StartedAt < cfg.LateJoinMinutes * 60L;
 
         /// <summary>Wait for players the session picked in the game (0 or less = use startDelaySeconds). Returns the value kept.</summary>
         public static int SetWaitSeconds(string SessionId, int seconds)
@@ -348,6 +419,12 @@ namespace ServerLib.Controllers
         public static MatchData? JoinMatch(string ProfileId, Requests.MatchJoin joinMatch, string? remoteIp, out string error)
         {
             error = "";
+            // 0.5.3: !updatestop: no raid starts or is joined until the server restarts
+            if (UpdateStopController.Pending)
+            {
+                error = UpdateStopController.JoinRefusal;
+                return null;
+            }
             Exit(ProfileId); // a player can only queue for one match
             var cfg = Cfg;
             lock (Lock)
@@ -357,12 +434,19 @@ namespace ServerLib.Controllers
                 long now = TimeHelper.UnixTimeNow_Int();
                 string? group = Groups.TryGetValue(ProfileId, out var g) ? g : null;
                 bool joinsLate = !NoLateJoin.Contains(ProfileId);
+                string bots = BotsModes.TryGetValue(ProfileId, out var b) ? b : "server";
+                // Reconstruction fix (2026-11-30): the bots setting used to have to match always, so a player with "host"
+                // (everyone else "server") got a new match of his own every time. Now it only has to match when the joiner
+                // or the match's creator chose "same options only"; otherwise the joiner plays with the match's setting.
+                bool sameOptionsOnly = SameOptionsOnly.Contains(ProfileId);
                 bool SameRaid(MatchData m) => m.Location == joinMatch.location && m.Mode == joinMatch.mode && m.Users.Count < cfg.MaxPlayers
-                    && !m.Departed.Contains(ProfileId);
+                    && !m.Departed.Contains(ProfileId) && (m.Bots == bots || (!sameOptionsOnly && !m.SameOptionsOnly));
                 MatchData? Join(MatchData m, string how)
                 {
                     m.Users.Add(new() { sessionId = ProfileId, group = group });
-                    Debug.PrintDebug($"{ProfileId} joined match [{m.MatchId}] {how} ({m.Users.Count} players)", "MatchController");
+                    TicketFor(m, ProfileId);
+                    string botsNote = m.Bots != bots ? $" (their bots setting {bots}, match keeps {m.Bots})" : ""; // 2026-11-30
+                    Debug.PrintDebug($"{ProfileId} joined match [{m.MatchId}] {how} ({m.Users.Count} players){botsNote}", "MatchController");
                     return m;
                 }
                 // 1. a match a group mate is in (open, or started and still taking players)
@@ -389,7 +473,9 @@ namespace ServerLib.Controllers
                     Mode = joinMatch.mode,
                     CreatedAt = TimeHelper.UnixTimeNow_Int(),
                     StartDelaySeconds = WaitSeconds.TryGetValue(ProfileId, out int wait) ? wait : cfg.StartDelaySeconds,
-                    NoLateJoin = !joinsLate
+                    NoLateJoin = !joinsLate,
+                    Bots = bots,
+                    SameOptionsOnly = sameOptionsOnly // Reconstruction fix (2026-11-30)
                 };
 
                 string mode = (cfg.Mode ?? "auto").ToLowerInvariant();
@@ -444,6 +530,7 @@ namespace ServerLib.Controllers
                 }
 
                 Matches.Add(match.MatchId, match);
+                TicketFor(match, ProfileId);
                 if (launchForHost)
                 {
                     match.ServerLaunched = GameServerLauncher.Launch(match, out string launchError);
@@ -532,12 +619,107 @@ namespace ServerLib.Controllers
             return configured != "" ? configured : host;
         }
 
+        /// <summary>
+        /// 0.5.0 (2026-12-01): /client/profile/status entry with the join ticket. "ticket": the client sends it in the UNET
+        /// join (msg 147) and the game server checks it (/server/match/ticket/...). "matchSecret": only for the player
+        /// who hosts the match (player-hosted game servers authenticate their /server/... calls with it).
+        /// </summary>
+        public class TicketedProfileStatus : Other.ProfileStatus
+        {
+            [Newtonsoft.Json.JsonProperty("ticket", NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+            public string? ticket;
+
+            [Newtonsoft.Json.JsonProperty("matchSecret", NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+            public string? matchSecret;
+        }
+
+        /// <summary>The player's join ticket for this match (made on first use; same for reconnects). Call under Lock.</summary>
+        static string TicketFor(MatchData m, string sessionId)
+        {
+            if (!m.Tickets.TryGetValue(sessionId, out var t))
+                m.Tickets[sessionId] = t = Utilities.PasswordHash.RandomHex(16);
+            return t;
+        }
+
+        /// <summary>0.5.0: checks a join ticket for the game server: null = fine, else the reason.</summary>
+        public static string? CheckTicket(string matchId, string profileId, string ticket)
+        {
+            string? aid = CharacterController.AidOfProfile(profileId);
+            if (aid == null) return "unknown profile";
+            lock (Lock)
+            {
+                if (!Matches.TryGetValue(matchId, out var m)) return "no such match";
+                if (!Contains(m, aid)) return "the player is not in this match";
+                if (!m.Tickets.TryGetValue(aid, out var t) || !Utilities.PasswordHash.SameSecret(t, ticket ?? "")) return "wrong ticket";
+            }
+            var ban = BanController.Blocking(aid, null);
+            if (ban != null) return BanController.Message(ban);
+            return null;
+        }
+
+        /// <summary>0.5.0: queues a kick for the game server of the match this account is in. False when not in a started match.</summary>
+        public static bool QueueKick(string aid, string reason, string type = "kick")
+        {
+            var character = CharacterController.GetCharacter(aid);
+            lock (Lock)
+            {
+                foreach (var m in Matches.Values)
+                {
+                    if (!Contains(m, aid) || !m.IsStarted) continue;
+                    m.Actions.Add(new Newtonsoft.Json.Linq.JObject
+                    {
+                        ["type"] = type,
+                        ["profileId"] = character?.Id ?? "",
+                        ["reason"] = reason ?? ""
+                    });
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        /// <summary>0.5.3: queues a game-server action for every match (UpdateStopController "endearly"). Returns how many.</summary>
+        public static int QueueForAll(Newtonsoft.Json.Linq.JObject action)
+        {
+            lock (Lock)
+            {
+                foreach (var m in Matches.Values)
+                    m.Actions.Add((Newtonsoft.Json.Linq.JObject)action.DeepClone());
+                return Matches.Count;
+            }
+        }
+
+        /// <summary>0.5.0: the queued actions of a match, cleared (/server/match/actions/{matchId}).</summary>
+        public static List<Newtonsoft.Json.Linq.JObject> TakeActions(string matchId)
+        {
+            lock (Lock)
+            {
+                if (!Matches.TryGetValue(matchId, out var m)) return new();
+                var list = m.Actions.ToList();
+                m.Actions.Clear();
+                return list;
+            }
+        }
+
+        /// <summary>0.5.0: the match whose game server uses this secret, or null.</summary>
+        public static MatchData? FindBySecret(string? secret)
+        {
+            if (string.IsNullOrEmpty(secret)) return null;
+            lock (Lock)
+                return Matches.Values.FirstOrDefault(m => Utilities.PasswordHash.SameSecret(m.Secret, secret));
+        }
+
         /// <summary>The profile-status entry for this session (what /client/profile/status reports).</summary>
         public static Other.ProfileStatus StatusFor(string SessionId, string ProfileId, ClientEndpoint? endpoint = null)
         {
-            var status = new Other.ProfileStatus { profileid = ProfileId, status = "Free", ip = "", port = 0 };
+            var status = new TicketedProfileStatus { profileid = ProfileId, status = "Free", ip = "", port = 0 };
             var (match, isNew) = GetMatch(SessionId);
             if (isNew) return status;
+            lock (Lock)
+            {
+                status.ticket = TicketFor(match, SessionId);
+                if (match.HostType == EHostType.Player && match.HostId == SessionId) status.matchSecret = match.Secret;
+            }
             status.status = match.IsStarted ? "Busy" : "MatchWait";
             status.ip = AddressFor(match, endpoint);
             if (match.IsStarted)
@@ -549,7 +731,7 @@ namespace ServerLib.Controllers
                             (endpoint != null ? $" (game reached the backend from {NetAddress.Normalize(endpoint.Remote)} at {NetAddress.Normalize(endpoint.Local)})" : ""), "MatchController");
                 }
             }
-            status.port = match.Port;
+            status.port = match.Port + Cfg.TestPortOffset; // 0.5.0: test relay offset (matchmaking.testPortOffset, 0 = off)
             status.location = match.Location;
             status.gameMode = "deathmatch";
             return status;

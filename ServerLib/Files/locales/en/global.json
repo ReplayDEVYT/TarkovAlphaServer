@@ -694,6 +694,11 @@
 				"ShortName": "Junk box",
 				"Description": "A box full of junk that nobody will call treasure."
 			},
+			"node_602543c13fee350cd564d032": {
+				"Name": "Sorting table",
+				"ShortName": "Sorting table",
+				"Description": "A table next to the stash to lay out items before they are put away."
+			},
 			"node_566abbc34bdc2d92178b4576": {
 				"Name": "Stash",
 				"ShortName": "Stash",
@@ -2699,6 +2704,706 @@
 				"Name": "Grizzly First Aid Kit",
 				"ShortName": "Grizzly",
 				"Description": "Travel Grizzly Medical Kit is considered one of the best first aid kits. It contains everything necessary to provide timely medical care in extreme conditions."
+			},
+			"node_6a1f00020000000000000003": {
+				"Name": "AKS-74UB dust cover",
+				"ShortName": "AKS-74UB",
+				"Description": "Standard dust cover of the AKS-74UB."
+			},
+			"node_6a1f00020000000000000001": {
+				"Name": "Kalashnikov AKS-74UB 5.45x39",
+				"ShortName": "AKS-74UB",
+				"Description": "AKS-74U variant with its own dust cover and a dovetail side mount for optical and night sights."
+			},
+			"node_6a1f00020000000000000002": {
+				"Name": "Kalashnikov AKS-74UN 5.45x39",
+				"ShortName": "AKS-74UN",
+				"Description": "AKS-74U with a dovetail side mount for night and optical sights."
+			},
+			"node_6a1f00020000000000000004": {
+				"Name": "Eotech XPS3-0 holographic sight",
+				"ShortName": "XPS3-0",
+				"Description": "Eotech XPS3-0 holographic sight with a single red dot ring reticle."
+			},
+			"node_6a1f00020000000000000005": {
+				"Name": "Eotech XPS3-2 holographic sight",
+				"ShortName": "XPS3-2",
+				"Description": "Eotech XPS3-2 holographic sight with a two-dot ballistic reticle."
+			},
+			"node_6a1f00020000000000000006": {
+				"Name": "VOMZ Pilad P1X42 ('WEAVER') reflex sight",
+				"ShortName": "P1X42W",
+				"Description": "Open type reflex sight with three switchable reticles (Alt + aim)."
+			},
+			"node_5aa2ba71e5b5b000137b758f": {
+				"Name": "MSA Sordin Supreme PRO-X/L active headphones",
+				"ShortName": "Sordin",
+				"Description": "Sordin Supreme PRO-X/L amplifies low-level sounds while suppressing impulse noises. Water resistant for outdoor usage."
+			},
+			"node_587df3a12459772c28142567": {
+				"Name": "10 rnds. SKS internal box magazine 7.62x39",
+				"ShortName": "SKS int.",
+				"Description": "10-round integral SKS magazine for 7.62x39 cartridges."
+			},
+			"node_69413241b1ce1e5fbb09ed0a": {
+				"Name": "CENS ProFlex DX5 tactical earplug",
+				"ShortName": "ProFlex",
+				"Description": "A high-end solution in tactical hearing protection. Custom-made to fit the wearer, so this matching size is a real stroke of luck."
+			},
+			"node_628e4e576d783146b124c64d": {
+				"Name": "Peltor ComTac IV Hybrid headset (Coyote Brown)",
+				"ShortName": "ComTac IV",
+				"Description": "The ComTac IV Hybrid Communication Headset is designed to help reduce exposure to hazardous levels of noise, improve situational awareness and at the same time enable two-way radio communication in noisy environments. The headset's electronics are contained completely inside the headset housing, eliminating the need for a large, heavy external radio control box. The headband mechanically stabilizes the headset to help relieve issues of earplugs dislodging from cable snags and body movement. Designed for comfortable use with a ballistic helmet."
+			},
+			"node_5b432b965acfc47a8774094e": {
+				"Name": "GSSh-01 active headset",
+				"ShortName": "GSSh-01",
+				"Description": "The GSSh-01 headset is used in the Russian Ratnik military gear set."
+			},
+			"node_5e4d34ca86f774264f758330": {
+				"Name": "Walkers Razor Digital headset",
+				"ShortName": "Razor",
+				"Description": "The Razor electronic ear muffs feature an ultra low-profile design and a rubberized coating for added durability and comfort, also providing optimal hearing protection. Manufactured by Walkers."
+			},
+			"node_5a7c4850e899ef00150be885": {
+				"Name": "6B47 Ratnik-BSh helmet",
+				"ShortName": "6B47",
+				"Description": "6B47 is an aramid helmet of Russian origin. As part of the Ratnik program, it is the new standard-issue helmet for most of the Russian Armed Forces. The 6B47 is similar to previous generation helmets such as the 6B7-1M and 6B27. It has equal protection but weighs slightly less, floats in water, and has mounting equipment for lights and night vision devices. The helmet can be fitted with a variety of covers for different environments."
+			},
+			"node_5c17a7ed2e2216152142459c": {
+				"Name": "Crye Precision AirFrame helmet (Tan)",
+				"ShortName": "AirFrame",
+				"Description": "The AirFrame ballistic helmet sets the standards in protection, comfort, and modularity. The unique overlapping shell design of the AirFrame creates an integrated vent that provides passive cooling and can reduce the damaging effects of explosive blast waves. Highly modular. Manufactured by Crye Precision."
+			},
+			"node_5a154d5cfcdbcb001a3b00da": {
+				"Name": "Ops-Core FAST MT Super High Cut helmet (Black)",
+				"ShortName": "FAST MT",
+				"Description": "The Ops-Core FAST ballistic helmet is popular in special forces all around the world. Can be modified with different components. Black version."
+			},
+			"node_65719f0775149d62ce0a670b": {
+				"Name": "NPP KlASS Tor-2 helmet (Olive Drab)",
+				"ShortName": "Tor-2",
+				"Description": "NPP KlASS Tor-2 is an assault protective helmet with a removable bullet-resistant visor and an integrated system for installing additional equipment (NVG, headsets, tactical lights, cameras, IR strobe lights, etc.)."
+			},
+			"node_5e9dcf5986f7746c417435b3": {
+				"Name": "LBT-8005A Day Pack backpack",
+				"ShortName": "Day Pack",
+				"Description": "A simple and reliable 14-liter backpack in Multicam Black camouflage. Manufactured by London Bridge Trading."
+			},
+			"node_5c0e51be86f774598e797894": {
+				"Name": "6B13 assault armor (Flora)",
+				"ShortName": "6B13 FL",
+				"Description": "The main armored vest for personnel of combat units of the ground forces, airborne troops, marines, etc. The vest is designed to protect vital organs from being hit by firearms, shell fragments, mines, grenades, and cold weapons, reducing the severity of armor contusion injury when performing combat missions. Flora camouflage version."
+			},
+			"node_59e763f286f7742ee57895da": {
+				"Name": "Pilgrim tourist backpack",
+				"ShortName": "Pilgrim",
+				"Description": "A large and brightly colored backpack that is perfect for the tourist on a raid."
+			},
+			"node_5ab8ee7786f7742d8f33f0b9": {
+				"Name": "VKBO army bag",
+				"ShortName": "VKBO",
+				"Description": "Included in the all-season basic equipment kit (VKBO). Designed for transportation and storage of personal items of soldiers."
+			},
+			"node_5ab8f04f86f774585f4237d8": {
+				"Name": "Tactical sling bag",
+				"ShortName": "Sling",
+				"Description": "An original sling bag for everyday wear or for active rest."
+			},
+			"node_5b44c6ae86f7742d1627baea": {
+				"Name": "ANA Tactical Beta 2 Battle backpack",
+				"ShortName": "Beta 2",
+				"Description": "A lightweight and capacious backpack from ANA Tactical. Specially designed for use in dynamic conditions and on rough terrain."
+			},
+			"node_5ca20d5986f774331e7c9602": {
+				"Name": "WARTECH Berkut BB-102 backpack",
+				"ShortName": "Berkut",
+				"Description": "A tactical backpack with front loading capabilities. Suitable for use by military and security forces, or for military tactical games. Manufactured in WARTECH."
+			},
+			"node_618bb76513f5097c8d5aa2d5": {
+				"Name": "Gruppa 99 T20 backpack",
+				"ShortName": "T20",
+				"Description": "A backpack with a volume of 22 liters with an ergonomic harness for time-limited tasks. The backpack can be used for both operational tasks and urban carry. With proper packing, the inner volume of the backpack can be 25-27 liters. The minimalistic design and military functionality will be useful in urban environments. Manufactured by Gruppa 99."
+			},
+			"node_5ab8ebf186f7742d8b372e80": {
+				"Name": "SSO Attack 2 raid backpack",
+				"ShortName": "Attack 2",
+				"Description": "The 60-liter \"Attack 2\" raid backpack is intended for carrying personal belongings and equipment through tough field conditions."
+			},
+			"node_5c0e774286f77468413cc5b2": {
+				"Name": "Mystery Ranch Blackjack 50 backpack (Multicam)",
+				"ShortName": "Blackjack 50",
+				"Description": "A backpack made for long and successful raids, manufactured by Mystery Ranch."
+			},
+			"node_5c0e805e86f774683f3dd637": {
+				"Name": "3V Gear Paratus 3-Day Operators Tactical backpack",
+				"ShortName": "Paratus",
+				"Description": "A modular, PVC-backed, polyester backpack for PMC operators who are going to be traversing across the rugged terrain of the Norvinsk region."
+			},
+			"node_5d5d940f86f7742797262046": {
+				"Name": "Oakley Mechanism heavy duty backpack (Black)",
+				"ShortName": "Mechanism",
+				"Description": "The Mechanism backpack offers versatility and durable construction that accommodates any adventure. Heavy-duty metal clips, zips, and hook-and-loop closures create secure storage, and a flap-top opening means more room for hauling larger items. A variety of specialized pockets deliver military-style organization and easy access, and padded adjustable shoulder straps keep every excursion comfortable."
+			},
+			"node_5df8a4d786f77412672a1e3b": {
+				"Name": "6Sh118 raid backpack",
+				"ShortName": "6Sh118",
+				"Description": "The 6Sh118 raid backpack is part of the 2nd generation \"Ratnik\" gear kit for combat. The 6Sh118 tactical army backpack is a modernization of the 6B38 Permyachka model raid backpack. The raid 6Sh118 backpack is designed to carry fire support equipment, weapons, ammunition, elements of mountain equipment, as well as the personal belongings of individual soldiers. The backpack can be used during combat operations, long hikes, and raid events."
+			},
+			"node_628e1ffc83ec92260c0f437f": {
+				"Name": "Gruppa 99 T30 backpack",
+				"ShortName": "T30",
+				"Description": "A thirty-liter assault backpack from Gruppa 99. A high-quality solution for conducting special raid operations."
+			},
+			"node_59e7635f86f7742cbf2c1095": {
+				"Name": "BNTI Module-3M body armor",
+				"ShortName": "Module-3M",
+				"Description": "A lightweight bulletproof vest of class 2 of GOST-R protection, used by private security companies and collection services."
+			},
+			"node_5df8a2ca86f7740bfe6df777": {
+				"Name": "6B2 body armor (Flora)",
+				"ShortName": "6B2",
+				"Description": "An old army body armor from Afghanistan war times, mainly designed to protect against pistol bullets and explosion fragments. It fulfilled its mission, but was soon replaced by bulletproof vests with differentiated protection."
+			},
+			"node_5ab8e4ed86f7742d8e50c7fa": {
+				"Name": "MF-UNTAR body armor",
+				"ShortName": "MF-UN",
+				"Description": "A class III body armor used by UN soldiers during the UNTAR mission in Tarkov."
+			},
+			"node_5b44d22286f774172b0c9de8": {
+				"Name": "BNTI Kirasa-N body armor",
+				"ShortName": "Kirasa-N",
+				"Description": "The \"Kirasa N\" body armor is designed for the army and police special forces of the Russian Federation. The bulletproof vest provides circular protection of the human torso. Elements of the damper provide ventilation of the under armor space and reduce the blunt damage."
+			},
+			"node_5c0e5edb86f77461f55ed1f7": {
+				"Name": "BNTI Zhuk-3 body armor (Press)",
+				"ShortName": "Zhuk-3",
+				"Description": "An armored vest of class 3 (Russian GOST) protection for the journalists working in combat zones."
+			},
+			"node_5c0e5bab86f77461f55ed1f3": {
+				"Name": "6B23-1 body armor (Digital Flora)",
+				"ShortName": "6B23-1",
+				"Description": "The \"Zabralo-8\" main armored vest for personnel of combat units of the ground forces, airborne troops, marines, etc. The vest is designed to protect vital organs from being hit by firearms, shell fragments, mines, grenades, and cold weapons, reducing the severity of armor contusion injury when performing combat missions."
+			},
+			"node_5c0e57ba86f7747fa141986d": {
+				"Name": "6B23-2 body armor (Mountain Flora)",
+				"ShortName": "6B23-2 MF",
+				"Description": "The Zabralo-8 main armored vest for personnel of combat units of the ground forces, airborne troops, marines, etc. The vest is designed to protect vital organs from being hit by firearms, shell fragments, mines, grenades, and cold weapons, reducing the severity of armor contusion injury when performing combat missions."
+			},
+			"node_5c0e655586f774045612eeb2": {
+				"Name": "HighCom Trooper TFO body armor (Multicam)",
+				"ShortName": "Trooper",
+				"Description": "A plate armor vest by HighCom, popular among USEC PMCs. The lightweight AR500 class 4 (Russian GOST) protection plates cover only the chest and back areas. Multicam camouflage version."
+			},
+			"node_5ab8e79e86f7742d8b372e78": {
+				"Name": "BNTI Gzhel-K body armor",
+				"ShortName": "Gzhel-K",
+				"Description": "The Gzhel assault bulletproof vest is designed for assault units of the Ministry of Internal Affairs and other law enforcement agencies. A special variant of Gzhel-K armor is equipped with ceramic armored panels based on corundum (Russian GOST class 5 protection)."
+			},
+			"node_5b44cd8b86f774503d30cba2": {
+				"Name": "IOTV Gen4 body armor (Full Protection Kit)",
+				"ShortName": "Gen4 Full",
+				"Description": "The Improved Outer Tactical Vest (IOTV) Gen IV is designed to permit maximum freedom of movement required to assume correct firing positions with the agility to execute and maneuver tasks. Optimal design characteristics ensure the best possible weight distribution of both the ballistic body armor system as well as additional load bearing equipment, thus providing enhanced comfort, wear duration, and mobility. Full protection kit."
+			},
+			"node_5ca2151486f774244a3b8d30": {
+				"Name": "FORT Redut-M body armor",
+				"ShortName": "Redut-M",
+				"Description": "“Redut-M” is a modified version of the well-proven Redut body armor, which is in service of special units of the FSB. The vest is based on advanced technologies in the field of individual armor. Due to the optimized form of armor elements and the outer cover with a special damping-ventilation system, the Redut M armored vest has excellent functional qualities, which facilitates active actions, including those associated with the use of vehicles and in confined spaces."
+			},
+			"node_5ca21c6986f77479963115a7": {
+				"Name": "FORT Redut-T5 body armor",
+				"ShortName": "Redut-T5",
+				"Description": "The FORT \"Redut T5\" armor vest is a reinforced version of Redut armor series, designed with account of the many years of experience in counter-terrorism operations in the Russian Federation."
+			},
+			"node_5c0e625a86f7742d77340f62": {
+				"Name": "BNTI Zhuk-6a body armor",
+				"ShortName": "Zhuk-6a",
+				"Description": "A class 6 (Russian GOST) protection armored vest designed for assault units. Based on the Gzhel armor, serving as its lightweight copy."
+			},
+			"node_5d5d8ca986f7742798716522": {
+				"Name": "SOE Micro Rig",
+				"ShortName": "Micro Rig",
+				"Description": "An extra lightweight and small chest rig with the necessary minimum of pouches. Manufactured by SOE Gear."
+			},
+			"node_5b44c8ea86f7742d1627baf1": {
+				"Name": "BlackHawk! Commando chest harness (Desert Tan)",
+				"ShortName": "Commando",
+				"Description": "Designed for comfort and quick access, this harness puts a lot of additional magazines at the users fingertips. Manufactured by BlackHawk. Desert Tan version."
+			},
+			"node_59e7643b86f7742cbf2c109a": {
+				"Name": "WARTECH TV-109 + TV-106 chest rig",
+				"ShortName": "TV-106 + TV-109",
+				"Description": "The WARTECH gear rig consisting of the TV-106 Battle Belt and TV-109 heavy suspension system. The shoulder straps are reinforced with foam and have MOLLE straps, and the TV-109 combined with the TV-106 completes the belt system into a full-featured gear rig."
+			},
+			"node_5ca20abf86f77418567a43f2": {
+				"Name": "Dynaforce Triton M43-A chest harness",
+				"ShortName": "Triton",
+				"Description": "The Triton M43-A assault chest rig is designed to store and carry ammunition and equipment for use in moderate and hot climates. Manufactured by Dynaforce."
+			},
+			"node_5929a2a086f7744f4b234d43": {
+				"Name": "UMTBS 6sh112 Scout-Sniper",
+				"ShortName": "6sh112 S-S",
+				"Description": "The Universal Modular Transport-Combat System (UMTBS) \"Scout-sniper\" is officially part of the equipment of the armed forces of the Russian Federation. The vest is designed with a modular approach and can be transformed to suit various specific combat tasks. This system includes the vest base, various purpose pouches, and backpacks. Due to the fact that the vest is based on the MOLLE system, it can be used with various compatible pouches beyond those included with the kit. The belt system has soft bumper pads, and its inside is made from breathable materials."
+			},
+			"node_5c0e6a1586f77404597b4965": {
+				"Name": "Belt-A + Belt-B gear rig",
+				"ShortName": "Belt combo",
+				"Description": "Belt-A is the legendary rig from the Afghan war era. This rig was adopted in 1989 and was used by the GRU Special Forces until the beginning of the 21st century. It comes equipped with an added Belt-B that has 10 pouches for VOG grenades."
+			},
+			"node_592c2d1a86f7746dbe2af32a": {
+				"Name": "ANA Tactical Alpha chest rig",
+				"ShortName": "Alpha",
+				"Description": "\"Alpha\" is a high-quality chest rig that fully meets the military standards for reliability and functionality. The combination of integrated pouches and MOLLE straps provides the means of carrying a large number of necessary equipment. The vest is designed as a classic chest rig. In this type of vest, all the gear is located in the front and side parts, while the back part is comprised of adjustment belts and straps. Manufactured by ANA Tactical."
+			},
+			"node_5ab8dab586f77441cd04f2a2": {
+				"Name": "WARTECH MK3 TV-104 chest rig",
+				"ShortName": "MK3 TV-104",
+				"Description": "This chest rig platform is designed for placing equipment in the chest and abdomen areas, with an open back. Includes integrated pouches, designed for 8 magazines. Can be used both separately and on top of the armor vest. Manufactured by WARTECH."
+			},
+			"node_5d5d85c586f774279a21cbdb": {
+				"Name": "Haley Strategic D3CRX Chest Harness",
+				"ShortName": "D3CRX",
+				"Description": "The Haley Strategic D3CRX Combat chest rig is one of the most respected PMC rig systems. Ease and comfort of use are supported by the presence of the optimal number of pouches."
+			},
+			"node_5df8a42886f77412640e2e75": {
+				"Name": "Velocity Systems MPPV Multi-Purpose Patrol Vest",
+				"ShortName": "MPPV",
+				"Description": "Multi-Purpose Patrol Vest is designed for those patrolling situations where armor is not needed. A lightweight rig with a lot of pouches. Manufactured by Velocity Systems."
+			},
+			"node_5a341c4686f77469e155819e": {
+				"Name": "Face cover",
+				"ShortName": "Face cover",
+				"Description": "Face cover"
+			},
+			"node_59e7708286f7742cbd762753": {
+				"Name": "Ushanka ear flap hat",
+				"ShortName": "Ushanka",
+				"Description": "The Ushanka ear flap hat is a classic hat worn by Russian people, or that is at least what most people from the west seem to believe."
+			},
+			"node_59e770f986f7742cbe3164ef": {
+				"Name": "Army cap",
+				"ShortName": "Army",
+				"Description": "A standard military cap, worn by soldiers."
+			},
+			"node_5aa2a7e8e5b5b00016327c16": {
+				"Name": "USEC baseball cap (Tan)",
+				"ShortName": "USEC",
+				"Description": "A tactical USEC PMC baseball cap. Tan version."
+			},
+			"node_5aa2b87de5b5b00016327c25": {
+				"Name": "BEAR baseball cap (Green)",
+				"ShortName": "BEAR",
+				"Description": "A tactical BEAR PMC baseball cap. Green version."
+			},
+			"node_5aa2ba46e5b5b000137b758d": {
+				"Name": "UX PRO beanie",
+				"ShortName": "UXPRO",
+				"Description": "The warm and comfortable UX PRO beanie. For you, only for you. And that guy, too."
+			},
+			"node_5b4327aa5acfc400175496e0": {
+				"Name": "MIL-TEC boonie hat",
+				"ShortName": "Boonie",
+				"Description": "MIL-TEC-produced boonie hat, which can be used for protection from the sun. Or you can operate wearing it like a true SEAL Team Six operator."
+			},
+			"node_5aa2b9ede5b5b000137b758b": {
+				"Name": "Kinda cowboy hat",
+				"ShortName": "Cowboy",
+				"Description": "Yeeeeeeee-haaaaaaaaaaaaw! Or not..."
+			},
+			"node_5b43271c5acfc432ff4dce65": {
+				"Name": "Bandana",
+				"ShortName": "Bandana",
+				"Description": "A green colored headgear, actively used by special forces around the world."
+			},
+			"node_59e7715586f7742ee5789605": {
+				"Name": "Respirator",
+				"ShortName": "Respirator",
+				"Description": "Respiratory mask or anti-aerosol respirator is a basic respiratory protective equipment."
+			},
+			"node_5ab8f85d86f7745cd93a1cf5": {
+				"Name": "Shemagh (Green)",
+				"ShortName": "Shemagh",
+				"Description": "A favorite headpiece of PMCs around the globe."
+			},
+			"node_5b4326435acfc433000ed01d": {
+				"Name": "Neoprene mask",
+				"ShortName": "Mask",
+				"Description": "Neoprene light mask for the face with a creative image of a fiery flame. With such a mask, youre not just cool, youre dangerous."
+			},
+			"node_5b432f3d5acfc4704b4a1dfb": {
+				"Name": "Momex balaclava",
+				"ShortName": "Momex",
+				"Description": "A tactical balaclava with a single hole for eyes."
+			},
+			"node_5ab8f39486f7745cd93a1cca": {
+				"Name": "Cold Fear infrared balaclava",
+				"ShortName": "CF",
+				"Description": "A quality balaclava with a special technological material, which ensures maximum warmth in the most severe frosts. But we do not need it for warmth. We need it to look tactical."
+			},
+			"node_5ab8f4ff86f77431c60d91ba": {
+				"Name": "Ghost balaclava",
+				"ShortName": "Ghost",
+				"Description": "A tactical balaclava with a skull print. \"Bloody yanks! I thought they were the good guys!\""
+			},
+			"node_5bd073a586f7747e6f135799": {
+				"Name": "Fake mustache",
+				"ShortName": "Mustache",
+				"Description": "Quite a strange item for current events, but, nevertheless, will allow you to get a real tactical look of a 80-90s spec-ops operator. Sequisha style!"
+			},
+			"node_59e770b986f7742cbd762754": {
+				"Name": "Anti-fragmentation glasses",
+				"ShortName": "AFGlass",
+				"Description": "These anti-fragmentation glasses are designed to protect the eyes and part of users face from shell fragments, drops of chemically aggressive liquids and oils, coarsely dispersed aerosols, thermal factors, atmospheric influences, and mechanical damages in all types of combat operations and during daily activities."
+			},
+			"node_5aa2b923e5b5b000137b7589": {
+				"Name": "Round frame sunglasses",
+				"ShortName": "RGlasses",
+				"Description": "Sunglasses with a round-shaped frame. Cool and stylish!"
+			},
+			"node_5aa2b9aee5b5b00015693121": {
+				"Name": "RayBench Hipster Reserve sunglasses",
+				"ShortName": "RayBench",
+				"Description": "If you want to be an icon of style, then these glasses are for you. Smoothie as a gift."
+			},
+			"node_5b432be65acfc433000ed01f": {
+				"Name": "6B34 anti-fragmentation glasses",
+				"ShortName": "6B34",
+				"Description": "A pair of 6B34 anti-fragmentation glasses from the Ratnik Russian military gear set."
+			},
+			"node_5aa2b986e5b5b00014028f4c": {
+				"Name": "Dundukk sport sunglasses",
+				"ShortName": "Dundukk",
+				"Description": "Modern sunglasses, made in a sporty style. Great for a stylish shootout at the gas station."
+			},
+			"node_5d5fca1ea4b93635fd598c07": {
+				"Name": "Crossbow tactical glasses",
+				"ShortName": "Crossbow",
+				"Description": "Ballistic glasses with impact-resistant polycarbonate lenses."
+			},
+			"node_5b46238386f7741a693bcf9c": {
+				"Name": "Kiver-M face shield",
+				"ShortName": "Kiver FS",
+				"Description": "A special faceshield for the FORT Kiver-M bulletproof helmet, made out of heavy-duty glass."
+			},
+			"node_5a16badafcdbcb001865f72d": {
+				"Name": "Ops-Core FAST Side Armor",
+				"ShortName": "FAST Ears",
+				"Description": "An additional armor module for the Ops-Core FAST helmet, protects the ears from shrapnel and small caliber ricochets."
+			},
+			"node_5a16ba61fcdbcb098008728a": {
+				"Name": "Ops-Core FAST Gunsight Mandible",
+				"ShortName": "Gunsight",
+				"Description": "An additional armor module for the Ops-Core FAST helmet, mounted on the Side Armor component."
+			},
+			"node_5a16b672fcdbcb001912fa83": {
+				"Name": "Ops-Core FAST Visor",
+				"ShortName": "FAST",
+				"Description": "The FAST visor, designed to protect the eyes and part of the users face from shell fragments, mines, grenades, drops of chemically aggressive liquids and oils, coarsely dispersed aerosols, thermal factors, atmospheric influences and mechanical damages in all types of combat operations."
+			},
+			"node_5a16b7e1fcdbcb00165aa6c9": {
+				"Name": "Ops-Core FAST multi-hit ballistic face shield",
+				"ShortName": "FAST FS",
+				"Description": "A special high-strength ballistic visor for the Ops-Core FAST helmet, used by the special forces assault teams."
+			},
+			"node_5c178a942e22164bef5ceca3": {
+				"Name": "Crye Precision AirFrame Chops",
+				"ShortName": "AF Chops",
+				"Description": "An additional armor module for the Crye Precision AirFrame helmet, which protects the ear and the jaw area from fragmentation and small-caliber ricochets."
+			},
+			"node_5c1793902e221602b21d3de2": {
+				"Name": "Crye Precision AirFrame Ears",
+				"ShortName": "AF Ears",
+				"Description": "An additional armor module for the Crye Precision AirFrame helmet, which protects the ear area from fragmentation and small-caliber ricochets."
+			},
+			"node_65719f9ef392ad76c50a2ec8": {
+				"Name": "NPP KlASS Tor-2 helmet face shield",
+				"ShortName": "Tor-2 FS",
+				"Description": "A special visor for the NPP KlASS Tor-2 helmet, made of heavy-duty glass."
+			},
+			"node_5aa7e3abe5b5b000171d064d": {
+				"Name": "ZSh-1-2M face shield",
+				"ShortName": "ZSh-1-2M FS",
+				"Description": "A special face shield for the ZSH-1-2M armored helmet. Made of heavy-duty materials."
+			},
+			"node_5aa7e373e5b5b000137b76f0": {
+				"Name": "Altyn face shield",
+				"ShortName": "Altyn FS",
+				"Description": "A special armored face shield for the \"Altyn\" heavy assault helmet. Increases the chances of surviving the impacts of bullets and shrapnel."
+			},
+			"node_5ac4c50d5acfc40019262e87": {
+				"Name": "Kolpak-1S face shield",
+				"ShortName": "K-1S",
+				"Description": "A weak protection from eye and face damage, made to mount on Kolpak-1S helmet."
+			},
+			"node_5aa7e454e5b5b0214e506fa2": {
+				"Name": "ZSh-1-2M helmet",
+				"ShortName": "ZSh-1-2M",
+				"Description": "The ZSh-1-2M helmet consists of a durable alloy covered from the inside by aramid fabrics which does not allow penetration of the protective layer and absorbs the dynamic impact of bullets or shrapnel."
+			},
+			"node_5aa7e276e5b5b000171d0647": {
+				"Name": "Altyn bulletproof helmet",
+				"ShortName": "Altyn",
+				"Description": "The \"Altyn\" helmets passed real combat tests in Afghanistan and Chechnya and are still in service with the Ministry of Internal Affairs of the Russian Federation and the army special forces. Can be equipped with an armored faceshield visor."
+			},
+			"node_59e7711e86f7746cae05fbe1": {
+				"Name": "Kolpak-1S riot helmet",
+				"ShortName": "K-1S",
+				"Description": "Kolpak-1S protects the head from the cold piercing-cutting weapons in a special class of protection GOST R50744-95, from fragmentation with an energy of impact up to 50 J, and also serves to reduce the dynamic loads arising from the above-mentioned means of destruction. Kolpak-1 protective helmets are recommended by the Interdepartmental Commission for equipping units of the patrol service, traffic police, OMON and other special units of the Ministry of Internal Affairs of Russia."
+			},
+			"node_5a16b8a9fcdbcb00165aa6ca": {
+				"Name": "PVS-14 night vision on a Norotos TATM helmet mount",
+				"ShortName": "PVS-14 TATM",
+				"Description": "An AN/PVS-14 night vision monocular on a Norotos dual dovetail adapter and a TATM helmet mount. Fits helmets with an NVG shroud; flips down in front of the eye and up out of the way. Can't be used with a face shield."
+			},
+			"node_5926bb2186f7744b1c6c6e60": {
+				"Name": "HK MP5 9x19 submachinegun (Navy 3 Round Burst)",
+				"ShortName": "MP5",
+				"Description": "HK MP5 submachinegun with Navy 3 Round Burst firing mechanism version, which features three-round cutoff. Widely acclaimed model of a submachinegun, primarily known as weapon of GSG9 and similar forces of the world, and famous through frequent appearance in movies and video games."
+			},
+			"node_5926c3b286f774640d189b6b": {
+				"Name": "Standard MP5 30-round 9x19 magazine",
+				"ShortName": "9х19 MP5",
+				"Description": "30-round 9x19 magazine for MP5."
+			},
+			"node_5a351711c4a282000b1521a4": {
+				"Name": "X Products X-5 MP5 50-round 9x19 magazine",
+				"ShortName": "9х19 50 MP5",
+				"Description": "50-round 9x19 magazine for MP5."
+			},
+			"node_5926c0df86f77462f647f764": {
+				"Name": "HK MP5 Upper receiver",
+				"ShortName": "MP5 Upper",
+				"Description": "MP5 retracting handle\nStandard retracting handle for MP5-based weapons.\n"
+			},
+			"node_5926c36d86f77467a92a8629": {
+				"Name": "MP5 Wide Tropical Polymer handguard",
+				"ShortName": "MP5WT",
+				"Description": "Polymer handguard for HK-produced MP5 SMG, the so-called Wide Tropical version."
+			},
+			"node_5a9548c9159bd400133e97b3": {
+				"Name": "MP5 TL-99 Aluminum handguard",
+				"ShortName": "TL-99",
+				"Description": "Aluminium handguard for MP5 produced by Brugger and Thomet, equipped with 3 rail mounts for installation of additional devices."
+			},
+			"node_5926d2be86f774134d668e4e": {
+				"Name": "HK MP5 Drum Rearsight",
+				"ShortName": "MP5 Drum Rearsight",
+				"Description": "Standard rear sight for HK-made MP5."
+			},
+			"node_5926d3c686f77410de68ebc8": {
+				"Name": "HK A2 Stock",
+				"ShortName": "HK A2",
+				"Description": "Fixed stock for HK-produced MP5."
+			},
+			"node_5926d40686f7740f152b6b7e": {
+				"Name": "HK A3 old stock model.",
+				"ShortName": "HK A3",
+				"Description": "Retractable stock for old version of MP5s by HK."
+			},
+			"node_5926e16e86f7742f5a0f7ecb": {
+				"Name": "3 Lug thread protector",
+				"ShortName": "3 Lug",
+				"Description": "HK 3 Lug Adapter and thread protector"
+			},
+			"node_5926dad986f7741f82604363": {
+				"Name": "MFI HK Universal Low Profile Scope Mount",
+				"ShortName": "MFIHKMOUNT",
+				"Description": "Universal mount for HK weapon systems, designed and produced by MFI company. Designed for installation of reflex sights and scopes on HK weapons family."
+			},
+			"node_5a966ec8a2750c00171b3f36": {
+				"Name": "B&T 3x rail mount for MP5",
+				"ShortName": "B&T 3x",
+				"Description": "Rail mount designed by Brugger and Thomet for MP5, it is used for installation of scopes and reflex sights."
+			},
+			"node_5926f2e086f7745aae644231": {
+				"Name": "HK MP5 Upper receiver",
+				"ShortName": "MP5SD",
+				"Description": "Upper receiver for the MP5SD manufactured by HK."
+			},
+			"node_5926f34786f77469195bfe92": {
+				"Name": "MP5SD Polymer handguard",
+				"ShortName": "MP5SD HG",
+				"Description": "Polymer handguard for HK-produced MP5 SMG, the SD version."
+			},
+			"node_5926d33d86f77410de68ebc0": {
+				"Name": "MP5SD 9x19 silencer",
+				"ShortName": "MP5SD suppressor",
+				"Description": "HK-made silencer for MP5SD."
+			},
+			"node_59c63b4486f7747afb151c1c": {
+				"Name": "B&T MP5 SD Tri Rail Ring Mount",
+				"ShortName": "SD TRR",
+				"Description": "B&T Tri Rail Ring mount is installed on the MP5SD silencer and adds 3 Picatinny rails, designed for attachment of additional equipment"
+			},
+			"node_5926c32286f774616e42de99": {
+				"Name": "MP5 Cocking Handle",
+				"ShortName": "MP5 Cocking",
+				"Description": "Default HK MP5 cocking handle."
+			},
+			"node_5ae08f0a5acfc408fb1398a1": {
+				"Name": "Mosin bolt-action sniper rifle",
+				"ShortName": "Mosin",
+				"Description": "Mosin–Nagant M91/30 PU is a sniper variant of the famous russian rifle, which was commonly in use by russian snipers during WW2."
+			},
+			"node_5ae0973a5acfc4001562206c": {
+				"Name": "Regular 4rnd magazine for Mosin rifle ",
+				"ShortName": "Mos.Std.",
+				"Description": "Regular 4rnd magazine designed for \r\nMosin rifle. "
+			},
+			"node_5887431f2459777e1612938f": {
+				"Name": "7.62х54R LPS Gzh",
+				"ShortName": "LPS Gzh",
+				"Description": "(index GRAU - 57-N-323S) - cartridge with a light bullet LPS with steel core, bimetallic."
+			},
+			"node_59e77a2386f7742ee578960a": {
+				"Name": "7.62x54R 7N1 Sniper cartridge",
+				"ShortName": "7N1",
+				"Description": "7.62x54R 7N1 Sniper rifle cartridge"
+			},
+			"node_5bae13ded4351e44f824bf38": {
+				"Name": "7.62x54r ProMag OPFOR for Archangel Mosin rifle kit, 10-round capacity",
+				"ShortName": "AA762R 02",
+				"Description": "Detachable magazine for Archangel mosin rifle kit, manufactured by Promag."
+			},
+			"node_5ae096d95acfc400185c2c81": {
+				"Name": "Regular Mosin rifle stock",
+				"ShortName": "Mosin Stock",
+				"Description": "Regular wooden stock for Mosin sniper rifle."
+			},
+			"node_5bbde409d4351e003562b036": {
+				"Name": "Recoil pad from Aim Sports for Mosin rifle",
+				"ShortName": "Recoil pad",
+				"Description": "Recoil pad for the Mosin rifle. Produced by Aim Sports."
+			},
+			"node_5bbde41ed4351e003562b038": {
+				"Name": "Tacfire pistol grip for Mosin rifle",
+				"ShortName": "pgmn",
+				"Description": "Tacfire pistol grip for Mosin rifle."
+			},
+			"node_5bae13bad4351e00320204af": {
+				"Name": "ProMag Archangel OPFOR PRS Mosin rifle stock",
+				"ShortName": "Archangel OPFOR PRS",
+				"Description": "Archangel OPFOR PRS for Mosin sniper rifle."
+			},
+			"node_5bbdb870d4351e00367fb67d": {
+				"Name": "ATI Monte Carlo Mosin rifle stock",
+				"ShortName": "Monte Carlo",
+				"Description": "ATI \"Monte Carlo\" stock for Mosin sniper rifle."
+			},
+			"node_5bfd35380db83400232fe5cc": {
+				"Name": "Infantry Mosin rifle stock",
+				"ShortName": "Infantry mosin Stock",
+				"Description": "Infantry wooden stock for Mosin sniper rifle."
+			},
+			"node_5bfd36290db834001966869a": {
+				"Name": "Sawn off Mosin rifle sniper stock",
+				"ShortName": "Sawn off sniper Mosin Stock",
+				"Description": "Sawn off  sniper stock for Mosin sniper rifle."
+			},
+			"node_5bfd36ad0db834001c38ef66": {
+				"Name": "Sawn off regular Mosin rifle stock",
+				"ShortName": "Sawn off Mosin stock",
+				"Description": "Sawn off regular wooden stock for Mosin sniper rifle."
+			},
+			"node_5bfd37c80db834001d23e842": {
+				"Name": "Mosin rifle sniper carabine stock",
+				"ShortName": "Mosin sniper carabine stock",
+				"Description": "Sniper carabine wooden stock for Mosin sniper rifle."
+			},
+			"node_5bfd384c0db834001a6691d3": {
+				"Name": "Mosin carabine stock",
+				"ShortName": "Mosin carabine stock",
+				"Description": "Wooden stock for Mosin carabine rifle."
+			},
+			"node_5ae09bff5acfc4001562219d": {
+				"Name": "Regular 730mm Mosin barrel",
+				"ShortName": "730mm Mosin barrel",
+				"Description": "Regular 730mm barrel designed for Mosin rifle."
+			},
+			"node_5ae099875acfc4001714e593": {
+				"Name": "Mosin frontsight",
+				"ShortName": "Mosin fs",
+				"Description": "Regular front sight for Mosin rifle."
+			},
+			"node_5ae099925acfc4001a5fc7b3": {
+				"Name": "Mosin Rearsight",
+				"ShortName": "Mosin rs.",
+				"Description": "Regular rear sight for Mosin rifle."
+			},
+			"node_5bbdb811d4351e45020113c7": {
+				"Name": "Aim Sports \"Tri-Rail\" rail for Mosin rifle",
+				"ShortName": "Tri-Rail",
+				"Description": "Picatinny rail for Mosin rifle, which should be mounted instead regular rear sight."
+			},
+			"node_5bc5a372d4351e44f824d17f": {
+				"Name": "Aim Sports MNG rail for Mosin rifle",
+				"ShortName": "MNG",
+				"Description": "Picatini rail for mosin rifle, which mounting instead regualr rear sight."
+			},
+			"node_5b86a0e586f7745b600ccb23": {
+				"Name": "Bramit silencer for a Mosin rifle",
+				"ShortName": "Bramit",
+				"Description": "Regular silencer for a Mosin rifle."
+			},
+			"node_5bbdb83fd4351e44f824c44b": {
+				"Name": "Tacfire Tanker style muzzlebrake for Mosin rifle",
+				"ShortName": "Tanker",
+				"Description": "Tanker style muzzlebrake for Mosin rifle. Produced by Tacfire."
+			},
+			"node_5bc5a351d4351e003477a414": {
+				"Name": "Texas Precision Products muzzlebrake for Mosin rifle",
+				"ShortName": "TPP",
+				"Description": "Texas Precision Products muzzlebrake for mosin rifle."
+			},
+			"node_5bc5a35cd4351e450201232f": {
+				"Name": "Witt Machine muzzlebrake for Mosin rifle",
+				"ShortName": "Witt",
+				"Description": "Witt Machine muzzlebrake for mosin rifle."
+			},
+			"node_5bfd4cbe0db834001b73449f": {
+				"Name": "Regular 514mm Mosin carabine barrel",
+				"ShortName": "514mm Mosin barrel",
+				"Description": "Regular 514mm barrel designed for Mosin carabine."
+			},
+			"node_5bfd4c980db834001b73449d": {
+				"Name": "Mosin carabine Rearsight",
+				"ShortName": "Mosin rs.",
+				"Description": "Regular rear sight for Mosin carabine."
+			},
+			"node_5bfd4cc90db834001d23e846": {
+				"Name": "Sawn off 200mm Mosin barrel",
+				"ShortName": "200mm Mosin barrel",
+				"Description": "Sawn off 200mm barrel for Mosin rifle."
+			},
+			"node_5bfd4cd60db834001c38f095": {
+				"Name": "Sawn off 220mm Mosin barrel",
+				"ShortName": "220mm Mosin barrel",
+				"Description": "Sawn off 220mm barrel designed for Mosin rifle."
+			},
+			"node_5b3f7bf05acfc433000ecf6b": {
+				"Name": "Kochetov Mount for Mosin rifle",
+				"ShortName": "Kochetov Mount",
+				"Description": "Designed specially for Mosin rifle, Kochetov Mount allows to install PU 3.5 scope on a rifle. "
+			},
+			"node_5b3f7c005acfc4704b4a1de8": {
+				"Name": "PU 3.5x ring mount",
+				"ShortName": "PU 3.5x ring",
+				"Description": "Regular rings for PU 3.5x scope."
+			},
+			"node_5b3f7c1c5acfc40dc5296b1d": {
+				"Name": "PU 3.5x riflescope",
+				"ShortName": "PU 3.5x",
+				"Description": "PU 3.5x riflescope."
+			},
+			"node_5bfd297f0db834001a669119": {
+				"Name": "Mosin bolt-action infantry rifle",
+				"ShortName": "Mosin Inf.",
+				"Description": "Mosin–Nagant is a one of famous russian rifle, which was commonly in use during WW2."
+			},
+			"node_5a0c27731526d80618476ac4": {
+				"Name": "Zarya stun grenade",
+				"ShortName": "Zarya",
+				"Description": "Intended to suppress the mental stability by creating a sudden sound effect and a bright flash. Used in special operations for apprehension of criminals and in riot suppression."
 			}
 		},
 		"locations": {
@@ -2719,6 +3424,32 @@
 						}
 					},
 					"54621f014bdc2de6728b4567": {
+						"name": "BEAR",
+						"description": "The BEAR private military company was established by a secret decree of the Russian Federation Government as a countermeasure against illegal activities of the Terra Group in the Russian territory.",
+						"pic": {
+							"path": "CONTENT/banners/SYS1.jpg",
+							"rcid": ""
+						}
+					}
+				}
+			},
+			"node_tutorial": {
+				"Name": "Factory (Tutorial)",
+				"Description": "Your first raid. You come to on the floor of chemical plant No.16 with little more than what you're wearing. Get your bearings, take what the last fight left behind, and find a way out.",
+				"pic": {
+					"path": "CONTENT/banners/SYS1.jpg",
+					"rcid": ""
+				},
+				"banners": {
+					"node_55f2d4884bdc2d0b288b46b7": {
+						"name": "United Security",
+						"description": "The USEC private military company was established in 1999 after merger of two companies: KerniSEC and Safe Sea. In 2004, an agent of Terra Group international holding made contact with USEC, which have consecutively become, essentially, a private army of the holding, with offices all around the world and over 7500 strong of staff.",
+						"pic": {
+							"path": "CONTENT/banners/SYS1.jpg",
+							"rcid": ""
+						}
+					},
+					"55f2d4884bdc2d0b288b46b7": {
 						"name": "BEAR",
 						"description": "The BEAR private military company was established by a secret decree of the Russian Federation Government as a countermeasure against illegal activities of the Terra Group in the Russian territory.",
 						"pic": {
@@ -2801,6 +3532,20 @@
 						"description": "The BEAR private military company was established by a secret decree of the Russian Federation Government as a countermeasure against illegal activities of the Terra Group in the Russian territory.",
 						"pic": {
 							"path": "CONTENT/banners/SYS1.jpg",
+							"rcid": ""
+						}
+					}
+				}
+			},
+			"node_5704e3c2d2720bac5b8b4567": {
+				"Name": "Woods",
+				"Description": "The Priozersk Natural Reserve was recently included into the list of state-protected wildlife reserves of the North-Western Federal District.",
+				"banners": {
+					"node_5704e3c2d2720bac5b8b4567": {
+						"name": "TERRA GROUP",
+						"description": "TG is a transnational holding company which subsidiaries engage in a wide range of activities. It incorporates over 40 large enterprises, represented by branch offices in over 120 countries of the world.",
+						"pic": {
+							"path": "CONTENT/banners/banner_terragroup.jpg",
 							"rcid": ""
 						}
 					}
@@ -2900,11 +3645,11 @@
 				"Description": "Bashkir"
 			},
 			"node_5e7e7e7e7e7e7e7e7e7e7e7e": {
-				"FullName": "Everything Trader",
-				"FirstName": "Everything",
-				"Nickname": "Everything",
+				"FullName": "Everything Trader: Arms",
+				"FirstName": "Everything Trader",
+				"Nickname": "Arms",
 				"Location": "Tarkov",
-				"Description": "Sells every item in the game for 1 rouble. Buys anything."
+				"Description": "Sells every weapon, attachment and round in the game for 1 rouble. Buys anything."
 			},
 			"node_6afa55d33d2787af8b204192": {
 				"FullName": "Habibulina Elvira",
@@ -2912,6 +3657,20 @@
 				"Nickname": "Nurse",
 				"Location": "Tarkov",
 				"Description": "Head of the Trauma Care Department of the Tarkov Central City Hospital."
+			},
+			"node_5e7e7e7e7e7e7e7e7e7e7e7f": {
+				"FullName": "Everything Trader: Supplies",
+				"FirstName": "Everything Trader",
+				"Nickname": "Supplies",
+				"Location": "Tarkov",
+				"Description": "Sells every other item in the game (gear, meds, food, keys, barter) for 1 rouble. Buys anything."
+			},
+			"node_5ac3b934156ae10c4430e83c": {
+				"FullName": "Abramyan Arshavir Sarkisovich",
+				"FirstName": "Abramyan",
+				"Nickname": "Ragman",
+				"Location": "Tarkov",
+				"Description": "Before the conflict he ran a clothing market at the Ultra shopping mall. Now he deals in clothes, armour, rigs and backpacks, and will patch up your gear for a price."
 			}
 		}
 	}

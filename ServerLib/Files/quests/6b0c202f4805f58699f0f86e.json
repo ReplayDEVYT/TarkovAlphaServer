@@ -1,0 +1,63 @@
+{
+	"_id": "6b0c202f4805f58699f0f86e",
+	"traderId": "5ac3b934156ae10c4430e83c",
+	"name": "Sewing Work",
+	"description": "Back already? Wow, that was quick. You're a natural born survivor! Well, now it's time to give you one of those boring jobs. Obviously, I'm sure you know I offer repairs to any guys that come into my shop. Well, these repairs aren't cheap! I'm gonna need you to find me some supplies to use for fixups, maybe a little bit of money to cover costs as well. Nothing too crazy, just a small pickup job.",
+	"image": "/files/quest/icon/5e4d3a5886f77438b1632d82.png",
+	"type": "Loyalty",
+	"isKey": true,
+	"rewards": {
+		"Started": [],
+		"Success": [
+			{
+				"type": "Experience",
+				"target": "",
+				"value": 1425
+			},
+			{
+				"type": "TraderStanding",
+				"target": "5ac3b934156ae10c4430e83c",
+				"value": 0.079999998211860657
+			}
+		],
+		"Fail": []
+	},
+	"conditions": {
+		"AvailableForStart": [
+			{
+				"_parent": "Quest",
+				"_props": {
+					"id": "6b0c21304805f58699f0f875",
+					"target": "6b0c1ee04805f58699f0f867",
+					"status": "Success",
+					"value": 1,
+					"compareMethod": ">="
+				}
+			}
+		],
+		"AvailableForFinish": [
+			{
+				"_parent": "HandoverItem",
+				"_props": {
+					"id": "6b0c212c4805f58699f0f873",
+					"description": "Hand over Bolts",
+					"target": "57347c5b245977448d35f6e1",
+					"value": 3
+				}
+			},
+			{
+				"_parent": "HandoverItem",
+				"_props": {
+					"id": "6b0c212e4805f58699f0f874",
+					"description": "Hand over 15000 RUB",
+					"target": "5449016a4bdc2d6f028b456f",
+					"value": 15000
+				}
+			}
+		],
+		"Fail": []
+	},
+	"_server": {
+		"handOverItems": false
+	}
+}

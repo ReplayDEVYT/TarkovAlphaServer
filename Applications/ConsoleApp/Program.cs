@@ -28,7 +28,8 @@ namespace ConsoleApp
 
         static void Main(string[] args)
         {
-            Console.Clear();
+            // 0.5.0 (2026-12-01): Clear throws when the output is redirected (service, log capture, test runs)
+            try { Console.Clear(); } catch (IOException) { }
             if (!File.Exists("path.txt"))
             {
                 File.WriteAllText("path.txt", "_References");
@@ -67,10 +68,11 @@ namespace ConsoleApp
             string endCheck = "not";
             while (endCheck.ToLower() != "exit")
             {
-                endCheck = Console.ReadLine();
-                if (endCheck.StartsWith("!"))
+                endCheck = Console.ReadLine() ?? "exit";
+                // 0.5.0 (2026-12-01): the same command path as the in-game console; the server console runs as Owner
+                if (endCheck.StartsWith("!") || endCheck.StartsWith("/"))
                 {
-                    CommandsController.Run(endCheck);
+                    CommandsController.Run(null, endCheck);
                 }
                 if (endCheck.ToLower() == "q")
                     break;

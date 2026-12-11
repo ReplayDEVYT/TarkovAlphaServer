@@ -1,5 +1,6 @@
 ﻿using NetCoreServer;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using ServerLib.Controllers;
 using ServerLib.Json.Classes;
 using ServerLib.Utilities;
@@ -43,34 +44,56 @@ namespace ServerLib.Web
             return true;
         }
 
+        /// <summary>
+        /// {"email","pass","version","device_id","develop","macs"} -> GClass155 {aid, token, ...}.
+        /// 0.5.0 (2026-12-01): "token" is a random session token (SessionController); the game sends it back as the X-WSSE
+        /// Username (client 0.5.0 GClass183) and every route resolves it to the account id. Old clients send "aid" there,
+        /// which works only with security.allowLegacyAidSessions. A refused ban: err 205, errmsg with the reason, data
+        /// {banTime} (the login screen adds "Account is blocked until ..."). "passwordResetRequested": an admin asked
+        /// for a new password (client 0.5.0 shows the prompt, EFT.Reconstruction.PasswordResetPromptRecon).
+        /// </summary>
         [HTTP("POST", "/client/game/login")]
         public static bool GameLoging(HttpRequest request, HttpsBackendSession session)
         {
-            //REQ stuff
             Utils.PrintRequest(request, session);
-            string SessionId = Utils.GetSessionId(session.Headers);
             string Uncompressed = ResponseControl.DeCompressReq(request.BodyBytes);
-            Utilities.Debug.PrintDebug(Uncompressed);
-            var ID =  AccountController.Login(JsonConvert.DeserializeObject<Requests.Login>(Uncompressed));
-            string rsp = "";
-            if (ID == "FAILED")
+            Requests.Login? login = null;
+            try { login = JsonConvert.DeserializeObject<Requests.Login>(Uncompressed); } catch (JsonException) { }
+            // 2026-12-01: no login without the server's required client mods running (ModController.MissingAtLogin)
+            string? modsMissing = ModController.MissingAtLogin(login?.mods);
+            if (modsMissing != null)
             {
-                rsp = ResponseControl.GetBody("", 206, "Login failed, No account can be identified");
+                Debug.logger.Log("MODS", $"login of {login?.email} refused from {session.RemoteIp}: {modsMissing}");
+                Utils.SendUnityResponse(session, ResponseControl.GetBody("null", 206, modsMissing));
+                return true;
             }
-            else 
+            var result = AccountController.LoginFull(login, session.RemoteIp);
+            string rsp;
+            if (result.Ok)
             {
-                GClass155 response = new()
+                var account = result.Account!;
+                var response = new JObject
                 {
-                    lang = "en",
-                    aid = ID,
-                    activeProfileId = ID,
-                    token = ID,
-                    nickname = ID,
-                    taxonomy = "105"
+                    ["lang"] = "en",
+                    ["aid"] = result.Aid,
+                    ["activeProfileId"] = result.Aid,
+                    ["token"] = result.Token,
+                    ["nickname"] = account.Email,
+                    ["taxonomy"] = "105",
+                    ["rank"] = AdminController.RankName(AdminController.RankOf(result.Aid)),
+                    ["passwordResetRequested"] = account.PasswordResetRequested
                 };
-                rsp = ResponseControl.GetBody(JsonConvert.SerializeObject(response));
+                rsp = ResponseControl.GetBody(response.ToString(Formatting.None));
             }
-
+            else if (result.Error == "BANNED" && result.Ban != null)
+            {
+                var data = new JObject { ["banTime"] = result.Ban.Until };
+                rsp = ResponseControl.GetBody(data.ToString(Formatting.None), 205, BanController.Message(result.Ban));
+            }
+            else if (result.Error == "LOCKED")
+                rsp = ResponseControl.GetBody("null", 206, "Too many wrong passwords. Wait a few minutes and try again.");
+            else
+                rsp = ResponseControl.GetBody("null", 206, "Login failed: wrong username or password.");
             Utils.SendUnityResponse(session, rsp);
             return true;
         }
@@ -78,14 +101,19 @@ namespace ServerLib.Web
         [HTTP("POST", "/client/game/logout")]
         public static bool GameLogout(HttpRequest request, HttpsBackendSession session)
         {
-            //REQ stuff
             Utils.PrintRequest(request, session);
             string SessionId = Utils.GetSessionId(session.Headers);
-            var character = CharacterController.GetCharacter(SessionId);
-            if (character != null) Handlers.SaveHandler.SaveCharacter(SessionId, character);
-            MatchController.Exit(SessionId);
-            AccountController.SessionLogout(SessionId);
-            var rsp = ResponseControl.GetBody("{status: \"ok\"}");
+            if (SessionId.Length > 0)
+            {
+                try { ClanController.OnLogout(SessionId); } catch (Exception e) { Utilities.Debug.PrintError("clan logout: " + e.Message, "CLANS"); }
+                var character = CharacterController.GetCharacter(SessionId);
+                if (character != null) Handlers.SaveHandler.SaveCharacter(SessionId, character);
+                MatchController.Exit(SessionId);
+                // 0.5.0: the token ends here (a legacy account-id session has none to end)
+                AccountController.SessionLogout(SessionId, Utils.GetSessionToken(session.Headers));
+                Utilities.ServerEvents.RaisePlayerLogout(SessionId); // 2026-12-06: modding API v2
+            }
+            var rsp = ResponseControl.GetBody("{\"status\": \"ok\"}");
             Utils.SendUnityResponse(session, rsp);
             return true;
         }

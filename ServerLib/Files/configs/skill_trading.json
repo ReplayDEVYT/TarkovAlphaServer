@@ -1,0 +1,23 @@
+{
+  "bonuses": [
+    {"skill": "Charisma", "buff": "CharismaBuff1", "perLevel": 0.2, "elite": 0, "eliteOnly": false},
+    {"skill": "Freetrading", "buff": "TradingSellPriceInc", "perLevel": 0.2, "elite": 5, "eliteOnly": false},
+    {"skill": "Cleanoperations", "buff": "RepairPriceRed", "perLevel": 0.3, "elite": 5, "eliteOnly": false},
+    {"skill": "Barter", "buff": "CharismaBuff1", "perLevel": 0.1, "elite": 3, "eliteOnly": false},
+    {"skill": "Taskperformance", "buff": "TaskRewardInc", "perLevel": 0.4, "elite": 5, "eliteOnly": false},
+    {"skill": "UsecNegotiations", "buff": "RepairPriceRed", "perLevel": 0.5, "elite": 0, "eliteOnly": false},
+    {"skill": "UsecNegotiations", "buff": "CharismaBuff1", "perLevel": 0.5, "elite": 0, "eliteOnly": false}
+  ],
+  "xp": [
+    {"skill": "Charisma", "perDeal": 1, "perQuest": 0, "perCleanExtract": 0, "perModInstall": 0},
+    {"skill": "WeaponModding", "perDeal": 0, "perQuest": 0, "perCleanExtract": 0, "perModInstall": 3},
+    {"skill": "Freetrading", "perDeal": 2, "perQuest": 0, "perCleanExtract": 0, "perModInstall": 0},
+    {"skill": "Cleanoperations", "perDeal": 0, "perQuest": 0, "perCleanExtract": 10, "perModInstall": 0},
+    {"skill": "Barter", "perDeal": 2, "perQuest": 0, "perCleanExtract": 0, "perModInstall": 0},
+    {"skill": "Taskperformance", "perDeal": 0, "perQuest": 10, "perCleanExtract": 0, "perModInstall": 0},
+    {"skill": "BearAuthority", "perDeal": 3, "perQuest": 10, "perCleanExtract": 0, "perModInstall": 0},
+    {"skill": "BearRawpower", "perDeal": 0, "perQuest": 0, "perCleanExtract": 1, "perModInstall": 0},
+    {"skill": "UsecNegotiations", "perDeal": 1, "perQuest": 0, "perCleanExtract": 0, "perModInstall": 0}
+  ],
+  "custom": ["Toughness"]
+}

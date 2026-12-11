@@ -1,0 +1,318 @@
+{
+ "location": "Woods",
+ "rules": {
+  "source": "preset",
+  "pointChance": 0.55,
+  "rarityWeights": {
+   "Common": 1.0,
+   "Rare": 0.35,
+   "Superrare": 0.08
+  },
+  "excludeTemplates": [],
+  "excludeCategories": [
+   "Weapon",
+   "AmmoBox",
+   "Stash",
+   "Pockets",
+   "Inventory",
+   "LootContainer",
+   "StationaryContainer",
+   "LockableContainer",
+   "MobContainer",
+   "SimpleContainer"
+  ],
+  "containers": {
+   "578f8778245977358849a9b5": {
+    "name": "Jacket",
+    "categories": [
+     "Key",
+     "Money",
+     "Food",
+     "Drink",
+     "Medical",
+     "Drugs",
+     "BarterItem"
+    ],
+    "min": 0,
+    "max": 2
+   },
+   "578f8782245977354405a1e3": {
+    "name": "Safe",
+    "categories": [
+     "Money",
+     "Jewelry",
+     "Electronics",
+     "Key"
+    ],
+    "min": 1,
+    "max": 4
+   },
+   "578f879c24597735401e6bc6": {
+    "name": "CashRegister",
+    "categories": [
+     "Money"
+    ],
+    "min": 1,
+    "max": 2
+   },
+   "578f87a3245977356274f2cb": {
+    "name": "SportBag",
+    "categories": [
+     "Food",
+     "Drink",
+     "Meds",
+     "Ammo",
+     "BarterItem"
+    ],
+    "min": 1,
+    "max": 3
+   },
+   "578f87ad245977356274f2cc": {
+    "name": "WeaponCrate",
+    "categories": [
+     "Ammo",
+     "Magazine",
+     "Mod",
+     "ThrowWeap"
+    ],
+    "min": 1,
+    "max": 5
+   },
+   "578f87b7245977356274f2cd": {
+    "name": "Drawer",
+    "categories": [
+     "BarterItem",
+     "Meds",
+     "Key",
+     "Money",
+     "Electronics"
+    ],
+    "min": 0,
+    "max": 3
+   },
+   "566966cd4bdc2d0c4c8b4578": {
+    "name": "StupidBox",
+    "categories": [
+     "Item"
+    ],
+    "min": 2,
+    "max": 6
+   }
+  },
+  "defaultContainer": {
+   "categories": [
+    "BarterItem",
+    "Food",
+    "Drink",
+    "Meds"
+   ],
+   "min": 0,
+   "max": 2
+  },
+  "stacks": {
+   "Money": [
+    500,
+    15000
+   ],
+   "Ammo": [
+    10,
+    40
+   ]
+  }
+ },
+ "containers": [
+  {
+   "id": "Lootable_00004",
+   "template": "578f87a3245977356274f2cb"
+  },
+  {
+   "id": "Lootable_00014",
+   "template": "578f87ad245977356274f2cc"
+  },
+  {
+   "id": "Lootable_00037",
+   "template": "578f87a3245977356274f2cb"
+  },
+  {
+   "id": "Lootable_00027",
+   "template": "578f87ad245977356274f2cc"
+  },
+  {
+   "id": "Lootable_00026",
+   "template": "578f87a3245977356274f2cb"
+  },
+  {
+   "id": "Lootable_00003",
+   "template": "578f87b7245977356274f2cd"
+  },
+  {
+   "id": "Lootable_00000",
+   "template": "578f87b7245977356274f2cd"
+  },
+  {
+   "id": "Lootable_00034",
+   "template": "578f8782245977354405a1e3"
+  },
+  {
+   "id": "Lootable_00018",
+   "template": "578f8778245977358849a9b5"
+  },
+  {
+   "id": "Lootable_00009",
+   "template": "578f87b7245977356274f2cd"
+  },
+  {
+   "id": "Lootable_00019",
+   "template": "578f87ad245977356274f2cc"
+  },
+  {
+   "id": "Lootable_00021",
+   "template": "578f8778245977358849a9b5"
+  },
+  {
+   "id": "Lootable_00025",
+   "template": "578f87ad245977356274f2cc"
+  },
+  {
+   "id": "Lootable_00033",
+   "template": "578f8778245977358849a9b5"
+  },
+  {
+   "id": "Lootable_00013",
+   "template": "578f87ad245977356274f2cc"
+  },
+  {
+   "id": "Lootable_00020",
+   "template": "578f87ad245977356274f2cc"
+  },
+  {
+   "id": "Lootable_00028",
+   "template": "578f87a3245977356274f2cb"
+  },
+  {
+   "id": "Lootable_00029",
+   "template": "578f8778245977358849a9b5"
+  },
+  {
+   "id": "Lootable_00036",
+   "template": "578f87ad245977356274f2cc"
+  },
+  {
+   "id": "Lootable_00035",
+   "template": "578f8778245977358849a9b5"
+  },
+  {
+   "id": "Lootable_00024",
+   "template": "578f87ad245977356274f2cc"
+  },
+  {
+   "id": "Lootable_00030",
+   "template": "578f87ad245977356274f2cc"
+  },
+  {
+   "id": "Lootable_00010",
+   "template": "578f87b7245977356274f2cd"
+  },
+  {
+   "id": "Lootable_00023",
+   "template": "578f8778245977358849a9b5"
+  },
+  {
+   "id": "Lootable_00007",
+   "template": "578f87a3245977356274f2cb"
+  },
+  {
+   "id": "Lootable_00008",
+   "template": "578f87b7245977356274f2cd"
+  },
+  {
+   "id": "Lootable_00006",
+   "template": "578f87a3245977356274f2cb"
+  },
+  {
+   "id": "Lootable_00032",
+   "template": "578f8778245977358849a9b5"
+  },
+  {
+   "id": "Lootable_00015",
+   "template": "578f8778245977358849a9b5"
+  },
+  {
+   "id": "Lootable_00002",
+   "template": "578f87b7245977356274f2cd"
+  },
+  {
+   "id": "Lootable_00022",
+   "template": "578f87a3245977356274f2cb"
+  },
+  {
+   "id": "Lootable_00031",
+   "template": "578f8778245977358849a9b5"
+  },
+  {
+   "id": "Lootable_00005",
+   "template": "578f87a3245977356274f2cb"
+  },
+  {
+   "id": "Lootable_00011",
+   "template": "578f87b7245977356274f2cd"
+  },
+  {
+   "id": "Lootable_00017",
+   "template": "578f87a3245977356274f2cb"
+  },
+  {
+   "id": "Lootable_00016",
+   "template": "578f87ad245977356274f2cc"
+  },
+  {
+   "id": "Lootable_00012",
+   "template": "578f87ad245977356274f2cc"
+  },
+  {
+   "id": "Lootable_00001",
+   "template": "578f87b7245977356274f2cd"
+  }
+ ],
+ "points": [],
+ "exits": [
+  {
+   "name": "exit (1)",
+   "center": [
+    447.03,
+    -14.376,
+    55.14
+   ],
+   "size": [
+    8.461,
+    8.268,
+    5.375
+   ],
+   "rotation": [
+    -0.492118,
+    0.50776,
+    0.50776,
+    0.492118
+   ]
+  },
+  {
+   "name": "exit",
+   "center": [
+    351.1,
+    -9.13,
+    339.1
+   ],
+   "size": [
+    49.333,
+    108.741,
+    17.19
+   ],
+   "rotation": [
+    -0.492118,
+    0.50776,
+    0.50776,
+    0.492118
+   ]
+  }
+ ]
+}
